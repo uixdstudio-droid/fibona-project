@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] overflow-hidden">
+    <section class="relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] pt-24 md:pt-28 overflow-hidden">
       <!-- Background Image -->
       <img 
         :src="heroImg" 
@@ -25,27 +25,45 @@
             class="flex justify-center"
             :class="isRTL ? 'md:justify-end md:text-right' : 'md:justify-start md:text-left'"
           >
-            <div class="text-center max-w-3xl">
-              <h1 class="text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
+            <!-- Text Content with Local Scrim -->
+            <div class="relative text-center max-w-[42ch] md:max-w-[50ch] leading-[1.15]">
+              <!-- Local Text Scrim -->
+              <div 
+                class="absolute -inset-x-3 -inset-y-2 md:-inset-x-4 md:-inset-y-3 -z-10 rounded-xl"
+                :class="isRTL ? 'bg-black/55 md:bg-black/40 backdrop-blur-[2px]' : 'bg-black/55 md:bg-black/40 backdrop-blur-[2px]'"
+              ></div>
+              
+              <!-- Title with Fluid Typography -->
+              <h1 
+                class="text-[clamp(2rem,6vw,3.5rem)] md:text-[clamp(2.5rem,5vw,4rem)] font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]"
+              >
                 {{ $t('home.hero.title') }}
               </h1>
-              <p class="text-white/90 text-base sm:text-lg lg:text-xl mb-8">
+              
+              <!-- Subtitle with Fluid Typography -->
+              <p 
+                class="mt-4 text-[clamp(1rem,2.2vw,1.25rem)] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]"
+              >
                 {{ $t('home.hero.subtitle') }}
               </p>
-              <div class="flex gap-4 flex-col sm:flex-row justify-center"
-                   :class="isRTL ? 'md:justify-end' : 'md:justify-start'">
+              
+              <!-- CTA Buttons with RTL Order -->
+              <div 
+                class="mt-8 flex flex-wrap gap-4 justify-center"
+                :class="isRTL ? 'md:flex-row-reverse md:justify-end' : 'md:justify-start'"
+              >
                 <Button
                   :text="$t('home.hero.primary_cta')"
                   variant="primary"
                   size="lg"
-                  class="min-h-[44px] min-w-[44px]"
+                  class="min-w-[150px] min-h-[44px]"
                   @click="$router.push({ name: `${locale}-rfq` })"
                 />
                 <Button
                   :text="$t('home.hero.secondary_cta')"
                   variant="outline"
                   size="lg"
-                  class="min-h-[44px] min-w-[44px] border-white text-white hover:bg-white hover:text-primary-600"
+                  class="min-w-[150px] min-h-[44px] border-white text-white hover:bg-white hover:text-primary-600"
                   @click="$router.push({ name: `${locale}-contact` })"
                 />
               </div>
