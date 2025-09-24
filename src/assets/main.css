@@ -1,0 +1,4 @@
+/* Main CSS file - Tailwind CSS is imported in App.vue */
+
+/* Import Yekan Bakh Fonts */
+@import './fonts.css';

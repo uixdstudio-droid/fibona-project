@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "title": "Consistent Quality, Peace of Mind, Global Supply Network",
+    "subtitle": "Since 2001, we guarantee quality and traceability in sourcing goods from China, Korea, Japan, and Europe",
+    "value_proposition": "Peace of mind through quality and source traceability + transparent and phased ordering",
+    "primary_cta": "Quick RFQ",
+    "secondary_cta": "Contact Us"
+  },
+  "trust_indicators": [
+    "ISO 9001 Certified",
+    "Global Supply Network Since 2001",
+    "100% Traceable",
+    "Response Time < 2 Hours"
+  ],
+  "usp": {
+    "title": "Why Mosalla Trading?",
+    "cards": {
+      "quality": {
+        "title": "Consistent Quality",
+        "description": "All our products are sourced from verified suppliers with international certifications"
+      },
+      "traceability": {
+        "title": "Complete Traceability",
+        "description": "Every order is traceable with a unique tracking code"
+      },
+      "network": {
+        "title": "Global Network",
+        "description": "Access to the best suppliers in China, Korea, Japan, and Europe"
+      },
+      "trust": {
+        "title": "Trust Building",
+        "description": "Transparent workflow and regular reporting at all stages"
+      }
+    }
+  },
+  "process": {
+    "title": "How We Work?",
+    "steps": [
+      {
+        "title": "Order Placement",
+        "description": "Receive specifications, inquiry, samples (if needed), agreement",
+        "duration": "1-2 business days"
+      },
+      {
+        "title": "Delivery to China Warehouse",
+        "description": "Payments, Shipping Mark, customer inventory registration",
+        "duration": "3-5 business days"
+      },
+      {
+        "title": "International Shipping",
+        "description": "Shipping plan, container reservation, documents",
+        "duration": "7-14 business days"
+      },
+      {
+        "title": "Customs Clearance",
+        "description": "Customs coordination, cost calculation, delivery and receipt",
+        "duration": "2-3 business days"
+      },
+      {
+        "title": "Quality Control",
+        "description": "Receive feedback, record satisfaction, follow up on repeat orders",
+        "duration": "Ongoing"
+      }
+    ],
+    "cta": "Process Details"
+  },
+  "partners": {
+    "title": "Our Supply Partners",
+    "featured": {
+      "name": "GUANGZHOU QINLI INTERNATIONAL TRADING CO., LTD",
+      "location": "Baiyun District, Guangzhou",
+      "specialization": "Industrial and Electronic Goods Supply",
+      "website": "Besparto.com"
+    },
+    "cta": "View All Partners"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "title": "استعلام فوری (RFQ)",
+  "subtitle": "فرم درخواست استعلام قیمت و تأمین کالا",
+  "steps": {
+    "company_info": "اطلاعات شرکت",
+    "items_list": "لیست کالاها",
+    "logistics": "لجستیک",
+    "attachments": "پیوست‌ها",
+    "confirmation": "تأیید نهایی"
+  },
+  "company_info": {
+    "title": "اطلاعات شرکت و تماس",
+    "company_name": "نام شرکت",
+    "company_name_placeholder": "نام کامل شرکت خود را وارد کنید",
+    "contact_person": "نام مسئول",
+    "contact_person_placeholder": "نام و نام خانوادگی مسئول",
+    "email": "ایمیل",
+    "email_placeholder": "example at company.com",
+    "phone": "شماره تماس",
+    "phone_placeholder": "09123456789",
+    "website": "وب‌سایت (اختیاری)",
+    "website_placeholder": "https://www.company.com",
+    "address": "آدرس",
+    "address_placeholder": "آدرس کامل شرکت"
+  },
+  "items_list": {
+    "title": "لیست کالاهای مورد نیاز",
+    "add_item": "افزودن کالا",
+    "item_number": "شماره کالا",
+    "oem_code": "کد OEM",
+    "oem_code_placeholder": "کد اصلی سازنده",
+    "description": "توضیحات",
+    "description_placeholder": "شرح کالا و مشخصات فنی",
+    "quantity": "تعداد",
+    "quantity_placeholder": "تعداد مورد نیاز",
+    "unit": "واحد",
+    "unit_options": {
+      "piece": "عدد",
+      "kg": "کیلوگرم",
+      "ton": "تن",
+      "meter": "متر",
+      "liter": "لیتر",
+      "set": "ست"
+    },
+    "priority": "اولویت",
+    "priority_options": {
+      "high": "بالا",
+      "medium": "متوسط",
+      "low": "پایین"
+    },
+    "notes": "یادداشت‌ها",
+    "notes_placeholder": "توضیحات اضافی در مورد این کالا",
+    "remove_item": "حذف کالا"
+  },
+  "logistics": {
+    "title": "اطلاعات لجستیک",
+    "shipping_mode": "روش حمل",
+    "shipping_options": {
+      "fcl": "FCL - کانتینر کامل",
+      "lcl": "LCL - کانتینر مشترک",
+      "air": "هوایی",
+      "land": "زمینی"
+    },
+    "port_preference": "بندر ترجیحی",
+    "port_preference_placeholder": "بندر مقصد (اختیاری)",
+    "delivery_address": "آدرس تحویل",
+    "delivery_address_placeholder": "آدرس نهایی تحویل کالا",
+    "urgency": "فوریت",
+    "urgency_options": {
+      "urgent": "فوری (کمتر از 2 هفته)",
+      "normal": "عادی (2-4 هفته)",
+      "flexible": "انعطاف‌پذیر (بیش از 4 هفته)"
+    },
+    "special_requirements": "نیازهای خاص",
+    "special_requirements_placeholder": "نیازهای خاص لجستیکی یا بسته‌بندی"
+  },
+  "attachments": {
+    "title": "پیوست‌ها",
+    "csv_upload": "آپلود فایل CSV",
+    "csv_description": "فایل CSV حاوی لیست کالاها (اختیاری)",
+    "csv_format": "فرمت: کد OEM، توضیحات، تعداد، واحد",
+    "image_upload": "آپلود تصاویر",
+    "image_description": "تصاویر کالاها یا مدارک فنی",
+    "max_file_size": "حداکثر حجم فایل: 10 مگابایت",
+    "supported_formats": "فرمت‌های پشتیبانی شده: CSV, JPG, PNG, PDF",
+    "drag_drop": "فایل‌ها را اینجا بکشید یا کلیک کنید",
+    "upload_progress": "در حال آپلود...",
+    "upload_success": "آپلود موفق",
+    "upload_error": "خطا در آپلود"
+  },
+  "confirmation": {
+    "title": "تأیید نهایی",
+    "review_info": "لطفاً اطلاعات زیر را بررسی کنید",
+    "consent": "موافقت با شرایط",
+    "consent_text": "با ارسال این درخواست، موافقت خود را با شرایط و ضوابط cnNBC اعلام می‌کنم.",
+    "privacy_policy": "سیاست حریم خصوصی",
+    "terms_conditions": "شرایط و ضوابط",
+    "submit_rfq": "ارسال استعلام",
+    "edit_info": "ویرایش اطلاعات"
+  },
+  "success": {
+    "title": "استعلام شما با موفقیت ارسال شد",
+    "subtitle": "ما به زودی با شما تماس خواهیم گرفت",
+    "tracking_code": "کد پیگیری",
+    "tracking_code_description": "از این کد برای پیگیری وضعیت استعلام خود استفاده کنید",
+    "next_steps": "مراحل بعدی",
+    "response_time": "زمان پاسخ‌دهی: کمتر از 2 ساعت",
+    "email_confirmation": "تأییدیه ایمیل ارسال شد",
+    "project_manager": "مدیر پروژه شما: علی احمدی",
+    "contact_info": "اطلاعات تماس",
+    "email": "ایمیل",
+    "phone": "تلفن",
+    "whatsapp": "واتساپ",
+    "telegram": "تلگرام",
+    "new_rfq": "استعلام جدید",
+    "track_existing": "پیگیری استعلام موجود"
+  },
+  "validation": {
+    "required": "این فیلد الزامی است",
+    "email_invalid": "فرمت ایمیل نامعتبر است",
+    "phone_invalid": "شماره تلفن نامعتبر است",
+    "quantity_positive": "تعداد باید بیشتر از صفر باشد",
+    "file_too_large": "حجم فایل بیش از حد مجاز است",
+    "file_type_invalid": "نوع فایل پشتیبانی نمی‌شود",
+    "min_items": "حداقل یک کالا باید اضافه شود"
+  },
+  "items_list": {
+    "subtitle": "کالاهای مورد نیاز خود را اضافه کنید",
+    "unit_placeholder": "انتخاب واحد",
+    "priority_placeholder": "انتخاب اولویت",
+    "items": "کالا"
+  },
+  "logistics": {
+    "subtitle": "اطلاعات حمل و نقل و تحویل",
+    "shipping_mode_placeholder": "انتخاب روش حمل",
+    "urgency_placeholder": "انتخاب فوریت",
+    "shipping_info_title": "اطلاعات روش حمل",
+    "shipping_info": {
+      "fcl": "کانتینر کامل - مناسب برای حجم بالا",
+      "lcl": "کانتینر مشترک - مناسب برای حجم متوسط",
+      "air": "حمل هوایی - سریع و گران",
+      "land": "حمل زمینی - اقتصادی و قابل اعتماد"
+    }
+  },
+  "attachments": {
+    "subtitle": "فایل‌های مرتبط را آپلود کنید",
+    "uploaded_files": "فایل‌های آپلود شده",
+    "requirements_title": "نیازهای فایل",
+    "optional_note": "آپلود فایل اختیاری است",
+    "files_selected": "فایل انتخاب شده",
+    "images": "تصاویر",
+    "files": "فایل"
+  },
+  "confirmation": {
+    "subtitle": "اطلاعات را بررسی و تأیید کنید",
+    "and": "و"
+  }
+}

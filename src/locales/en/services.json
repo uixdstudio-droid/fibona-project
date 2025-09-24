@@ -1,0 +1,191 @@
+{
+  "title": "Our Services",
+  "subtitle": "Comprehensive solutions for sourcing and logistics",
+  "description": "We provide a wide range of specialized services to facilitate the process of sourcing and shipping goods from China",
+  "services": {
+    "foreign_ordering": {
+      "title": "Foreign Ordering",
+      "subtitle": "Sourcing goods from the best suppliers in China",
+      "icon": "globe",
+      "description": "Our expert team, with an extensive network of suppliers in China, Korea, Japan, and Europe, sources the best goods at the most competitive prices for you",
+      "features": [
+        "Verified supplier network",
+        "Quality control at source",
+        "Price and terms negotiation",
+        "Sampling and product testing",
+        "Continuous order tracking"
+      ],
+      "sla": {
+        "response_time": "Less than 2 hours",
+        "quotation_time": "24-48 hours",
+        "sample_time": "3-7 business days",
+        "delivery_time": "7-21 business days"
+      },
+      "includes": [
+        "Supplier search and identification",
+        "Price and terms negotiation",
+        "Initial quality control",
+        "Sampling and testing",
+        "Tracking and reporting"
+      ],
+      "excludes": [
+        "International shipping",
+        "Customs clearance",
+        "Destination delivery"
+      ]
+    },
+    "international_logistics": {
+      "title": "International Logistics",
+      "subtitle": "Safe and optimized cargo transportation",
+      "icon": "truck",
+      "description": "International transportation services using the best shipping methods (FCL, LCL, air, land) while adhering to all international standards",
+      "features": [
+        "FCL and LCL shipping",
+        "Air and land transport",
+        "Real-time tracking",
+        "Full cargo insurance",
+        "Complete customs documentation"
+      ],
+      "sla": {
+        "booking_time": "24 hours",
+        "transit_time_fcl": "14-21 days",
+        "transit_time_lcl": "21-35 days",
+        "transit_time_air": "3-7 days"
+      },
+      "includes": [
+        "Container/space booking",
+        "Packaging and loading",
+        "Export customs documentation",
+        "Route tracking",
+        "Delivery to destination customs"
+      ],
+      "excludes": [
+        "Destination customs clearance",
+        "Domestic destination shipping"
+      ]
+    },
+    "customs_clearance": {
+      "title": "Customs Clearance",
+      "subtitle": "Fast and cost-effective cargo clearance",
+      "icon": "shield-check",
+      "description": "Our expert clearance team, with extensive experience in various customs offices, handles the clearance process with minimum cost and time",
+      "features": [
+        "Fast and optimized clearance",
+        "Accurate cost calculation",
+        "Customs coordination",
+        "Complete and correct documentation",
+        "Tracking until final delivery"
+      ],
+      "sla": {
+        "clearance_time": "2-5 business days",
+        "document_prep": "1-2 business days",
+        "inspection_time": "1-3 business days"
+      },
+      "includes": [
+        "Customs documentation preparation",
+        "Customs cost calculation",
+        "Customs coordination",
+        "Clearance procedure tracking",
+        "Cargo delivery and receipt"
+      ],
+      "excludes": [
+        "International shipping",
+        "Domestic shipping"
+      ]
+    },
+    "custom_sourcing": {
+      "title": "Custom Sourcing",
+      "subtitle": "Production and sourcing of special goods",
+      "icon": "star",
+      "description": "For special and custom goods, we collaborate with reputable factories to produce exactly according to your needs",
+      "features": [
+        "Custom production",
+        "Precise quality control",
+        "Prototyping and approval",
+        "Mass production",
+        "Custom packaging"
+      ],
+      "sla": {
+        "sample_time": "7-14 days",
+        "production_time": "30-60 days",
+        "quality_check": "3-5 days"
+      },
+      "includes": [
+        "Design and prototyping",
+        "Custom production",
+        "Continuous quality control",
+        "Custom packaging",
+        "Final testing and approval"
+      ],
+      "excludes": [
+        "International shipping",
+        "Customs clearance"
+      ]
+    }
+  },
+  "sla_section": {
+    "title": "Service Level Agreements (SLA)",
+    "subtitle": "We are committed to providing the highest quality services within specified timeframes",
+    "metrics": [
+      {
+        "title": "Response Time",
+        "value": "< 2 hours",
+        "description": "Response to inquiries and questions"
+      },
+      {
+        "title": "Pricing Accuracy",
+        "value": "99%",
+        "description": "Accuracy in cost estimation"
+      },
+      {
+        "title": "Customer Satisfaction",
+        "value": "98%",
+        "description": "Customer satisfaction rate"
+      },
+      {
+        "title": "On-time Delivery",
+        "value": "95%",
+        "description": "Delivery within specified time"
+      }
+    ]
+  },
+  "key_features": "Key Features",
+  "sla_title": "Time Commitments",
+  "sla_labels": {
+    "response_time": "Response Time",
+    "quotation_time": "Quotation Time",
+    "sample_time": "Sample Time",
+    "delivery_time": "Delivery Time",
+    "booking_time": "Booking Time",
+    "transit_time_fcl": "FCL Transit Time",
+    "transit_time_lcl": "LCL Transit Time",
+    "transit_time_air": "Air Transit Time",
+    "clearance_time": "Clearance Time",
+    "document_prep": "Document Prep Time",
+    "inspection_time": "Inspection Time",
+    "production_time": "Production Time",
+    "quality_check": "Quality Check Time"
+  },
+  "includes": "Includes",
+  "excludes": "Excludes",
+  "process_overview": {
+    "title": "Process Overview"
+  },
+  "process_steps": {
+    "consultation": "Consultation",
+    "consultation_desc": "Review needs and provide solutions",
+    "planning": "Planning",
+    "planning_desc": "Create execution plan",
+    "execution": "Execution",
+    "execution_desc": "Implement services",
+    "delivery": "Delivery",
+    "delivery_desc": "Final delivery and support"
+  },
+  "cta": {
+    "title": "Ready to start working together?",
+    "subtitle": "Contact us to find the best solution for your needs",
+    "contact_us": "Contact Us",
+    "get_quote": "Get Quote",
+    "download_catalog": "Download Services Catalog"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "home": "Home",
+    "rfq": "RFQ",
+    "process": "Process",
+    "services": "Services",
+    "suppliers": "Suppliers",
+    "about": "About",
+    "contact": "Contact",
+    "track": "Track Order",
+    "downloads": "Downloads"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "next": "Next Step",
+    "previous": "Previous Step",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "download": "Download",
+    "upload": "Upload",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset"
+  },
+  "status": {
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Invalid email format",
+    "phone": "Invalid phone number",
+    "min_length": "Minimum {count} characters required",
+    "max_length": "Maximum {count} characters allowed",
+    "numeric": "Only numbers allowed"
+  },
+  "meta": {
+    "company_name": "cnNBC - Mosalla Trading",
+    "tagline": "Consistent Quality, Peace of Mind, Global Supply Network"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "title": "Our Process",
+  "subtitle": "How we work from request to delivery",
+  "description": "Our 5-step process ensures every order is completed with the highest quality and complete transparency",
+  "steps": {
+    "order_placement": {
+      "title": "Order Placement",
+      "subtitle": "Receive specifications, inquiry, samples (if needed), agreement",
+      "duration": "1-2 business days",
+      "icon": "document-text",
+      "details": {
+        "description": "In this stage, our team receives and reviews the exact specifications of your required goods",
+        "activities": [
+          "Receive and review technical specifications of goods",
+          "Price inquiry from verified suppliers",
+          "Receive product samples if needed",
+          "Prepare price proposal and conditions",
+          "Sign official agreement"
+        ],
+        "deliverables": [
+          "Official price proposal",
+          "Product samples (if requested)",
+          "Signed agreement",
+          "Order tracking code"
+        ],
+        "required_documents": [
+          "Technical specifications of goods",
+          "Order quantity and volume",
+          "Company documents",
+          "Product samples (optional)"
+        ]
+      }
+    },
+    "china_warehouse": {
+      "title": "China Warehouse Delivery",
+      "subtitle": "Payments, Shipping Mark, customer inventory registration",
+      "duration": "3-5 business days",
+      "icon": "warehouse",
+      "details": {
+        "description": "After order confirmation, goods are delivered to our trusted warehouse in China and prepared",
+        "activities": [
+          "Receive and confirm stage payments",
+          "Prepare and print Shipping Mark",
+          "Initial quality control of goods",
+          "Proper packaging for shipping",
+          "Register inventory in customer system"
+        ],
+        "deliverables": [
+          "Quality control certificate",
+          "Printed Shipping Mark",
+          "Photos of packaged goods",
+          "Inventory report"
+        ],
+        "required_documents": [
+          "Payment confirmation",
+          "Packaging instructions",
+          "Shipping Mark specifications"
+        ]
+      }
+    },
+    "international_shipping": {
+      "title": "International Shipping",
+      "subtitle": "Shipping plan, container reservation, documents",
+      "duration": "7-14 business days",
+      "icon": "truck",
+      "details": {
+        "description": "Goods are shipped using the best transportation method while adhering to all international standards",
+        "activities": [
+          "Plan transportation route",
+          "Reserve container or shipping space",
+          "Prepare customs and shipping documents",
+          "Coordinate with shipping companies",
+          "Continuous tracking of shipping status"
+        ],
+        "deliverables": [
+          "Shipping bill of lading",
+          "Customs documents",
+          "Cargo position report",
+          "Customs delivery confirmation"
+        ],
+        "required_documents": [
+          "Export permits",
+          "Customs documents",
+          "Shipping insurance"
+        ]
+      }
+    },
+    "customs_clearance": {
+      "title": "Customs Clearance",
+      "subtitle": "Customs coordination, cost calculation, delivery and receipt",
+      "duration": "2-3 business days",
+      "icon": "shield-check",
+      "details": {
+        "description": "Our expert team handles all customs clearance procedures with minimum cost and time",
+        "activities": [
+          "Coordinate with destination customs",
+          "Calculate accurate customs costs",
+          "Prepare and submit required documents",
+          "Follow clearance procedures",
+          "Deliver goods and provide receipt"
+        ],
+        "deliverables": [
+          "Customs clearance certificate",
+          "Detailed cost breakdown invoice",
+          "Goods delivery receipt",
+          "Final report"
+        ],
+        "required_documents": [
+          "Customs documents",
+          "Import permits",
+          "Receiver company documents"
+        ]
+      }
+    },
+    "quality_control": {
+      "title": "Quality Control",
+      "subtitle": "Receive feedback, record satisfaction, follow up on repeat orders",
+      "duration": "Ongoing",
+      "icon": "star",
+      "details": {
+        "description": "We stay with you until complete satisfaction and readiness for future orders",
+        "activities": [
+          "Receive customer feedback",
+          "Record satisfaction level",
+          "Review potential issues",
+          "Provide improvement solutions",
+          "Follow up on repeat orders"
+        ],
+        "deliverables": [
+          "Customer satisfaction report",
+          "Improvement suggestions",
+          "Future orders plan",
+          "Project completion certificate"
+        ],
+        "required_documents": [
+          "Customer feedback form",
+          "Quality reports",
+          "Improvement suggestions"
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "title": "Overall Timeline",
+    "total_duration": "13-24 business days",
+    "note": "The mentioned times are approximate and may vary depending on product type and conditions"
+  },
+  "benefits": {
+    "title": "Benefits of Our Process",
+    "items": [
+      {
+        "title": "Complete Transparency",
+        "description": "You are informed about your order status at all stages"
+      },
+      {
+        "title": "Quality Control",
+        "description": "Product quality is controlled and guaranteed at every stage"
+      },
+      {
+        "title": "Continuous Support",
+        "description": "Our team is with you throughout all stages"
+      },
+      {
+        "title": "Transparent Pricing",
+        "description": "All costs are clear and transparent from the beginning"
+      }
+    ]
+  },
+  "activities_title": "Activities in this stage",
+  "deliverables_title": "Deliverables",
+  "required_documents": "Required Documents",
+  "cta": {
+    "title": "Ready to get started?",
+    "subtitle": "Begin your ordering process",
+    "start_process": "Start Order",
+    "contact_us": "Contact Us",
+    "download_guide": "Download Complete Guide"
+  }
+}

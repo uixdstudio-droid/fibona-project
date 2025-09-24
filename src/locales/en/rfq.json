@@ -1,0 +1,158 @@
+{
+  "title": "Quick RFQ",
+  "subtitle": "Request for Quote and Product Sourcing Form",
+  "steps": {
+    "company_info": "Company Information",
+    "items_list": "Items List",
+    "logistics": "Logistics",
+    "attachments": "Attachments",
+    "confirmation": "Confirmation"
+  },
+  "company_info": {
+    "title": "Company and Contact Information",
+    "company_name": "Company Name",
+    "company_name_placeholder": "Enter your full company name",
+    "contact_person": "Contact Person",
+    "contact_person_placeholder": "Full name of responsible person",
+    "email": "Email",
+    "email_placeholder": "example at company.com",
+    "phone": "Phone Number",
+    "phone_placeholder": "+98 912 345 6789",
+    "website": "Website (Optional)",
+    "website_placeholder": "https://www.company.com",
+    "address": "Address",
+    "address_placeholder": "Complete company address"
+  },
+  "items_list": {
+    "title": "Required Items List",
+    "add_item": "Add Item",
+    "item_number": "Item #",
+    "oem_code": "OEM Code",
+    "oem_code_placeholder": "Original manufacturer code",
+    "description": "Description",
+    "description_placeholder": "Product description and technical specifications",
+    "quantity": "Quantity",
+    "quantity_placeholder": "Required quantity",
+    "unit": "Unit",
+    "unit_options": {
+      "piece": "Piece",
+      "kg": "Kilogram",
+      "ton": "Ton",
+      "meter": "Meter",
+      "liter": "Liter",
+      "set": "Set"
+    },
+    "priority": "Priority",
+    "priority_options": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "notes": "Notes",
+    "notes_placeholder": "Additional notes about this item",
+    "remove_item": "Remove Item"
+  },
+  "logistics": {
+    "title": "Logistics Information",
+    "shipping_mode": "Shipping Mode",
+    "shipping_options": {
+      "fcl": "FCL - Full Container Load",
+      "lcl": "LCL - Less than Container Load",
+      "air": "Air Freight",
+      "land": "Land Transport"
+    },
+    "port_preference": "Preferred Port",
+    "port_preference_placeholder": "Destination port (optional)",
+    "delivery_address": "Delivery Address",
+    "delivery_address_placeholder": "Final delivery address",
+    "urgency": "Urgency",
+    "urgency_options": {
+      "urgent": "Urgent (less than 2 weeks)",
+      "normal": "Normal (2-4 weeks)",
+      "flexible": "Flexible (more than 4 weeks)"
+    },
+    "special_requirements": "Special Requirements",
+    "special_requirements_placeholder": "Special logistics or packaging requirements"
+  },
+  "attachments": {
+    "title": "Attachments",
+    "csv_upload": "Upload CSV File",
+    "csv_description": "CSV file containing items list (optional)",
+    "csv_format": "Format: OEM Code, Description, Quantity, Unit",
+    "image_upload": "Upload Images",
+    "image_description": "Product images or technical documents",
+    "max_file_size": "Maximum file size: 10 MB",
+    "supported_formats": "Supported formats: CSV, JPG, PNG, PDF",
+    "drag_drop": "Drag files here or click to upload",
+    "upload_progress": "Uploading...",
+    "upload_success": "Upload successful",
+    "upload_error": "Upload error"
+  },
+  "confirmation": {
+    "title": "Final Confirmation",
+    "review_info": "Please review the information below",
+    "consent": "Agreement with Terms",
+    "consent_text": "By submitting this request, I agree to cnNBC's terms and conditions.",
+    "privacy_policy": "Privacy Policy",
+    "terms_conditions": "Terms & Conditions",
+    "submit_rfq": "Submit RFQ",
+    "edit_info": "Edit Information"
+  },
+  "success": {
+    "title": "Your RFQ has been submitted successfully",
+    "subtitle": "We will contact you soon",
+    "tracking_code": "Tracking Code",
+    "tracking_code_description": "Use this code to track your RFQ status",
+    "next_steps": "Next Steps",
+    "response_time": "Response time: Less than 2 hours",
+    "email_confirmation": "Email confirmation sent",
+    "project_manager": "Your project manager: Ali Ahmadi",
+    "contact_info": "Contact Information",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "new_rfq": "New RFQ",
+    "track_existing": "Track Existing RFQ"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email_invalid": "Invalid email format",
+    "phone_invalid": "Invalid phone number",
+    "quantity_positive": "Quantity must be greater than zero",
+    "file_too_large": "File size exceeds maximum allowed",
+    "file_type_invalid": "File type not supported",
+    "min_items": "At least one item must be added"
+  },
+  "items_list": {
+    "subtitle": "Add the items you need",
+    "unit_placeholder": "Select unit",
+    "priority_placeholder": "Select priority",
+    "items": "items"
+  },
+  "logistics": {
+    "subtitle": "Shipping and delivery information",
+    "shipping_mode_placeholder": "Select shipping mode",
+    "urgency_placeholder": "Select urgency",
+    "shipping_info_title": "Shipping Mode Information",
+    "shipping_info": {
+      "fcl": "Full Container Load - Suitable for high volume",
+      "lcl": "Less than Container Load - Suitable for medium volume",
+      "air": "Air Freight - Fast and expensive",
+      "land": "Land Transport - Economical and reliable"
+    }
+  },
+  "attachments": {
+    "subtitle": "Upload related files",
+    "uploaded_files": "Uploaded Files",
+    "requirements_title": "File Requirements",
+    "optional_note": "File upload is optional",
+    "files_selected": "files selected",
+    "images": "Images",
+    "files": "files"
+  },
+  "confirmation": {
+    "subtitle": "Review and confirm your information",
+    "and": "and"
+  }
+}
