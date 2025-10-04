@@ -48,15 +48,15 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('Fibona-website/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Build application
-        run: pnpm build
+        run: cd Fibona-website && pnpm build
         env:
           NODE_ENV: production
           VITE_APP_ENV: staging
@@ -129,15 +129,15 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('Fibona-website/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Build application
-        run: pnpm build
+        run: cd Fibona-website && pnpm build
         env:
           NODE_ENV: production
           VITE_APP_ENV: production
@@ -229,22 +229,22 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
+        run: cd Fibona-website && pnpm exec playwright install --with-deps
 
       - name: Run smoke tests on staging
         if: needs.deploy-staging.result == 'success'
         run: |
-          pnpm test:e2e --config=playwright.staging.config.ts
+          cd Fibona-website && pnpm test:e2e --config=playwright.staging.config.ts
         env:
           BASE_URL: https://nbc-website-staging.netlify.app
 
       - name: Run smoke tests on production
         if: needs.deploy-production.result == 'success'
         run: |
-          pnpm test:e2e --config=playwright.production.config.ts
+          cd Fibona-website && pnpm test:e2e --config=playwright.production.config.ts
         env:
           BASE_URL: https://nbc-website.netlify.app
 

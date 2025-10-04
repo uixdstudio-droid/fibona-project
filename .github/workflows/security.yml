@@ -42,15 +42,15 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('Fibona-website/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Run pnpm audit
-        run: pnpm audit --audit-level moderate
+        run: cd Fibona-website && pnpm audit --audit-level moderate
 
       - name: Run npm audit
         run: npm audit --audit-level moderate
@@ -58,7 +58,7 @@ jobs:
       - name: Check for known vulnerabilities
         run: |
           echo "Checking for known vulnerabilities..."
-          pnpm audit --json > audit-results.json || true
+          cd Fibona-website && pnpm audit --json > audit-results.json || true
           
           # Check if there are any high or critical vulnerabilities
           if [ -f audit-results.json ]; then
@@ -97,7 +97,7 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
@@ -174,12 +174,12 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Check licenses
         run: |
           echo "Checking package licenses..."
-          pnpm list --depth=0 --json > package-list.json
+          cd Fibona-website && pnpm list --depth=0 --json > package-list.json
           
           # Check for problematic licenses
           PROBLEMATIC_LICENSES=("GPL-2.0" "GPL-3.0" "AGPL-3.0" "LGPL-2.1" "LGPL-3.0")
@@ -211,14 +211,14 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: cd Fibona-website && pnpm install --frozen-lockfile
 
       - name: Build application
-        run: pnpm build
+        run: cd Fibona-website && pnpm build
 
       - name: Start local server
         run: |
-          pnpm preview &
+          cd Fibona-website && pnpm preview &
           sleep 10
 
       - name: Check security headers
