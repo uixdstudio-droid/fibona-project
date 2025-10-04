@@ -5,5 +5,5 @@ import { test, expect } from '@playwright/test';
 test('visits the app root url', async ({ page }) => {
   await page.goto('/');
   // Check that the page loads with Persian content (default language)
-  await expect(page.locator('h1')).toContainText('کیفیت پایدار');
+  await expect(page.locator('h1')).toContainText('بازاریابی تمام‌قیفی با اطمینان از انطباق');
 })
