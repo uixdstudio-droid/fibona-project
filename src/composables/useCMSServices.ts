@@ -14,7 +14,7 @@ import type { Service, ServiceQueryParams, UseCMSServicesReturn } from '@/types/
 import { useI18n } from 'vue-i18n'
 
 export function useCMSServices(): UseCMSServicesReturn {
-  const { tm, locale } = useI18n()
+  const { locale } = useI18n()
   
   // State
   const services = ref<Service[]>([])
@@ -61,7 +61,7 @@ export function useCMSServices(): UseCMSServicesReturn {
       
       // Cache the response
       cache.set(cacheKey, data)
-    } catch (err: any) {
+    } catch (err: unknown) {
       error.value = err.message || 'Failed to fetch services'
       console.error('[useCMSServices] Error fetching services:', err)
 
@@ -99,7 +99,7 @@ export function useCMSServices(): UseCMSServicesReturn {
       
       loading.value = false
       return data
-    } catch (err: any) {
+    } catch (err: unknown) {
       error.value = err.message || 'Failed to fetch service'
       console.error('[useCMSServices] Error fetching service:', err)
       loading.value = false

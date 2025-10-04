@@ -107,7 +107,7 @@ export interface ApiError {
   error: {
     code: number
     message: string
-    details?: Record<string, any>
+    details?: Record<string, unknown>
   }
 }
 

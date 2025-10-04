@@ -84,7 +84,7 @@ export async function apiRequest<T>(
   try {
     const response = await apiClient.request<T>(config)
     return response.data
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -96,10 +96,10 @@ export const api = {
   get: <T>(url: string, config?: AxiosRequestConfig) =>
     apiRequest<T>({ ...config, method: 'GET', url }),
   
-  post: <T>(url: string, data?: any, config?: AxiosRequestConfig) =>
+  post: <T>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     apiRequest<T>({ ...config, method: 'POST', url, data }),
   
-  put: <T>(url: string, data?: any, config?: AxiosRequestConfig) =>
+  put: <T>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
     apiRequest<T>({ ...config, method: 'PUT', url, data }),
   
   delete: <T>(url: string, config?: AxiosRequestConfig) =>

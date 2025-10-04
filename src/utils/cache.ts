@@ -9,7 +9,7 @@ import type { CacheEntry } from '@/types/cms'
 import { apiConfig } from '@/config/api'
 
 class CacheManager {
-  private memoryCache: Map<string, CacheEntry<any>> = new Map()
+  private memoryCache: Map<string, CacheEntry<unknown>> = new Map()
   private readonly prefix = 'fibona_cms_'
 
   /**
@@ -135,7 +135,7 @@ class CacheManager {
   /**
    * Generate cache key from parameters
    */
-  static generateKey(endpoint: string, params?: Record<string, any>): string {
+  static generateKey(endpoint: string, params?: Record<string, unknown>): string {
     if (!params) return endpoint
     const sortedParams = Object.keys(params)
       .sort()

@@ -39,7 +39,7 @@ export function useCMSAssets(): UseCMSAssetsReturn {
     const srcsetParts: string[] = []
     
     // Add variants to srcset
-    Object.entries(asset.variants).forEach(([key, variant]) => {
+    Object.entries(asset.variants).forEach(([, variant]) => {
       if (variant && variant.url && variant.width) {
         srcsetParts.push(`${variant.url} ${variant.width}w`)
       }

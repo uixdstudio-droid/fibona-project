@@ -13,10 +13,10 @@ import type { UseCMSContentReturn } from '@/types/cms'
 
 export interface UseCMSContentOptions<T> {
   endpoint: string
-  params?: Record<string, any>
+  params?: Record<string, unknown>
   immediate?: boolean
   cacheTTL?: number
-  onError?: (error: any) => void
+  onError?: (error: Error) => void
   onSuccess?: (data: T) => void
   fallbackData?: T
 }
@@ -76,7 +76,7 @@ export function useCMSContent<T>(
       if (apiConfig.debug) {
         console.log(`[useCMSContent] Fetched data from ${endpoint}`, response)
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       error.value = err.message || 'Failed to fetch content'
       console.error(`[useCMSContent] Error fetching ${endpoint}:`, err)
       
