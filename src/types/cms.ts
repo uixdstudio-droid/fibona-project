@@ -42,7 +42,7 @@ export interface AssetVariant {
 }
 
 export interface AssetVariants {
-  [key: string]: AssetVariant
+  [key: string]: AssetVariant | undefined
   '320w'?: AssetVariant
   '960w'?: AssetVariant
   '1600w'?: AssetVariant
@@ -141,6 +141,8 @@ export interface UseCMSServicesReturn {
   fetchServices: (params?: ServiceQueryParams) => Promise<void>
   fetchServiceBySlug: (slug: string) => Promise<Service | null>
   clearCache: () => void
+  hasServices: Ref<boolean>
+  isEmpty: Ref<boolean>
 }
 
 export interface UseCMSContentReturn<T> {
@@ -153,8 +155,13 @@ export interface UseCMSContentReturn<T> {
 
 export interface UseCMSAssetsReturn {
   getAssetUrl: (asset: Asset, variant?: string) => string
-  getResponsiveImageProps: (asset: Asset) => ResponsiveImageProps
+  getResponsiveImageProps: (asset: Asset, alt?: string) => ResponsiveImageProps
   getBlurDataUrl: (asset: Asset) => string | undefined
+  generateSrcSet: (asset: Asset) => string
+  getOptimalVariant: (asset: Asset, viewportWidth: number) => string
+  formatFileSize: (bytes: number) => string
+  getAspectRatio: (asset: Asset) => number | null
+  getAspectRatioPadding: (asset: Asset) => string
 }
 
 export interface ResponsiveImageProps {

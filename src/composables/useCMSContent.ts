@@ -5,7 +5,7 @@
  * Provides caching, loading states, and error handling for any endpoint.
  */
 
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onMounted, type Ref } from 'vue'
 import { api } from '@/api/client'
 import { cache, CacheManager } from '@/utils/cache'
 import { apiConfig } from '@/config/api'
@@ -130,7 +130,7 @@ export function useCMSContent<T>(
   }
 
   return {
-    data,
+    data: data as Ref<T | null>,
     loading,
     error,
     refetch,

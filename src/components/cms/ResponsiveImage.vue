@@ -16,14 +16,14 @@
     
     <!-- Main image -->
     <img
-      v-show="!isLoading"
+      v-show="!isLoading && imageProps"
       ref="imgRef"
-      :src="imageProps.src"
-      :srcset="imageProps.srcset"
-      :sizes="sizes || imageProps.sizes"
-      :alt="alt || imageProps.alt"
-      :width="imageProps.width"
-      :height="imageProps.height"
+      :src="imageProps?.src"
+      :srcset="imageProps?.srcset"
+      :sizes="sizes || imageProps?.sizes"
+      :alt="alt || imageProps?.alt"
+      :width="imageProps?.width"
+      :height="imageProps?.height"
       :loading="loading"
       :decoding="decoding"
       class="responsive-image"

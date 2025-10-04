@@ -132,7 +132,7 @@
                 :alt="service.title"
                 class="rounded-lg -mx-4 -mt-4 mb-2"
                 object-fit="cover"
-                aspect-ratio="1.5"
+                :aspect-ratio="1.5"
               />
               
               <Badge variant="primary" size="sm" class="w-fit">
