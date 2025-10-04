@@ -62,7 +62,8 @@ export function useCMSServices(): UseCMSServicesReturn {
       // Cache the response
       cache.set(cacheKey, data)
     } catch (err: unknown) {
-      error.value = err.message || 'Failed to fetch services'
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch services'
+      error.value = errorMessage
       console.error('[useCMSServices] Error fetching services:', err)
 
       // No fallback - services must come from CMS only
@@ -100,7 +101,8 @@ export function useCMSServices(): UseCMSServicesReturn {
       loading.value = false
       return data
     } catch (err: unknown) {
-      error.value = err.message || 'Failed to fetch service'
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch service'
+      error.value = errorMessage
       console.error('[useCMSServices] Error fetching service:', err)
       loading.value = false
       return null

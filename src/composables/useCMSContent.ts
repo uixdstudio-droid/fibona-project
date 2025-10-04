@@ -77,7 +77,8 @@ export function useCMSContent<T>(
         console.log(`[useCMSContent] Fetched data from ${endpoint}`, response)
       }
     } catch (err: unknown) {
-      error.value = err.message || 'Failed to fetch content'
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch content'
+      error.value = errorMessage
       console.error(`[useCMSContent] Error fetching ${endpoint}:`, err)
       
       // Use fallback data if provided
@@ -88,7 +89,7 @@ export function useCMSContent<T>(
       }
       
       // Call error callback
-      if (onError) onError(err)
+      if (onError) onError(err instanceof Error ? err : new Error(errorMessage))
     } finally {
       loading.value = false
     }
