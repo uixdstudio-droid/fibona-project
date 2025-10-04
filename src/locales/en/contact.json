@@ -1,1 +1,83 @@
-{}
+{
+  "title": "Contact Us",
+  "subtitle": "We're here to help you",
+  "description": "Have a question? Want to work with us? Or just want to say hello? We'd love to hear from you.",
+  
+  "contact_info": {
+    "title": "Contact Information",
+    "address": {
+      "title": "Address",
+      "value": "Tehran, Valiasr Street, No. 123, 4th Floor"
+    },
+    "phone": {
+      "title": "Phone",
+      "value": "+98 21 1234 5678"
+    },
+    "email": {
+      "title": "Email",
+      "value": "info@fibona.com"
+    },
+    "hours": {
+      "title": "Business Hours",
+      "value": "Saturday to Thursday: 9:00 AM - 6:00 PM"
+    }
+  },
+  
+  "business_hours": {
+    "title": "Business Hours",
+    "days": [
+      {
+        "name": "Saturday to Wednesday",
+        "hours": "9:00 AM - 6:00 PM"
+      },
+      {
+        "name": "Thursday",
+        "hours": "9:00 AM - 2:00 PM"
+      },
+      {
+        "name": "Friday",
+        "hours": "Closed"
+      }
+    ]
+  },
+  
+  "form": {
+    "title": "Send Message",
+    "name": "Full Name",
+    "name_placeholder": "Enter your full name",
+    "email": "Email",
+    "email_placeholder": "Enter your email address",
+    "subject": "Subject",
+    "subject_placeholder": "Enter your message subject",
+    "message": "Message",
+    "message_placeholder": "Write your message here...",
+    "submit": "Send Message"
+  },
+  
+  "map": {
+    "title": "Our Location",
+    "placeholder": "Map will be displayed here"
+  },
+  
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How can I contact you?",
+        "answer": "You can reach us by phone, email, or through our contact form. We'll get back to you as soon as possible."
+      },
+      {
+        "question": "What are your business hours?",
+        "answer": "We're available from Saturday to Wednesday from 9 AM to 6 PM, and Thursday from 9 AM to 2 PM."
+      },
+      {
+        "question": "Do you provide services nationwide?",
+        "answer": "Yes, we provide our services throughout Iran and are ready to work with clients from all over the country."
+      },
+      {
+        "question": "How long does it take to get a response?",
+        "answer": "We typically respond to your inquiries within 24 business hours."
+      }
+    ]
+  }
+}

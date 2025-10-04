@@ -1,233 +1,471 @@
 <template>
-  <div class="min-h-screen py-20" :dir="isRTL ? 'rtl' : 'ltr'">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Header Section -->
-      <div class="text-center mb-16">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          {{ $t('services.title') }}
-        </h1>
-        <p class="text-xl text-gray-600 mb-4">
-          {{ $t('services.subtitle') }}
-        </p>
-        <p class="text-lg text-gray-500 max-w-3xl mx-auto">
-          {{ $t('services.description') }}
-        </p>
-      </div>
-
-      <!-- Services Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
-        <div
-          v-for="(service, key) in services"
-          :key="key"
-          class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow p-8"
-        >
-          <!-- Service Header -->
-          <div class="flex items-center mb-6" :class="isRTL ? 'flex-row-reverse' : ''">
-            <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center" :class="isRTL ? 'ml-4' : 'mr-4'">
-              <Icon :name="service.icon || 'star'" class="w-8 h-8 text-primary-600" />
-            </div>
-            <div>
-              <h2 class="text-2xl font-bold text-gray-900 mb-2">{{ service.title }}</h2>
-              <p class="text-gray-600">{{ service.subtitle }}</p>
-            </div>
-          </div>
-
-          <!-- Service Description -->
-          <p class="text-gray-700 mb-6">{{ service.description }}</p>
-
-          <!-- Features -->
-          <div class="mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-3">
-              {{ $t('services.key_features') }}
-            </h3>
-            <ul class="space-y-2">
-              <li
-                v-for="feature in service.features"
-                :key="feature"
-                class="flex items-start" :class="isRTL ? 'flex-row-reverse' : ''"
-              >
-                <Icon name="check" class="w-5 h-5 text-green-500 mt-0.5" :class="isRTL ? 'ml-2' : 'mr-2'" />
-                <span class="text-gray-700">{{ feature }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- SLA Information -->
-          <div class="bg-gray-50 rounded-lg p-4 mb-6">
-            <h4 class="font-semibold text-gray-900 mb-3">
-              {{ $t('services.sla_title') }}
-            </h4>
-            <div class="grid grid-cols-2 gap-3 text-sm">
-              <div v-for="(value, key) in service.sla" :key="key" class="flex justify-between">
-                <span class="text-gray-600">{{ $t(`services.sla_labels.${key}`) }}:</span>
-                <span class="font-medium text-primary-600">{{ value }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Includes/Excludes -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <h4 class="font-semibold text-green-700 mb-2">
-                {{ $t('services.includes') }}
-              </h4>
-              <ul class="space-y-1 text-sm">
-                <li
-                  v-for="item in service.includes"
-                  :key="item"
-                  class="flex items-start" :class="isRTL ? 'flex-row-reverse' : ''"
-                >
-                  <Icon name="check" class="w-4 h-4 text-green-500 mt-0.5" :class="isRTL ? 'ml-1' : 'mr-1'" />
-                  <span class="text-gray-700">{{ item }}</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="font-semibold text-red-700 mb-2">
-                {{ $t('services.excludes') }}
-              </h4>
-              <ul class="space-y-1 text-sm">
-                <li
-                  v-for="item in service.excludes"
-                  :key="item"
-                  class="flex items-start" :class="isRTL ? 'flex-row-reverse' : ''"
-                >
-                  <Icon name="check" class="w-4 h-4 text-red-500 mt-0.5" :class="isRTL ? 'ml-1' : 'mr-1'" />
-                  <span class="text-gray-700">{{ item }}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLA Metrics Section -->
-      <div class="bg-gradient-to-r from-primary-600 to-primary-800 rounded-2xl p-12 text-white mb-20">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold mb-4">
-            {{ $t('services.sla_section.title') }}
-          </h2>
-          <p class="text-xl text-primary-100">
-            {{ $t('services.sla_section.subtitle') }}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div
-            v-for="metric in slaMetrics"
-            :key="metric.title"
-            class="text-center"
+  <div class="bg-white text-gray-900 services-page">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-600 text-white services-hero">
+      <Container size="xl" class="relative z-10 py-24 md:py-32">
+        <Stack spacing="lg" :align="isRTL ? 'end' : 'start'">
+          <Badge variant="secondary" size="sm" class="text-primary-700">
+            {{ t('services.hero.eyebrow') }}
+          </Badge>
+          <Heading
+            variant="display-1"
+            weight="extrabold"
+            color="white"
+            :align="isRTL ? 'right' : 'left'"
+            class="leading-tight"
           >
-            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span class="text-2xl font-bold">{{ metric.value }}</span>
-            </div>
-            <h3 class="text-lg font-semibold mb-2">{{ metric.title }}</h3>
-            <p class="text-sm text-primary-100">{{ metric.description }}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Process Overview -->
-      <div class="mb-20">
-        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
-          {{ $t('services.process_overview.title') }}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div
-            v-for="(step, index) in processSteps"
-            :key="index"
-            class="text-center"
+            {{ t('services.hero.title') }}
+          </Heading>
+          <Text
+            variant="lead"
+            color="white"
+            :align="isRTL ? 'right' : 'left'"
+            max-width="3xl"
+            class="text-white/90"
           >
-            <div class="w-16 h-16 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">
-              {{ index + 1 }}
-            </div>
-            <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ step.title }}</h3>
-            <p class="text-gray-600 text-sm">{{ step.description }}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA Section -->
-      <div class="text-center">
-        <div class="bg-gray-50 rounded-2xl p-12">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">
-            {{ $t('services.cta.title') }}
-          </h2>
-          <p class="text-xl text-gray-600 mb-8">
-            {{ $t('services.cta.subtitle') }}
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            {{ t('services.hero.subtitle') }}
+          </Text>
+          <Stack
+            direction="horizontal"
+            spacing="sm"
+            wrap
+            align="center"
+            :justify="isRTL ? 'end' : 'start'"
+          >
             <Button
-              :text="$t('services.cta.contact_us')"
+              :text="t('services.hero.primary_cta')"
               variant="primary"
               size="lg"
-              @click="$router.push('/contact')"
+              class="min-w-[170px]"
+              @click="goTo('contact')"
             />
             <Button
-              :text="$t('services.cta.get_quote')"
+              :text="t('services.hero.secondary_cta')"
               variant="outline"
               size="lg"
-              @click="$router.push('/rfq')"
+              class="min-w-[170px] border-white text-white hover:bg-white hover:text-primary-700"
+              @click="goTo('downloads')"
             />
-            <Button
-              :text="$t('services.cta.download_catalog')"
-              variant="ghost"
-              size="lg"
-              @click="$router.push('/downloads')"
-            />
+          </Stack>
+        </Stack>
+      </Container>
+      <div class="absolute inset-0 opacity-30 pointer-events-none" aria-hidden="true">
+        <div class="absolute -left-32 -top-32 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
+        <div class="absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="py-20">
+      <Container size="xl">
+        <Stack spacing="xl" align="center">
+          <Heading variant="display-2" align="center">
+            {{ t('services.overview.title') }}
+          </Heading>
+          <Grid :cols="{ base: 1, md: 3 }" gap="lg">
+            <Card
+              v-for="(item, index) in overviewItems"
+              :key="item.title + index"
+              variant="outlined"
+              padding="lg"
+            >
+              <Stack spacing="sm">
+                <Heading variant="heading-3">
+                  {{ item.title }}
+                </Heading>
+                <Text color="muted">
+                  {{ item.description }}
+                </Text>
+              </Stack>
+            </Card>
+          </Grid>
+        </Stack>
+      </Container>
+    </section>
+
+    <!-- Services -->
+    <section class="py-20 bg-gray-50">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" color="default" align="center">
+            {{ t('services.services.title') }}
+          </Heading>
+          <Text variant="lead" align="center" color="default" max-width="3xl">
+            {{ t('services.services.subtitle') }}
+          </Text>
+        </Stack>
+        
+        <!-- Loading State -->
+        <LoadingState
+          v-if="servicesLoading"
+          variant="skeleton"
+          :count="6"
+          :columns="3"
+          class="mt-12"
+        />
+        
+        <!-- Error State -->
+        <ErrorState
+          v-else-if="servicesError"
+          variant="error"
+          :message="servicesError"
+          show-retry
+          @retry="fetchServices"
+          class="mt-12"
+        />
+        
+        <!-- Empty State -->
+        <div v-else-if="serviceItems.length === 0" class="mt-12 text-center py-16">
+          <div class="max-w-md mx-auto">
+            <div class="mb-4">
+              <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+            </div>
+            <Heading variant="heading-2" color="default" align="center" class="mb-2">
+              {{ t('services.empty.title', 'No Services Available') }}
+            </Heading>
+            <Text color="muted" align="center" class="mb-6">
+              {{ t('services.empty.description', 'Services will appear here once they are created and published in the admin panel.') }}
+            </Text>
+            <Stack direction="horizontal" spacing="sm" justify="center">
+              <Button
+                :text="t('services.empty.contact_cta', 'Contact Us')"
+                variant="primary"
+                @click="goTo('contact')"
+              />
+              <Button
+                v-if="isDevelopment"
+                text="Open Admin Panel"
+                variant="outline"
+                @click="openAdminPanel"
+              />
+            </Stack>
           </div>
         </div>
-      </div>
-    </div>
+        
+        <!-- Services Grid -->
+        <Grid v-else :cols="{ base: 1, md: 2, xl: 3 }" gap="lg" class="mt-12">
+          <Card
+            v-for="service in serviceItems"
+            :key="service.id || service.title"
+            variant="elevated"
+            padding="lg"
+            interactive
+          >
+            <Stack spacing="md">
+              <!-- Hero Image (if from CMS) -->
+              <ResponsiveImage
+                v-if="service.hero_asset"
+                :asset="service.hero_asset"
+                :alt="service.title"
+                class="rounded-lg -mx-4 -mt-4 mb-2"
+                object-fit="cover"
+              />
+              
+              <Stack spacing="xs">
+                <Heading variant="heading-3" color="default">
+                  {{ service.title }}
+                </Heading>
+                <Text variant="caption" color="primary">
+                  {{ service.subtitle }}
+                </Text>
+              </Stack>
+              <Text color="default">
+                {{ service.description }}
+              </Text>
+              <Stack v-if="service.benefits && service.benefits.length > 0" spacing="xs">
+                <Text variant="caption" color="default" class="uppercase tracking-widest">
+                  {{ t('services.services.benefits_label') }}
+                </Text>
+                <ul class="space-y-2 text-sm text-gray-800">
+                  <li
+                    v-for="benefit in service.benefits"
+                    :key="benefit"
+                    class="flex items-start gap-2"
+                  >
+                    <Icon name="check" class="mt-0.5 text-primary-600" />
+                    <span>{{ benefit }}</span>
+                  </li>
+                </ul>
+              </Stack>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
+    </section>
+
+    <!-- Metrics -->
+    <section class="py-20">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" color="default" align="center">
+            {{ t('services.metrics.title') }}
+          </Heading>
+        </Stack>
+        <Grid :cols="{ base: 1, md: 2, xl: 4 }" gap="lg" class="mt-12">
+          <Card
+            v-for="(metric, index) in metricItems"
+            :key="metric.label + index"
+            variant="outlined"
+            padding="lg"
+            class="text-center"
+          >
+            <Stack spacing="sm" align="center">
+              <Heading variant="display-2" color="primary" align="center">
+                {{ metric.value }}
+              </Heading>
+              <Heading variant="heading-4" color="default" align="center">
+                {{ metric.label }}
+              </Heading>
+              <Text color="default" align="center">
+                {{ metric.description }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
+    </section>
+
+    <!-- Enablement -->
+    <section class="py-20 bg-primary-900 text-white">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" color="white" align="center">
+            {{ t('services.enablement.title') }}
+          </Heading>
+          <Text variant="lead" color="white" align="center" max-width="3xl" class="text-white/85">
+            {{ t('services.enablement.subtitle') }}
+          </Text>
+        </Stack>
+        <Grid :cols="{ base: 1, md: 3 }" gap="lg" class="mt-12">
+          <Card
+            v-for="(item, index) in enablementItems"
+            :key="item.title + index"
+            variant="ghost"
+            padding="lg"
+            class="bg-white/10"
+          >
+            <Stack spacing="sm">
+              <Heading variant="heading-3" color="white">
+                {{ item.title }}
+              </Heading>
+              <Text color="white" class="text-white/85">
+                {{ item.description }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
+    </section>
+
+    <!-- Process -->
+    <section class="py-20">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" color="default" align="center">
+            {{ t('services.process.title') }}
+          </Heading>
+          <Text variant="lead" align="center" color="default" max-width="3xl">
+            {{ t('services.process.subtitle') }}
+          </Text>
+        </Stack>
+        <Grid :cols="{ base: 1, md: 2, xl: 4 }" gap="lg" class="mt-12">
+          <Card
+            v-for="(step, index) in processSteps"
+            :key="step.title + index"
+            variant="outlined"
+            padding="lg"
+            class="text-center"
+          >
+            <Stack spacing="sm" align="center">
+              <Badge variant="primary" size="lg" class="rounded-3xl">
+                {{ index + 1 }}
+              </Badge>
+              <Heading variant="heading-3" color="default" align="center">
+                {{ step.title }}
+              </Heading>
+              <Text color="default" align="center">
+                {{ step.description }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 bg-gray-50">
+      <Container size="md">
+        <Card variant="elevated" padding="xl" class="bg-white">
+          <Stack spacing="lg" align="center">
+            <Heading variant="display-2" color="default" align="center">
+              {{ t('services.cta.title') }}
+            </Heading>
+            <Text variant="lead" align="center" color="default" max-width="3xl">
+              {{ t('services.cta.subtitle') }}
+            </Text>
+            <Stack direction="horizontal" spacing="sm" align="center" wrap justify="center">
+              <Button
+                :text="t('services.cta.primary_cta')"
+                variant="primary"
+                size="lg"
+                class="min-w-[180px]"
+                @click="goTo('contact')"
+              />
+              <Button
+                :text="t('services.cta.secondary_cta')"
+                variant="outline"
+                size="lg"
+                class="min-w-[180px]"
+                @click="goTo('downloads')"
+              />
+            </Stack>
+          </Stack>
+        </Card>
+      </Container>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import Badge from '../components/ui/Badge.vue'
 import Button from '../components/ui/Button.vue'
+import Card from '../components/ui/Card.vue'
+import Container from '../components/ui/Container.vue'
+import Grid from '../components/ui/Grid.vue'
+import Heading from '../components/ui/Heading.vue'
 import Icon from '../components/ui/Icon.vue'
+import Stack from '../components/ui/Stack.vue'
+import Text from '../components/ui/Text.vue'
+import LoadingState from '../components/cms/LoadingState.vue'
+import ErrorState from '../components/cms/ErrorState.vue'
+import ResponsiveImage from '../components/cms/ResponsiveImage.vue'
+import { useCMSServices } from '@/composables/useCMSServices'
+
+interface OverviewItem {
+  title: string
+  description: string
+}
+
+interface MetricItem {
+  value: string
+  label: string
+  description: string
+}
+
+interface EnablementItem {
+  title: string
+  description: string
+}
+
+interface ProcessStep {
+  title: string
+  description: string
+}
 
 const { t, tm, locale } = useI18n()
+const router = useRouter()
 
 const isRTL = computed(() => locale.value === 'fa')
 
-const services = computed(() => {
-  try {
-    const servicesData = tm('services.services') as Record<string, any>
-    return servicesData || {}
-  } catch (error) {
-    console.error('Services: Error loading services data', error)
-    return {}
-  }
+// Use CMS for services data
+const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices } = useCMSServices()
+
+// Fetch services on mount
+onMounted(async () => {
+  await fetchServices({ limit: 20 })
 })
 
-const slaMetrics = computed(() => {
+// Static data for overview, metrics, etc. (keep in i18n for now)
+const overviewItems = computed<OverviewItem[]>(() => {
   try {
-    const metricsData = tm('services.sla_section.metrics') as Array<{ title: string; value: string; description: string }>
-    return metricsData || []
+    return tm('services.overview.items') as OverviewItem[]
   } catch (error) {
-    console.error('Services: Error loading SLA metrics', error)
+    console.error('Services: unable to load overview items', error)
     return []
   }
 })
 
-const processSteps = computed(() => [
-  {
-    title: t('services.process_steps.consultation'),
-    description: t('services.process_steps.consultation_desc')
-  },
-  {
-    title: t('services.process_steps.planning'),
-    description: t('services.process_steps.planning_desc')
-  },
-  {
-    title: t('services.process_steps.execution'),
-    description: t('services.process_steps.execution_desc')
-  },
-  {
-    title: t('services.process_steps.delivery'),
-    description: t('services.process_steps.delivery_desc')
+// CMS services ONLY - no fallback to static data
+const serviceItems = computed(() => {
+  // Always use CMS data, never fallback to static
+  return cmsServices.value.map(service => ({
+    id: service.id,
+    title: service.title,
+    subtitle: service.summary.substring(0, 100) + '...',
+    description: service.summary,
+    benefits: [], // Benefits can be extracted from body_rich if formatted properly
+    slug: service.slug,
+    hero_asset: service.hero_asset
+  }))
+})
+
+const metricItems = computed<MetricItem[]>(() => {
+  try {
+    return tm('services.metrics.items') as MetricItem[]
+  } catch (error) {
+    console.error('Services: unable to load metrics', error)
+    return []
   }
-])
+})
+
+const enablementItems = computed<EnablementItem[]>(() => {
+  try {
+    return tm('services.enablement.items') as EnablementItem[]
+  } catch (error) {
+    console.error('Services: unable to load enablement items', error)
+    return []
+  }
+})
+
+const processSteps = computed<ProcessStep[]>(() => {
+  try {
+    return tm('services.process.steps') as ProcessStep[]
+  } catch (error) {
+    console.error('Services: unable to load process steps', error)
+    return []
+  }
+})
+
+const isDevelopment = import.meta.env.DEV
+
+const goTo = (routeName: string) => {
+  router.push({ name: `${locale.value}-${routeName}` })
+}
+
+const openAdminPanel = () => {
+  window.open('http://localhost:3001', '_blank')
+}
 </script>
+
+<style scoped>
+.services-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #1d4ed8 100%);
+}
+
+/* Ensure text colors are properly applied */
+.services-page {
+  color: #111827 !important;
+}
+
+.services-page h1,
+.services-page h2,
+.services-page h3,
+.services-page h4,
+.services-page h5,
+.services-page h6 {
+  color: #111827 !important;
+}
+
+.services-page p {
+  color: #111827 !important;
+}
+
+.services-page .text-gray-900 {
+  color: #111827 !important;
+}
+</style>

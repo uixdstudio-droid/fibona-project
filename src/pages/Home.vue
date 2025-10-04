@@ -1,212 +1,404 @@
 <template>
-  <div class="min-h-screen">
+  <div class="min-h-screen bg-gradient-to-b from-white via-white to-primary-50/30">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] pt-24 md:pt-28 overflow-hidden">
-      <!-- Background Image -->
-      <img 
-        :src="heroImg" 
-        alt="" 
-        class="absolute inset-0 h-full w-full object-cover" 
-        aria-hidden="true" 
-        loading="eager" 
-        decoding="async"
-      />
-      
-      <!-- Gradient Overlay -->
-      <div 
-        class="absolute inset-0"
-        :class="isRTL ? 'bg-gradient-to-l from-black/60 via-black/30 to-transparent' : 'bg-gradient-to-r from-black/60 via-black/30 to-transparent'"
-      ></div>
-      
-      <!-- Content -->
-      <div class="absolute inset-0 flex items-center">
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div 
-            class="flex justify-center"
-            :class="isRTL ? 'md:justify-end md:text-right' : 'md:justify-start md:text-left'"
-          >
-            <!-- Text Content with Local Scrim -->
-            <div class="relative text-center max-w-[42ch] md:max-w-[50ch] leading-[1.15]">
-              <!-- Local Text Scrim -->
-              <div 
-                class="absolute -inset-x-3 -inset-y-2 md:-inset-x-4 md:-inset-y-3 -z-10 rounded-xl"
-                :class="isRTL ? 'bg-black/55 md:bg-black/40 backdrop-blur-[2px]' : 'bg-black/55 md:bg-black/40 backdrop-blur-[2px]'"
-              ></div>
-              
-              <!-- Title with Fluid Typography -->
-              <h1 
-                class="text-[clamp(2rem,6vw,3.5rem)] md:text-[clamp(2.5rem,5vw,4rem)] font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]"
-              >
-                {{ $t('home.hero.title') }}
-              </h1>
-              
-              <!-- Subtitle with Fluid Typography -->
-              <p 
-                class="mt-4 text-[clamp(1rem,2.2vw,1.25rem)] text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]"
-              >
-                {{ $t('home.hero.subtitle') }}
-              </p>
-              
-              <!-- CTA Buttons with RTL Order -->
-              <div 
-                class="mt-8 flex flex-wrap gap-4 justify-center"
-                :class="isRTL ? 'md:flex-row-reverse md:justify-end' : 'md:justify-start'"
-              >
-                <Button
-                  :text="$t('home.hero.primary_cta')"
-                  variant="primary"
-                  size="lg"
-                  class="min-w-[150px] min-h-[44px]"
-                  @click="$router.push({ name: `${locale}-rfq` })"
-                />
-                <Button
-                  :text="$t('home.hero.secondary_cta')"
-                  variant="outline"
-                  size="lg"
-                  class="min-w-[150px] min-h-[44px] border-white text-white hover:bg-white hover:text-primary-600"
-                  @click="$router.push({ name: `${locale}-contact` })"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="relative overflow-hidden py-24 md:py-32 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-700 text-white">
+      <div class="absolute inset-0" aria-hidden="true">
+        <div class="absolute -top-32 -left-32 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+        <div class="absolute -bottom-32 -right-32 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
       </div>
+      <Container size="xl" class="relative z-10">
+        <div :class="isRTL ? 'max-w-3xl text-right' : 'max-w-3xl text-left'">
+          <Text
+            variant="overline"
+            color="white"
+            :align="isRTL ? 'right' : 'left'"
+          >
+            {{ t('home.hero.eyebrow') }}
+          </Text>
+          <Heading
+            variant="display-1"
+            weight="extrabold"
+            color="white"
+            :align="isRTL ? 'right' : 'left'"
+            class="drop-shadow-[0_10px_25px_rgba(0,0,0,0.35)]"
+          >
+            {{ t('home.hero.title') }}
+          </Heading>
+          <Text
+            variant="lead"
+            color="white"
+            :align="isRTL ? 'right' : 'left'"
+            class="mt-6 text-white/85"
+          >
+            {{ t('home.hero.subtitle') }}
+          </Text>
+          <Stack
+            direction="horizontal"
+            spacing="sm"
+            wrap
+            align="center"
+            :justify="isRTL ? 'end' : 'start'"
+            class="mt-10"
+          >
+            <Button
+              :text="t('home.hero.primary_cta')"
+              variant="primary"
+              size="lg"
+              class="min-w-[180px]"
+              @click="goToRoute('rfq')"
+            />
+            <Button
+              :text="t('home.hero.secondary_cta')"
+              variant="outline"
+              size="lg"
+              class="min-w-[180px] border-white text-white hover:bg-white hover:text-primary-600"
+              @click="goToRoute('contact')"
+            />
+          </Stack>
+        </div>
+      </Container>
     </section>
 
     <!-- Trust Indicators -->
-    <section class="py-16 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div v-for="indicator in trustIndicators" :key="indicator" class="flex flex-col items-center">
-            <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mb-4">
-              <Icon name="shield-check" class="w-8 h-8 text-primary-600" />
-            </div>
-            <p class="text-sm font-medium text-gray-700">{{ indicator }}</p>
-          </div>
-        </div>
-      </div>
+    <section class="py-16">
+      <Container size="xl">
+        <Grid :cols="{ base: 1, sm: 2, lg: 4 }" gap="lg">
+          <Card
+            v-for="(indicator, index) in trustHighlights"
+            :key="indicator.text + index"
+            variant="ghost"
+            padding="lg"
+            class="bg-white/70 text-center shadow-sm"
+          >
+            <Stack align="center" spacing="sm">
+              <div class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
+                <Icon :name="indicator.icon" class="text-2xl text-primary-600" />
+              </div>
+              <Heading variant="heading-3" align="center" weight="semibold">
+                {{ indicator.text }}
+              </Heading>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
     </section>
 
-    <!-- USP Section -->
+    <!-- Services Section -->
+    <section class="py-20 bg-white/80">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" align="center">
+            {{ t('home.services.title') }}
+          </Heading>
+          <Text variant="lead" align="center" color="default" max-width="3xl">
+            {{ t('home.services.subtitle') }}
+          </Text>
+        </Stack>
+        
+        <!-- Loading State -->
+        <LoadingState
+          v-if="servicesLoading"
+          variant="skeleton"
+          :count="6"
+          :columns="3"
+          class="mt-12"
+        />
+        
+        <!-- Error State -->
+        <ErrorState
+          v-else-if="servicesError"
+          variant="warning"
+          :message="servicesError"
+          show-retry
+          @retry="fetchServices"
+          class="mt-12"
+        />
+        
+        <!-- Services Grid -->
+        <Grid v-else :cols="{ base: 1, md: 2, xl: 3 }" gap="lg" class="mt-12">
+          <Card
+            v-for="service in services"
+            :key="service.id || service.title"
+            variant="outlined"
+            interactive
+            padding="lg"
+          >
+            <Stack spacing="sm">
+              <!-- Hero Image (if from CMS) -->
+              <ResponsiveImage
+                v-if="service.hero_asset"
+                :asset="service.hero_asset"
+                :alt="service.title"
+                class="rounded-lg -mx-4 -mt-4 mb-2"
+                object-fit="cover"
+                aspect-ratio="1.5"
+              />
+              
+              <Badge variant="primary" size="sm" class="w-fit">
+                {{ service.subtitle }}
+              </Badge>
+              <Heading variant="heading-3" color="default">
+                {{ service.title }}
+              </Heading>
+              <Text color="default">
+                {{ service.description }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
+    </section>
+
+    <!-- Case Studies Section -->
     <section class="py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900">
-          {{ $t('home.usp.title') }}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div v-for="(card, key) in uspCards" :key="key" class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
-            <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Icon :name="getUSPIcon(key)" class="w-8 h-8 text-primary-600" />
-            </div>
-            <h3 class="text-xl font-semibold mb-4 text-gray-900">{{ card.title }}</h3>
-            <p class="text-gray-600">{{ card.description }}</p>
-          </div>
-        </div>
-      </div>
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" align="center">
+            {{ t('home.case_studies.title') }}
+          </Heading>
+          <Text variant="lead" align="center" color="default" max-width="3xl">
+            {{ t('home.case_studies.subtitle') }}
+          </Text>
+        </Stack>
+        
+        <!-- Loading State -->
+        <LoadingState
+          v-if="useCasesLoading"
+          variant="skeleton"
+          :count="3"
+          :columns="3"
+          class="mt-12"
+        />
+        
+        <!-- Error State -->
+        <ErrorState
+          v-else-if="useCasesError"
+          variant="warning"
+          :message="useCasesError"
+          class="mt-12"
+        />
+        
+        <!-- Case Studies Grid -->
+        <Grid v-else :cols="{ base: 1, lg: 3 }" gap="lg" class="mt-12">
+          <Card
+            v-for="study in caseStudies"
+            :key="study.id || study.title"
+            variant="elevated"
+            padding="lg"
+            interactive
+          >
+            <Stack spacing="md">
+              <Badge variant="secondary" size="sm" class="w-fit">
+                {{ study.category }}
+              </Badge>
+              <Heading variant="heading-3">
+                {{ study.title }}
+              </Heading>
+              <Text v-if="study.result" variant="lead" color="primary">
+                {{ study.result }}
+              </Text>
+              <Text color="default">
+                {{ study.summary }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+      </Container>
     </section>
 
     <!-- Process Section -->
-    <section class="py-20 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900">
-          {{ $t('home.process.title') }}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-          <div v-for="(step, index) in processSteps" :key="index" class="text-center">
-            <div class="w-12 h-12 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
-              {{ index + 1 }}
-            </div>
-            <h3 class="text-lg font-semibold mb-2 text-gray-900">{{ step.title }}</h3>
-            <p class="text-sm text-gray-600 mb-2">{{ step.description }}</p>
-            <p class="text-xs text-primary-600 font-medium">{{ step.duration }}</p>
-          </div>
-        </div>
-        <div class="text-center mt-12">
+    <section class="py-20 bg-white/90">
+      <Container size="xl">
+        <Stack spacing="lg" align="center">
+          <Heading variant="display-2" align="center">
+            {{ t('home.process.title') }}
+          </Heading>
+        </Stack>
+        <Grid :cols="{ base: 1, md: 2, xl: 4 }" gap="lg" class="mt-12">
+          <Card
+            v-for="(step, index) in processSteps"
+            :key="step.title + index"
+            variant="ghost"
+            padding="lg"
+            class="text-center"
+          >
+            <Stack spacing="sm" align="center">
+              <Badge variant="primary" size="lg" class="rounded-3xl">
+                {{ index + 1 }}
+              </Badge>
+              <Heading variant="heading-3" align="center">
+                {{ step.title }}
+              </Heading>
+              <Text color="default" align="center">
+                {{ step.description }}
+              </Text>
+              <Text variant="caption" color="primary" align="center">
+                {{ step.duration }}
+              </Text>
+            </Stack>
+          </Card>
+        </Grid>
+        <div class="mt-12 text-center">
           <Button
-            :text="$t('home.process.cta')"
+            :text="t('home.process.cta')"
             variant="primary"
             size="lg"
-            @click="$router.push({ name: `${locale}-process` })"
+            @click="goToRoute('process')"
           />
         </div>
-      </div>
+      </Container>
     </section>
 
-    <!-- Partners Section -->
-    <section class="py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900">
-          {{ $t('home.partners.title') }}
-        </h2>
-        <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
-          <h3 class="text-2xl font-semibold mb-4 text-gray-900">{{ $t('home.partners.featured.name') }}</h3>
-          <p class="text-gray-600 mb-2">{{ $t('home.partners.featured.location') }}</p>
-          <p class="text-gray-600 mb-4">{{ $t('home.partners.featured.specialization') }}</p>
-          <p class="text-primary-600 font-medium">{{ $t('home.partners.featured.website') }}</p>
-        </div>
-        <div class="text-center mt-8">
-          <Button
-            :text="$t('home.partners.cta')"
-            variant="outline"
-            size="lg"
-            @click="$router.push({ name: `${locale}-suppliers` })"
-          />
-        </div>
-      </div>
+    <!-- Contact Section -->
+    <section class="py-24">
+      <Container size="md">
+        <Card variant="elevated" padding="xl" class="bg-white">
+          <Stack spacing="lg" align="center">
+            <Stack spacing="sm" align="center">
+              <Heading variant="display-2" align="center">
+                {{ t('home.contact.title') }}
+              </Heading>
+              <Text variant="lead" align="center" color="default" max-width="3xl">
+                {{ t('home.contact.subtitle') }}
+              </Text>
+            </Stack>
+            <Stack direction="horizontal" spacing="sm" align="center" wrap justify="center">
+              <Button
+                :text="t('home.contact.primary_cta')"
+                variant="primary"
+                size="lg"
+                class="min-w-[180px]"
+                @click="goToRoute('contact')"
+              />
+              <Button
+                :text="t('home.contact.secondary_cta')"
+                variant="outline"
+                size="lg"
+                class="min-w-[180px]"
+                @click="goToRoute('downloads')"
+              />
+            </Stack>
+          </Stack>
+        </Card>
+      </Container>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import Badge from '../components/ui/Badge.vue'
 import Button from '../components/ui/Button.vue'
+import Card from '../components/ui/Card.vue'
+import Container from '../components/ui/Container.vue'
+import Grid from '../components/ui/Grid.vue'
+import Heading from '../components/ui/Heading.vue'
 import Icon from '../components/ui/Icon.vue'
-import heroImg from '@/assets/images/hero/navigating-excellence-essential-tips-for-successful-ship-management-scaled.jpg'
+import Stack from '../components/ui/Stack.vue'
+import Text from '../components/ui/Text.vue'
+import LoadingState from '../components/cms/LoadingState.vue'
+import ErrorState from '../components/cms/ErrorState.vue'
+import ResponsiveImage from '../components/cms/ResponsiveImage.vue'
+import { useCMSServices } from '@/composables/useCMSServices'
+import { useCMSContent } from '@/composables/useCMSContent'
+import type { UseCase } from '@/types/cms'
+
+interface ProcessStep {
+  title: string
+  description: string
+  duration: string
+}
 
 const { t, tm, locale } = useI18n()
 const router = useRouter()
 
 const isRTL = computed(() => locale.value === 'fa')
 
+// Use CMS for services
+const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices } = useCMSServices()
+
+// Use CMS for use cases (case studies)
+const {
+  data: cmsUseCases,
+  loading: useCasesLoading,
+  error: useCasesError
+} = useCMSContent<UseCase[]>({
+  endpoint: '/use-cases',
+  params: { locale: locale.value, limit: 6 },
+  immediate: true
+})
+
+// Fetch services on mount
+onMounted(async () => {
+  await fetchServices({ limit: 6 })
+})
+
 const trustIndicators = computed(() => {
   try {
-    const indicators = tm('home.trust_indicators') as string[]
-    return indicators || []
+    return tm('home.trust_indicators') as string[]
   } catch (error) {
-    console.error('Home: Error loading trust indicators', error)
+    console.error('Home: unable to load trust indicators', error)
     return []
   }
 })
 
-const uspCards = computed(() => {
-  try {
-    const cards = tm('home.usp.cards') as Record<string, { title: string; description: string }>
-    return cards || {}
-  } catch (error) {
-    console.error('Home: Error loading USP cards', error)
-    return {}
+const trustIcons = ['shield-check', 'target', 'currency-dollar', 'heart']
+
+const trustHighlights = computed(() =>
+  trustIndicators.value.map((text, index) => ({
+    text,
+    icon: trustIcons[index] ?? 'star'
+  }))
+)
+
+// Services with CMS data ONLY - no static fallback
+const services = computed(() => {
+  if (cmsServices.value.length > 0) {
+    return cmsServices.value.map(service => ({
+      id: service.id,
+      title: service.title,
+      subtitle: service.summary.substring(0, 50) + '...',
+      description: service.summary,
+      slug: service.slug,
+      hero_asset: service.hero_asset
+    }))
   }
+  
+  // No fallback - return empty array when CMS is empty
+  return []
 })
 
-const processSteps = computed(() => {
+// Case Studies (Use Cases) with CMS data ONLY - no static fallback
+const caseStudies = computed(() => {
+  if (cmsUseCases.value && Array.isArray(cmsUseCases.value) && cmsUseCases.value.length > 0) {
+    return cmsUseCases.value.map(useCase => ({
+      id: useCase.id,
+      title: useCase.title,
+      category: useCase.category,
+      result: useCase.metrics.length > 0 ? useCase.metrics[0] : '',
+      summary: useCase.body_rich.substring(0, 150) + '...',
+      project: useCase.project,
+      event: useCase.event
+    }))
+  }
+  
+  // No fallback - return empty array when CMS is empty
+  return []
+})
+
+const processSteps = computed<ProcessStep[]>(() => {
   try {
-    const steps = tm('home.process.steps') as Array<{ title: string; description: string; duration: string }>
-    return steps || []
+    return tm('home.process.steps') as ProcessStep[]
   } catch (error) {
-    console.error('Home: Error loading process steps', error)
+    console.error('Home: unable to load process steps', error)
     return []
   }
 })
 
-const getUSPIcon = (key: string) => {
-  const iconMap: Record<string, string> = {
-    quality: 'star',
-    traceability: 'eye',
-    network: 'globe',
-    trust: 'heart'
-  }
-  return iconMap[key] || 'star'
+const goToRoute = (routeName: string) => {
+  router.push({ name: `${locale.value}-${routeName}` })
 }
 </script>

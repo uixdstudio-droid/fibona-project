@@ -191,3 +191,28 @@ lighthouse-results/
 audit-results.json
 outdated.json
 package-list.json
+*storybook.log
+storybook-static
+
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Backend specific
+backend/fibona_cms.db
+backend/*.log
+backend/.env
