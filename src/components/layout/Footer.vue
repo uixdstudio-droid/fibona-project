@@ -4,8 +4,8 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         <!-- Company Info -->
         <div class="col-span-1 md:col-span-2">
-          <h3 class="text-lg font-semibold mb-4">cnNBC - بازرگانی مصلا نژاد</h3>
-          <p class="text-gray-300 mb-4">کیفیت پایدار، آرامش خیال، شبکه تأمین جهانی</p>
+          <h3 class="text-lg font-semibold mb-4">{{ $t('meta.company_name') }}</h3>
+          <p class="text-gray-300 mb-4">{{ $t('meta.tagline') }}</p>
           <div class="space-y-2">
             <p class="text-sm text-gray-400">تهران، خیابان ولیعصر، پلاک 123</p>
             <p class="text-sm text-gray-400">تلفن: 021-12345678</p>
@@ -29,7 +29,7 @@
         <div>
           <h4 class="text-md font-semibold mb-4">تماس با ما</h4>
           <div class="space-y-2">
-            <p class="text-sm text-gray-400">info@cnnbc.com</p>
+            <p class="text-sm text-gray-400">info@yourcompany.com</p>
             <p class="text-sm text-gray-400">پشتیبانی 24/7</p>
             <div class="flex space-x-4 mt-4">
               <a href="#" class="text-gray-400 hover:text-white">
@@ -47,7 +47,7 @@
       </div>
 
       <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
-        &copy; {{ new Date().getFullYear() }} cnNBC - بازرگانی مصلا نژاد. تمام حقوق محفوظ است.
+        &copy; {{ new Date().getFullYear() }} {{ $t('meta.company_name') }}. تمام حقوق محفوظ است.
       </div>
     </div>
   </footer>
@@ -61,7 +61,6 @@ const quickLinks = [
   { key: 'home', href: '/', label: 'خانه' },
   { key: 'process', href: '/process', label: 'فرآیند' },
   { key: 'services', href: '/services', label: 'خدمات' },
-  { key: 'suppliers', href: '/suppliers', label: 'شرکای تأمین' },
   { key: 'about', href: '/about', label: 'درباره ما' },
   { key: 'contact', href: '/contact', label: 'تماس' }
 ]

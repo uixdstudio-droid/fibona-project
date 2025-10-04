@@ -1,179 +1,246 @@
 {
-  "title": "Our Process",
-  "subtitle": "How we work from request to delivery",
-  "description": "Our 5-step process ensures every order is completed with the highest quality and complete transparency",
-  "steps": {
-    "order_placement": {
-      "title": "Order Placement",
-      "subtitle": "Receive specifications, inquiry, samples (if needed), agreement",
-      "duration": "1-2 business days",
-      "icon": "document-text",
-      "details": {
-        "description": "In this stage, our team receives and reviews the exact specifications of your required goods",
-        "activities": [
-          "Receive and review technical specifications of goods",
-          "Price inquiry from verified suppliers",
-          "Receive product samples if needed",
-          "Prepare price proposal and conditions",
-          "Sign official agreement"
-        ],
-        "deliverables": [
-          "Official price proposal",
-          "Product samples (if requested)",
-          "Signed agreement",
-          "Order tracking code"
-        ],
-        "required_documents": [
-          "Technical specifications of goods",
-          "Order quantity and volume",
-          "Company documents",
-          "Product samples (optional)"
-        ]
-      }
-    },
-    "china_warehouse": {
-      "title": "China Warehouse Delivery",
-      "subtitle": "Payments, Shipping Mark, customer inventory registration",
-      "duration": "3-5 business days",
-      "icon": "warehouse",
-      "details": {
-        "description": "After order confirmation, goods are delivered to our trusted warehouse in China and prepared",
-        "activities": [
-          "Receive and confirm stage payments",
-          "Prepare and print Shipping Mark",
-          "Initial quality control of goods",
-          "Proper packaging for shipping",
-          "Register inventory in customer system"
-        ],
-        "deliverables": [
-          "Quality control certificate",
-          "Printed Shipping Mark",
-          "Photos of packaged goods",
-          "Inventory report"
-        ],
-        "required_documents": [
-          "Payment confirmation",
-          "Packaging instructions",
-          "Shipping Mark specifications"
-        ]
-      }
-    },
-    "international_shipping": {
-      "title": "International Shipping",
-      "subtitle": "Shipping plan, container reservation, documents",
-      "duration": "7-14 business days",
-      "icon": "truck",
-      "details": {
-        "description": "Goods are shipped using the best transportation method while adhering to all international standards",
-        "activities": [
-          "Plan transportation route",
-          "Reserve container or shipping space",
-          "Prepare customs and shipping documents",
-          "Coordinate with shipping companies",
-          "Continuous tracking of shipping status"
-        ],
-        "deliverables": [
-          "Shipping bill of lading",
-          "Customs documents",
-          "Cargo position report",
-          "Customs delivery confirmation"
-        ],
-        "required_documents": [
-          "Export permits",
-          "Customs documents",
-          "Shipping insurance"
-        ]
-      }
-    },
-    "customs_clearance": {
-      "title": "Customs Clearance",
-      "subtitle": "Customs coordination, cost calculation, delivery and receipt",
-      "duration": "2-3 business days",
-      "icon": "shield-check",
-      "details": {
-        "description": "Our expert team handles all customs clearance procedures with minimum cost and time",
-        "activities": [
-          "Coordinate with destination customs",
-          "Calculate accurate customs costs",
-          "Prepare and submit required documents",
-          "Follow clearance procedures",
-          "Deliver goods and provide receipt"
-        ],
-        "deliverables": [
-          "Customs clearance certificate",
-          "Detailed cost breakdown invoice",
-          "Goods delivery receipt",
-          "Final report"
-        ],
-        "required_documents": [
-          "Customs documents",
-          "Import permits",
-          "Receiver company documents"
-        ]
-      }
-    },
-    "quality_control": {
-      "title": "Quality Control",
-      "subtitle": "Receive feedback, record satisfaction, follow up on repeat orders",
-      "duration": "Ongoing",
-      "icon": "star",
-      "details": {
-        "description": "We stay with you until complete satisfaction and readiness for future orders",
-        "activities": [
-          "Receive customer feedback",
-          "Record satisfaction level",
-          "Review potential issues",
-          "Provide improvement solutions",
-          "Follow up on repeat orders"
-        ],
-        "deliverables": [
-          "Customer satisfaction report",
-          "Improvement suggestions",
-          "Future orders plan",
-          "Project completion certificate"
-        ],
-        "required_documents": [
-          "Customer feedback form",
-          "Quality reports",
-          "Improvement suggestions"
-        ]
-      }
-    }
+  "hero": {
+    "eyebrow": "Delivery Framework",
+    "title": "A Compliance-Ready Process From Brief To Impact",
+    "subtitle": "Every engagement follows a transparent sequence \u2013 from discovery and supplier alignment to analytics-backed optimisation \u2013 so regulated teams stay in control at every milestone.",
+    "primary_cta": "Start Your RFQ",
+    "secondary_cta": "Talk To Our Team"
   },
-  "timeline": {
-    "title": "Overall Timeline",
-    "total_duration": "13-24 business days",
-    "note": "The mentioned times are approximate and may vary depending on product type and conditions"
-  },
-  "benefits": {
-    "title": "Benefits of Our Process",
+  "overview": {
+    "title": "What You Can Expect",
     "items": [
       {
-        "title": "Complete Transparency",
-        "description": "You are informed about your order status at all stages"
+        "title": "Dedicated Orchestration",
+        "description": "Cross-functional pods coordinate suppliers, logistics, and compliance without adding overhead to your team."
       },
       {
-        "title": "Quality Control",
-        "description": "Product quality is controlled and guaranteed at every stage"
+        "title": "Data-Verified Quality",
+        "description": "Stage gates, audit trails, and documentation keep every shipment measurable, traceable, and regulator-ready."
       },
       {
-        "title": "Continuous Support",
-        "description": "Our team is with you throughout all stages"
-      },
-      {
-        "title": "Transparent Pricing",
-        "description": "All costs are clear and transparent from the beginning"
+        "title": "Roll-up Ready Reporting",
+        "description": "Dashboards and executive summaries translate progress, cost, and risk into board-friendly insights."
       }
     ]
   },
-  "activities_title": "Activities in this stage",
-  "deliverables_title": "Deliverables",
-  "required_documents": "Required Documents",
+  "steps": {
+    "title": "Six Repeatable Phases",
+    "subtitle": "Each phase is codified with clear activities, owners, and deliverables so that nothing falls through the cracks.",
+    "items": [
+      {
+        "key": "alignment",
+        "title": "Alignment Workshop",
+        "subtitle": "Scope, compliance checkpoints, and success metrics",
+        "duration": "Days 1-2",
+        "icon": "users",
+        "details": {
+          "description": "We gather requirements, define the regulatory boundaries, and lock in milestones with every stakeholder.",
+          "activities": [
+            "Review technical specifications and target markets",
+            "Surface compliance obligations (HIPAA, GDPR, FINRA, etc.)",
+            "Prioritise SKUs and critical delivery timelines",
+            "Assign responsibilities and escalation paths"
+          ],
+          "deliverables": [
+            "Engagement brief with signed off scope",
+            "Risk & compliance checklist",
+            "Detailed milestone schedule",
+            "Shared communication workspace"
+          ],
+          "required_documents": [
+            "Technical specs & drawings",
+            "Compliance policies",
+            "Internal sign-off matrix"
+          ]
+        }
+      },
+      {
+        "key": "sourcing",
+        "title": "Supplier Sourcing",
+        "subtitle": "Partner selection, sampling, and commercial terms",
+        "duration": "Days 3-7",
+        "icon": "briefcase",
+        "details": {
+          "description": "Our category specialists benchmark verified suppliers, negotiate terms, and deliver samples for review.",
+          "activities": [
+            "Issue RFQs to pre-vetted suppliers across regions",
+            "Evaluate compliance history and certifications",
+            "Coordinate sampling and product validation",
+            "Negotiate pricing, SLAs, and payment structure"
+          ],
+          "deliverables": [
+            "Supplier shortlist with scoring matrix",
+            "Sample kits and validation report",
+            "Commercial proposal & contract draft",
+            "Supplier onboarding checklist"
+          ],
+          "required_documents": [
+            "Sample approval criteria",
+            "Preferred commercial terms"
+          ]
+        }
+      },
+      {
+        "key": "production",
+        "title": "Production & QA",
+        "subtitle": "Manufacturing oversight and quality sign-off",
+        "duration": "Weeks 2-5",
+        "icon": "cog",
+        "details": {
+          "description": "We supervise production, run in-line inspections, and validate output against the agreed tolerances.",
+          "activities": [
+            "Issue production schedule with factory checkpoints",
+            "Run in-process and pre-shipment inspections",
+            "Document deviations and remediation actions",
+            "Capture media and evidence for audit trail"
+          ],
+          "deliverables": [
+            "Inspection reports with photo/video evidence",
+            "Corrective action tracker",
+            "Batch sign-off certificates",
+            "Updated ETA and logistics readiness report"
+          ],
+          "required_documents": [
+            "Inspection standards",
+            "QC acceptance thresholds"
+          ]
+        }
+      },
+      {
+        "key": "logistics",
+        "title": "Integrated Logistics",
+        "subtitle": "Freight booking, customs prep, and in-transit visibility",
+        "duration": "Weeks 5-6",
+        "icon": "ship",
+        "details": {
+          "description": "Our logistics desk secures capacity, manages documentation, and keeps your team updated end-to-end.",
+          "activities": [
+            "Select optimal shipping mode (FCL, LCL, air, road)",
+            "Book carriers and insurance",
+            "Prepare export/import documentation",
+            "Monitor transit status with real-time alerts"
+          ],
+          "deliverables": [
+            "Bill of lading & customs pack",
+            "Live tracking dashboard",
+            "Exception management log",
+            "Delivery handoff plan"
+          ],
+          "required_documents": [
+            "Shipping marks & packing list",
+            "Insurance instructions"
+          ]
+        }
+      },
+      {
+        "key": "clearance",
+        "title": "Customs Clearance",
+        "subtitle": "Broker coordination and duty optimisation",
+        "duration": "+2-4 business days",
+        "icon": "shield-check",
+        "details": {
+          "description": "Licensed brokers coordinate with authorities, optimise duty exposure, and fast-track release.",
+          "activities": [
+            "Submit regulatory filings and declarations",
+            "Manage inspections and document requests",
+            "Reconcile duties, tariffs, and taxes",
+            "Arrange final-mile delivery"
+          ],
+          "deliverables": [
+            "Clearance confirmation",
+            "Duty & tax settlement report",
+            "Final delivery receipt",
+            "Post-import compliance checklist"
+          ],
+          "required_documents": [
+            "Broker power of attorney",
+            "Import licences",
+            "Customer identification"
+          ]
+        }
+      },
+      {
+        "key": "optimisation",
+        "title": "Performance Optimisation",
+        "subtitle": "Feedback, analytics, and continuous improvement",
+        "duration": "Ongoing",
+        "icon": "target",
+        "details": {
+          "description": "We document outcomes, capture feedback, and plan the next cycle with data-backed recommendations.",
+          "activities": [
+            "Run post-mortem and satisfaction survey",
+            "Analyse spend, lead time, and quality trends",
+            "Prioritise improvement initiatives",
+            "Plan re-order or expansion scenarios"
+          ],
+          "deliverables": [
+            "Engagement scorecard",
+            "ROI and efficiency analysis",
+            "Improvement roadmap",
+            "Next-cycle playbook"
+          ],
+          "required_documents": [
+            "Feedback forms",
+            "Performance dashboards"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "title": "Timeline Benchmarks",
+    "note": "Durations reflect typical cycles; highly regulated products may require additional compliance checkpoints.",
+    "items": [
+      {
+        "value": "< 48 hrs",
+        "label": "Proposal & Sampling",
+        "description": "Approved suppliers and commercial terms on your desk fast."
+      },
+      {
+        "value": "14-35 days",
+        "label": "Production & QA",
+        "description": "Includes factory oversight, inspections, and remediation time."
+      },
+      {
+        "value": "7-21 days",
+        "label": "International Transit",
+        "description": "Mode dependent \u2013 we select the optimal balance of speed and cost."
+      },
+      {
+        "value": "2-4 days",
+        "label": "Customs Clearance",
+        "description": "Brokered release with duties reconciled and delivery scheduled."
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Why Our Process Wins Repeat Business",
+    "items": [
+      {
+        "title": "Transparent Governance",
+        "description": "Visibility into every stage, complete with artefacts and approvals."
+      },
+      {
+        "title": "Predictable Lead Times",
+        "description": "Tightly managed hand-offs keep programmes moving on schedule."
+      },
+      {
+        "title": "Continuous Optimisation",
+        "description": "Insights from each cycle feed directly into the next engagement."
+      },
+      {
+        "title": "Partnership Mindset",
+        "description": "One integrated team focused on sustainable, compliant growth."
+      }
+    ]
+  },
   "cta": {
-    "title": "Ready to get started?",
-    "subtitle": "Begin your ordering process",
-    "start_process": "Start Order",
-    "contact_us": "Contact Us",
-    "download_guide": "Download Complete Guide"
-  }
+    "title": "Ready To Activate Your Next Programme?",
+    "subtitle": "Share your requirements and we\u2019ll map the delivery milestones, dependencies, and first wins.",
+    "primary_cta": "Start Your RFQ",
+    "secondary_cta": "Talk To Our Team"
+  },
+  "activities_title": "Key activities",
+  "deliverables_title": "Deliverables",
+  "required_documents": "Required documents"
 }

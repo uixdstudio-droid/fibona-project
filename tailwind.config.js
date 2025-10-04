@@ -1,31 +1,24 @@
+import tokens from './src/design/tokens.json' assert { type: 'json' }
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: ['./index.html', './src/**/*.{vue,js,ts}'],
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#eff6ff',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          900: '#1e3a8a',
-        },
-        success: {
-          500: '#10b981',
-          600: '#059669',
-        }
+        primary: tokens.color.primary,
+        success: tokens.color.success,
+        neutrals: tokens.color.neutral,
       },
       fontFamily: {
-        sans: ['Yekan Bakh', 'Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
-        'yekan': ['Yekan Bakh', 'Vazirmatn', 'Tahoma', 'sans-serif'],
-        'yekan-fanum': ['Yekan Bakh FaNum', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', 'sans-serif'],
-        'yekan-vf': ['Yekan Bakh VF', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', 'sans-serif'],
-        'yekan-fanum-vf': ['Yekan Bakh FaNum VF', 'Yekan Bakh FaNum', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', 'sans-serif'],
+        sans: tokens.font.family.sans,
+        yekan: tokens.font.family.yekan,
+        'yekan-fanum': tokens.font.family.yekanFanum,
+        'yekan-vf': tokens.font.family.yekanVF,
+        'yekan-fanum-vf': tokens.font.family.yekanFanumVF,
       },
-      direction: {
-        rtl: 'rtl',
-      }
+      borderRadius: tokens.radius,
+      boxShadow: tokens.shadow,
     },
   },
   plugins: [

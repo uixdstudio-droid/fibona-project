@@ -1,1 +1,125 @@
-{}
+{
+  "hero": {
+    "eyebrow": "Who We Are",
+    "title": "Specialised Growth Partners For Regulated Industries",
+    "subtitle": "Fibona blends sector expertise, compliant delivery, and performance craftsmanship so your organisation can scale without compromise.",
+    "description": "From discovery to optimisation, our teams operate as an extension of yours \u2013 combining strategy, creative, media, and revenue operations under a single roof.",
+    "primary_cta": "Start A Project",
+    "secondary_cta": "Meet The Team"
+  },
+  "stats": {
+    "items": [
+      {
+        "value": "20+",
+        "label": "Years orchestrating global marketing programmes"
+      },
+      {
+        "value": "6",
+        "label": "Primary industries served with specialist pods"
+      },
+      {
+        "value": "40%",
+        "label": "Average reduction in acquisition costs"
+      },
+      {
+        "value": "94%",
+        "label": "Client satisfaction across multi-year engagements"
+      }
+    ]
+  },
+  "pillars": {
+    "title": "Our Operating Philosophy",
+    "items": [
+      {
+        "icon": "target",
+        "title": "Mission",
+        "description": "Unlock measurable, sustainable growth for regulated brands through integrated marketing, data, and lifecycle experience design."
+      },
+      {
+        "icon": "globe",
+        "title": "Vision",
+        "description": "Become the most trusted growth partner for organisations that navigate high-stakes compliance and complex buyer journeys."
+      },
+      {
+        "icon": "shield-check",
+        "title": "Promise",
+        "description": "Precision, transparency, and accountability embedded in every strategy, experiment, and report we deliver."
+      }
+    ]
+  },
+  "values": {
+    "title": "Values That Guide Every Engagement",
+    "items": [
+      {
+        "title": "Integrity First",
+        "description": "Compliance-ready processes, audit trails, and ethical storytelling underpin all client work."
+      },
+      {
+        "title": "Evidence Over Ego",
+        "description": "We test, learn, and optimise relentlessly \u2013 letting data shape our next move."
+      },
+      {
+        "title": "Client-as-Partner",
+        "description": "Integrated pods work in lockstep with your teams, sharing priorities, context, and wins."
+      },
+      {
+        "title": "Momentum Matters",
+        "description": "We favour clarity, cadence, and decisive execution to keep programmes moving forward."
+      }
+    ]
+  },
+  "timeline": {
+    "title": "Milestones That Shaped Fibona",
+    "entries": [
+      {
+        "year": "2001",
+        "title": "Founded As A Performance Collective",
+        "description": "Former agency leads created Fibona to help regulated brands grow without sacrificing compliance."
+      },
+      {
+        "year": "2006",
+        "title": "Dedicated Industry Pods",
+        "description": "We launched vertical squads for healthcare, fintech, and manufacturing clients."
+      },
+      {
+        "year": "2012",
+        "title": "Global Compliance Framework",
+        "description": "Codified HIPAA, GDPR, and regional standards into our delivery playbooks and QA layers."
+      },
+      {
+        "year": "2017",
+        "title": "Lifecycle & CRO Labs",
+        "description": "Expanded into lifecycle automation, experimentation, and product-led growth services."
+      },
+      {
+        "year": "2023",
+        "title": "Unified Growth Platform",
+        "description": "Introduced consolidated analytics, reporting, and executive dashboards for every partner."
+      }
+    ]
+  },
+  "culture": {
+    "title": "How We Show Up",
+    "subtitle": "The behaviours and rituals that keep our teams inventive and dependable.",
+    "items": [
+      {
+        "title": "Embedded Squads",
+        "description": "Strategists, analysts, creatives, and operations managers sit together with client teams."
+      },
+      {
+        "title": "Feedback Loops",
+        "description": "Weekly retros, quarterly impact reviews, and always-on listening fuel continuous improvement."
+      },
+      {
+        "title": "Learning Rhythm",
+        "description": "Knowledge shares, compliance refreshers, and certification paths keep expertise sharp."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Let\u2019s Build Growth You Can Trust",
+    "subtitle": "Share your objectives and we\u2019ll map the team, roadmap, and first 90 days of impact.",
+    "primary_cta": "Book A Strategy Call",
+    "secondary_cta": "Download Company Overview"
+  }
+}

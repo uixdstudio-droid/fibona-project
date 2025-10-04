@@ -235,7 +235,7 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const { t, tm, locale } = useI18n()
+const { tm, locale } = useI18n()
 
 const isRTL = computed(() => locale.value === 'fa')
 const localConsent = ref(false)
@@ -264,9 +264,8 @@ const getUrgencyLabel = (urgency: string) => {
   }
 }
 
-const handleSubmit = () => {
-  if (localConsent.value) {
-    emit('submit')
-  }
+const editStep = (stepIndex: number) => {
+  emit('edit', stepIndex)
 }
+
 </script>

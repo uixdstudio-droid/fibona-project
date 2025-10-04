@@ -176,7 +176,7 @@ import { useI18n } from 'vue-i18n'
 import Button from '../components/ui/Button.vue'
 import Icon from '../components/ui/Icon.vue'
 
-const { t, tm, locale } = useI18n()
+const { tm, locale } = useI18n()
 
 const isRTL = computed(() => locale.value === 'fa')
 

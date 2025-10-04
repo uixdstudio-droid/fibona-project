@@ -96,7 +96,6 @@
 
 <script setup lang="ts">
 import { reactive, watch, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import Button from '../../ui/Button.vue'
 import FileUpload from '../../ui/FileUpload.vue'
 
@@ -118,8 +117,6 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
-
-const { t } = useI18n()
 
 const localData = reactive({ ...props.attachments })
 

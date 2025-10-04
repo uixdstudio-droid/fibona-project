@@ -1,14 +1,15 @@
 {
   "nav": {
     "home": "Home",
-    "rfq": "RFQ",
+    "rfq": "Start Your RFQ",
     "process": "Process",
     "services": "Services",
-    "suppliers": "Suppliers",
     "about": "About",
     "contact": "Contact",
-    "track": "Track Order",
-    "downloads": "Downloads"
+    "downloads": "Downloads",
+    "menu": "Menu",
+    "open_menu": "Open navigation menu",
+    "close_menu": "Close navigation menu"
   },
   "buttons": {
     "submit": "Submit",
@@ -40,7 +41,7 @@
     "numeric": "Only numbers allowed"
   },
   "meta": {
-    "company_name": "cnNBC - Mosalla Trading",
-    "tagline": "Consistent Quality, Peace of Mind, Global Supply Network"
+    "company_name": "Fibona",
+    "tagline": "End-to-end marketing solutions for regulated industries"
   }
 }

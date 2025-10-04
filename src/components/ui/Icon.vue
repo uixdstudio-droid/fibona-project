@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const iconClasses = computed(() => {
-  const baseClasses = 'w-5 h-5'
+  const baseClasses = 'inline-flex items-center justify-center align-middle leading-none text-[1rem]'
   return `${baseClasses} ${props.class}`
 })
 
@@ -51,7 +51,8 @@ const iconComponent = computed(() => {
     'menu': '☰',
     'close': '✕',
     'phone': '📞',
-    'envelope': '✉️'
+    'envelope': '✉️',
+    'ship': '🚢'
   }
   
   return iconMap[props.name] || '?'

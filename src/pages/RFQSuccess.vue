@@ -57,7 +57,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
               <span class="font-medium text-blue-900">{{ $t('rfq.success.email') }}:</span>
-              <p class="text-blue-800">info@cnnbc.com</p>
+              <p class="text-blue-800">info@yourcompany.com</p>
             </div>
             <div>
               <span class="font-medium text-blue-900">{{ $t('rfq.success.phone') }}:</span>
@@ -69,7 +69,7 @@
             </div>
             <div>
               <span class="font-medium text-blue-900">{{ $t('rfq.success.telegram') }}:</span>
-              <p class="text-blue-800">@cnnbc_support</p>
+              <p class="text-blue-800">@yourcompany_support</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import type { NavigationGuardNext, RouteLocationNormalized } from 'vue-router'
 import i18n from '../plugins/i18n'
 
 // Define the base routes that will be duplicated for each language
@@ -29,11 +30,6 @@ const baseRoutes = [
     component: () => import('../pages/Services.vue'),
   },
   {
-    path: 'suppliers',
-    name: 'suppliers',
-    component: () => import('../pages/Suppliers.vue'),
-  },
-  {
     path: 'about',
     name: 'about',
     component: () => import('../pages/About.vue'),
@@ -42,11 +38,6 @@ const baseRoutes = [
     path: 'contact',
     name: 'contact',
     component: () => import('../pages/Contact.vue'),
-  },
-  {
-    path: 'track',
-    name: 'track',
-    component: () => import('../pages/TrackRFQ.vue'),
   },
   {
     path: 'downloads',
@@ -63,7 +54,11 @@ const routes = [
     path: `/${route.path}`,
     name: route.name,
     component: route.component,
-    beforeEnter: (to: any, from: any, next: any) => {
+    beforeEnter: (
+      to: RouteLocationNormalized,
+      from: RouteLocationNormalized,
+      next: NavigationGuardNext
+    ) => {
       // Redirect to Persian version
       next(`/fa${to.path}`)
     }

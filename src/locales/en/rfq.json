@@ -10,6 +10,7 @@
   },
   "company_info": {
     "title": "Company and Contact Information",
+    "subtitle": "Please enter your company and contact person information",
     "company_name": "Company Name",
     "company_name_placeholder": "Enter your full company name",
     "contact_person": "Contact Person",
@@ -92,7 +93,7 @@
     "title": "Final Confirmation",
     "review_info": "Please review the information below",
     "consent": "Agreement with Terms",
-    "consent_text": "By submitting this request, I agree to cnNBC's terms and conditions.",
+    "consent_text": "By submitting this request, I agree to the company's terms and conditions.",
     "privacy_policy": "Privacy Policy",
     "terms_conditions": "Terms & Conditions",
     "submit_rfq": "Submit RFQ",

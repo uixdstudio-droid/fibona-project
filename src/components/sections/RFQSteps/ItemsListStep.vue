@@ -194,7 +194,7 @@ const emit = defineEmits<Emits>()
 const { t, tm } = useI18n()
 
 const localItems = reactive<Item[]>(props.items.length > 0 ? [...props.items] : [createEmptyItem()])
-const itemErrors = reactive<Record<number, Partial<Item>>>({})
+const itemErrors = reactive<Record<number, Record<string, string>>>({})
 
 const unitOptions = computed(() => {
   try {
@@ -217,7 +217,7 @@ const priorityOptions = computed(() => {
 })
 
 const hasErrors = computed(() => {
-  return localItems.length === 0 || Object.keys(itemErrors).some(index => Object.keys(itemErrors[parseInt(index)]).length > 0)
+  return localItems.length === 0 || Object.keys(itemErrors).some(index => Object.keys(itemErrors[Number(index)]).length > 0)
 })
 
 function createEmptyItem(): Item {

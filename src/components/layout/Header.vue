@@ -1,72 +1,79 @@
 <template>
-  <header 
+  <header
     ref="headerRef"
-    class="bg-white border-b transition-all duration-200 ease-in-out"
     :class="[
-      isScrolled ? 'shadow-lg' : 'shadow-sm',
-      isScrolled ? 'h-14' : 'h-16'
+      'sticky top-0 z-50 border-b bg-white/90 backdrop-blur transition-shadow duration-200 ease-in-out',
+      isScrolled ? 'shadow-lg' : 'shadow-sm'
     ]"
   >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-full" :dir="isRTL ? 'rtl' : 'ltr'">
-        <!-- Logo -->
-        <div class="flex-shrink-0">
-          <RouterLink 
-            :to="{ name: `${locale}-home` }" 
-            class="flex items-center focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg p-1"
-          >
-            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-              C
-            </div>
-            <span class="text-xl font-bold text-primary-900" :class="isRTL ? 'mr-2' : 'ml-2'">
-              {{ $t('meta.company_name') }}
-            </span>
-          </RouterLink>
-        </div>
+    <div class="bg-white/95">
+      <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div
+          :dir="isRTL ? 'rtl' : 'ltr'"
+          :class="['flex items-center justify-between gap-4', isScrolled ? 'py-3' : 'py-4']"
+        >
+          <!-- Logo + Tagline -->
+          <div class="flex items-center gap-3 min-w-0">
+            <RouterLink
+              :to="{ name: `${locale}-home` }"
+              class="flex items-center gap-3 rounded-lg p-1 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+            >
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-lg font-bold text-white">
+                F
+              </div>
+              <div
+                class="flex min-w-0 flex-col"
+                :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
+              >
+                <span class="text-lg font-semibold text-primary-900 tracking-tight">
+                  {{ $t('meta.company_name') }}
+                </span>
+                <span class="hidden text-xs font-medium text-gray-500 lg:block">
+                  {{ $t('meta.tagline') }}
+                </span>
+              </div>
+            </RouterLink>
+          </div>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex" :class="isRTL ? 'space-x-reverse space-x-8' : 'space-x-8'">
-          <RouterLink
-            v-for="item in navigation"
-            :key="item.key"
-            :to="{ name: `${locale}-${item.routeName}` }"
-            class="text-gray-700 hover:text-primary-600 px-4 py-3 text-sm font-medium transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 min-h-[44px] flex items-center"
-            :class="{ 'text-primary-600 font-semibold': isActiveRoute(item.routeName) }"
-          >
-            {{ $t(`nav.${item.key}`) }}
-          </RouterLink>
-        </nav>
+          <!-- Desktop Navigation -->
+          <nav class="hidden flex-1 items-center justify-center gap-6 md:flex">
+            <RouterLink
+              v-for="item in navigation"
+              :key="item.key"
+              :to="{ name: `${locale}-${item.routeName}` }"
+              class="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium leading-none text-gray-700 transition-colors hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              :class="{ 'text-primary-600 font-semibold': isActiveRoute(item.routeName) }"
+            >
+              {{ $t(`nav.${item.key}`) }}
+            </RouterLink>
+          </nav>
 
-        <!-- Desktop CTA Buttons -->
-        <div class="hidden md:flex items-center" :class="isRTL ? 'space-x-reverse space-x-4' : 'space-x-4'">
-          <LanguageSwitcher />
-          <Button
-            :text="$t('nav.rfq')"
-            variant="primary"
-            size="sm"
-            @click="$router.push({ name: `${locale}-rfq` })"
-          />
-          <Button
-            :text="$t('nav.track')"
-            variant="outline"
-            size="sm"
-            @click="$router.push({ name: `${locale}-track` })"
-          />
-        </div>
+          <!-- Desktop CTA + Language -->
+          <div class="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
+            <Button
+              :text="$t('nav.rfq')"
+              variant="primary"
+              size="sm"
+              class="whitespace-nowrap"
+              @click="$router.push({ name: `${locale}-rfq` })"
+            />
+          </div>
 
-        <!-- Mobile Menu Button -->
-        <div class="md:hidden flex items-center" :class="isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'">
-          <LanguageSwitcher />
-          <button
-            ref="menuToggleRef"
-            @click="toggleMobileMenu"
-            class="p-3 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-            :aria-expanded="isMobileMenuOpen"
-            :aria-controls="'mobile-menu'"
-            :aria-label="isMobileMenuOpen ? $t('nav.close_menu') : $t('nav.open_menu')"
-          >
-            <Icon :name="isMobileMenuOpen ? 'close' : 'menu'" class="w-6 h-6" />
-          </button>
+          <!-- Mobile Controls -->
+          <div class="flex items-center gap-2 md:hidden">
+            <LanguageSwitcher />
+            <button
+              ref="menuToggleRef"
+              @click="toggleMobileMenu"
+              class="flex h-11 w-11 items-center justify-center rounded-lg bg-gray-100 text-gray-700 transition-colors hover:bg-gray-200 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+              :aria-expanded="isMobileMenuOpen"
+              :aria-controls="'mobile-menu'"
+              :aria-label="isMobileMenuOpen ? $t('nav.close_menu') : $t('nav.open_menu')"
+            >
+              <Icon :name="isMobileMenuOpen ? 'close' : 'menu'" class="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -78,13 +85,8 @@
         class="fixed inset-0 z-50 md:hidden"
         @click="closeMobileMenu"
       >
-        <!-- Backdrop -->
-        <div 
-          class="absolute inset-0 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out"
-          :class="isMobileMenuOpen ? 'opacity-100' : 'opacity-0'"
-        ></div>
-        
-        <!-- Mobile Menu Drawer -->
+        <div class="absolute inset-0 bg-black/50 transition-opacity" :class="isMobileMenuOpen ? 'opacity-100' : 'opacity-0'"></div>
+
         <div
           ref="mobileMenuRef"
           id="mobile-menu"
@@ -96,47 +98,46 @@
           @click.stop
         >
           <!-- Menu Header -->
-          <div class="flex items-center justify-between p-4 border-b border-gray-200">
-            <h2 class="text-lg font-semibold text-gray-900">{{ $t('nav.menu') }}</h2>
+          <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+            <div
+              class="flex flex-col"
+              :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
+            >
+              <span class="text-sm font-semibold text-primary-900">{{ $t('meta.company_name') }}</span>
+              <span class="text-xs text-gray-500">{{ $t('meta.tagline') }}</span>
+            </div>
             <button
               @click="closeMobileMenu"
-              class="p-2 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 min-h-[44px] min-w-[44px] flex items-center justify-center"
+              class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
               :aria-label="$t('nav.close_menu')"
             >
-              <Icon name="close" class="w-6 h-6" />
+              <Icon name="close" class="h-5 w-5" />
             </button>
           </div>
 
           <!-- Menu Content -->
-          <div class="flex flex-col h-full">
-            <nav class="flex-1 px-4 py-6 space-y-2" role="navigation" aria-label="Main navigation">
+          <div class="flex h-full flex-col">
+            <nav class="flex-1 space-y-1 overflow-y-auto px-5 py-6" role="navigation" aria-label="Main navigation">
               <RouterLink
                 v-for="item in navigation"
                 :key="item.key"
                 :to="{ name: `${locale}-${item.routeName}` }"
-                class="block px-4 py-3 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 min-h-[44px] flex items-center"
-                :class="{ 'text-primary-600 font-semibold bg-primary-50': isActiveRoute(item.routeName) }"
+                class="inline-flex min-h-[44px] items-center rounded-md px-3 py-3 text-base font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                :class="{ 'bg-primary-50 text-primary-600 font-semibold': isActiveRoute(item.routeName) }"
                 @click="closeMobileMenu"
               >
                 {{ $t(`nav.${item.key}`) }}
               </RouterLink>
             </nav>
-            
+
             <!-- Mobile CTA Buttons -->
-            <div class="p-4 border-t border-gray-200 space-y-3">
+            <div class="space-y-3 border-t border-gray-200 px-5 py-5">
               <Button
                 :text="$t('nav.rfq')"
                 variant="primary"
                 size="sm"
                 class="w-full min-h-[44px]"
                 @click="navigateTo('rfq')"
-              />
-              <Button
-                :text="$t('nav.track')"
-                variant="outline"
-                size="sm"
-                class="w-full min-h-[44px]"
-                @click="navigateTo('track')"
               />
             </div>
           </div>
@@ -171,9 +172,8 @@ const isRTL = computed(() => locale.value === 'fa')
 // Navigation data
 const navigation = [
   { key: 'home', routeName: 'home' },
-  { key: 'process', routeName: 'process' },
   { key: 'services', routeName: 'services' },
-  { key: 'suppliers', routeName: 'suppliers' },
+  { key: 'process', routeName: 'process' },
   { key: 'about', routeName: 'about' },
   { key: 'contact', routeName: 'contact' },
   { key: 'downloads', routeName: 'downloads' }
@@ -187,7 +187,7 @@ const isActiveRoute = (routeName: string) => {
 
 // Scroll handling
 const handleScroll = () => {
-  isScrolled.value = window.scrollY > 8
+  isScrolled.value = window.scrollY > 12
 }
 
 // Body scroll lock
@@ -202,10 +202,8 @@ const unlockBodyScroll = () => {
 // Focus management
 const focusFirstMenuItem = async () => {
   await nextTick()
-  const firstLink = mobileMenuRef.value?.querySelector('a[href]') as HTMLElement
-  if (firstLink) {
-    firstLink.focus()
-  }
+  const firstLink = mobileMenuRef.value?.querySelector('a[href]') as HTMLElement | undefined
+  firstLink?.focus()
 }
 
 const returnFocusToToggle = () => {
@@ -224,6 +222,9 @@ const toggleMobileMenu = async () => {
 }
 
 const closeMobileMenu = () => {
+  if (!isMobileMenuOpen.value) {
+    return
+  }
   isMobileMenuOpen.value = false
   unlockBodyScroll()
   returnFocusToToggle()
@@ -231,8 +232,7 @@ const closeMobileMenu = () => {
 
 // Navigation function
 const navigateTo = (routeName: string) => {
-  const currentLocale = locale.value
-  const fullRouteName = `${currentLocale}-${routeName}`
+  const fullRouteName = `${locale.value}-${routeName}`
   router.push({ name: fullRouteName })
   closeMobileMenu()
 }
@@ -245,15 +245,17 @@ const handleKeydown = (event: KeyboardEvent) => {
 }
 
 // Watch for route changes to close mobile menu
-watch(() => route.path, () => {
-  if (isMobileMenuOpen.value) {
-    closeMobileMenu()
+watch(
+  () => route.path,
+  () => {
+    if (isMobileMenuOpen.value) {
+      closeMobileMenu()
+    }
   }
-})
+)
 
 // Lifecycle
 onMounted(() => {
-  // Add scroll listener with passive option for performance
   window.addEventListener('scroll', handleScroll, { passive: true })
   document.addEventListener('keydown', handleKeydown)
 })
@@ -261,7 +263,6 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
   document.removeEventListener('keydown', handleKeydown)
-  // Ensure body scroll is unlocked on unmount
   unlockBodyScroll()
 })
 </script>

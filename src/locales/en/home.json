@@ -1,77 +1,107 @@
 {
   "hero": {
-    "title": "Consistent Quality, Peace of Mind, Global Supply Network",
-    "subtitle": "Since 2001, we guarantee quality and traceability in sourcing goods from China, Korea, Japan, and Europe",
-    "value_proposition": "Peace of mind through quality and source traceability + transparent and phased ordering",
-    "primary_cta": "Quick RFQ",
-    "secondary_cta": "Contact Us"
+    "eyebrow": "Data-Driven Growth For Regulated Industries",
+    "title": "Full-Funnel Marketing That Scales With Confidence",
+    "subtitle": "Fibona pairs industry expertise with compliance-ready execution so you hit ambitious growth targets without compromising trust.",
+    "primary_cta": "Start Your RFQ",
+    "secondary_cta": "Talk To Our Team"
   },
   "trust_indicators": [
-    "ISO 9001 Certified",
-    "Global Supply Network Since 2001",
-    "100% Traceable",
-    "Response Time < 2 Hours"
+    "ISO 9001 Certified Operations",
+    "300% Client Growth Benchmarks",
+    "40% Lower Cost Per Acquisition",
+    "94% Client Satisfaction"
   ],
-  "usp": {
-    "title": "Why Mosalla Trading?",
-    "cards": {
-      "quality": {
-        "title": "Consistent Quality",
-        "description": "All our products are sourced from verified suppliers with international certifications"
+  "services": {
+    "title": "End-to-End Services Built Around Revenue Impact",
+    "subtitle": "Every engagement combines strategy, execution, and optimization to keep you ahead of market shifts.",
+    "items": [
+      {
+        "title": "Digital Marketing Strategy",
+        "subtitle": "Roadmaps & Market Intelligence",
+        "description": "Growth roadmaps, TAM analysis, and performance frameworks tailored to your industry."
       },
-      "traceability": {
-        "title": "Complete Traceability",
-        "description": "Every order is traceable with a unique tracking code"
+      {
+        "title": "Content Marketing & SEO",
+        "subtitle": "Authority & Demand",
+        "description": "Search-optimized content engines, editorial operations, and conversion-focused resource hubs."
       },
-      "network": {
-        "title": "Global Network",
-        "description": "Access to the best suppliers in China, Korea, Japan, and Europe"
+      {
+        "title": "Digital Advertising & PPC",
+        "subtitle": "Performance Media",
+        "description": "Full-funnel paid campaigns with testing cadences, compliance guardrails, and ROI visibility."
       },
-      "trust": {
-        "title": "Trust Building",
-        "description": "Transparent workflow and regular reporting at all stages"
+      {
+        "title": "Email Marketing & Automation",
+        "subtitle": "Lifecycle Acceleration",
+        "description": "Behavior-based nurture, marketing automation, and deliverability governance across segments."
+      },
+      {
+        "title": "Social Media Marketing",
+        "subtitle": "Engagement & Advocacy",
+        "description": "Platform-specific storytelling, community management, and reputation protection programs."
+      },
+      {
+        "title": "Conversion Rate Optimization",
+        "subtitle": "Experience Design",
+        "description": "Journey diagnostics, experimentation, and UX enhancements that convert qualified demand."
       }
-    }
+    ]
+  },
+  "case_studies": {
+    "title": "Proven Outcomes Across Regulated Industries",
+    "subtitle": "Our playbooks pair compliance with measurable growth for high-stakes teams.",
+    "items": [
+      {
+        "title": "MediTech Solutions",
+        "category": "Healthcare",
+        "result": "300% lift in patient acquisition",
+        "summary": "Integrated digital strategy, HIPAA-ready automations, and localized content that tripled patient intake."
+      },
+      {
+        "title": "PayFlow Pro",
+        "category": "Fintech",
+        "result": "40% reduction in CAC",
+        "summary": "Regulatory-aligned demand gen with multi-channel attribution and optimized onboarding funnels."
+      },
+      {
+        "title": "TechFlow Inc",
+        "category": "SaaS",
+        "result": "94% expansion revenue retention",
+        "summary": "Lifecycle programs, product adoption journeys, and CRO experiments that deepened account value."
+      }
+    ]
   },
   "process": {
-    "title": "How We Work?",
+    "title": "How Fibona Delivers Repeatable Growth",
+    "cta": "See The Full Process",
     "steps": [
       {
-        "title": "Order Placement",
-        "description": "Receive specifications, inquiry, samples (if needed), agreement",
-        "duration": "1-2 business days"
+        "title": "Strategy & Discovery",
+        "description": "Market intelligence, compliance checkpoints, and goal alignment with every stakeholder.",
+        "duration": "Week 1"
       },
       {
-        "title": "Delivery to China Warehouse",
-        "description": "Payments, Shipping Mark, customer inventory registration",
-        "duration": "3-5 business days"
+        "title": "Experience Design",
+        "description": "UX audits, creative direction, and content architectures built to win conversions.",
+        "duration": "Weeks 2-3"
       },
       {
-        "title": "International Shipping",
-        "description": "Shipping plan, container reservation, documents",
-        "duration": "7-14 business days"
+        "title": "Campaign Launch",
+        "description": "Coordinated channel activation with analytics instrumentation and QA workflows.",
+        "duration": "Weeks 4-5"
       },
       {
-        "title": "Customs Clearance",
-        "description": "Customs coordination, cost calculation, delivery and receipt",
-        "duration": "2-3 business days"
-      },
-      {
-        "title": "Quality Control",
-        "description": "Receive feedback, record satisfaction, follow up on repeat orders",
+        "title": "Optimization Sprints",
+        "description": "Testing roadmaps, CRO initiatives, and budget shifts informed by real-time performance.",
         "duration": "Ongoing"
       }
-    ],
-    "cta": "Process Details"
+    ]
   },
-  "partners": {
-    "title": "Our Supply Partners",
-    "featured": {
-      "name": "GUANGZHOU QINLI INTERNATIONAL TRADING CO., LTD",
-      "location": "Baiyun District, Guangzhou",
-      "specialization": "Industrial and Electronic Goods Supply",
-      "website": "Besparto.com"
-    },
-    "cta": "View All Partners"
+  "contact": {
+    "title": "Ready To Build Sustainable Growth?",
+    "subtitle": "Let’s align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
+    "primary_cta": "Book A Strategy Call",
+    "secondary_cta": "Download Capability Deck"
   }
 }

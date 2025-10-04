@@ -14,7 +14,13 @@ app.use(router)
 app.use(i18n)
 
 // Make i18n globally available for router navigation guard
-;(window as any).$i18n = i18n.global
+declare global {
+  interface Window {
+    $i18n: typeof i18n.global
+  }
+}
+
+window.$i18n = i18n.global
 
 // Set initial locale based on URL or default to Persian
 const initialLocale = window.location.pathname.startsWith('/en/') ? 'en' : 'fa'

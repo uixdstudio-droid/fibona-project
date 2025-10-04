@@ -2,11 +2,11 @@
   <div class="relative">
     <button
       @click="toggleDropdown"
-      class="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
+      class="inline-flex items-center h-10 px-2 text-sm font-medium text-gray-700 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 gap-2 leading-none"
     >
-      <Icon :name="currentLanguage.icon" :class="`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`" />
+      <Icon :name="currentLanguage.icon" class="w-4 h-4 shrink-0 align-middle" />
       <span>{{ currentLanguage.name }}</span>
-      <Icon name="chevron-down" :class="`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''} ${isRTL ? 'mr-2' : 'ml-2'}`" />
+      <Icon name="chevron-down" :class="`w-4 h-4 shrink-0 align-middle transition-transform ${isOpen ? 'rotate-180' : ''}`" />
     </button>
 
     <div
@@ -19,10 +19,10 @@
           v-for="language in availableLanguages"
           :key="language.code"
           @click="changeLanguage(language.code)"
-          class="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+          class="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 gap-2"
           :class="{ 'bg-primary-50 text-primary-700': locale === language.code }"
         >
-          <Icon :name="language.icon" :class="`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'}`" />
+          <Icon :name="language.icon" class="w-4 h-4 shrink-0 align-middle" />
           <span>{{ language.name }}</span>
         </button>
       </div>
@@ -66,7 +66,7 @@ const changeLanguage = (newLocale: string) => {
   
   try {
     router.push({ name: newRouteName })
-  } catch (error) {
+  } catch {
     // Fallback: redirect to home page in new language
     router.push({ name: `${newLocale}-home` })
   }
