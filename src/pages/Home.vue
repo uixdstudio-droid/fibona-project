@@ -46,7 +46,7 @@
               variant="primary"
               size="lg"
               class="min-w-[180px]"
-              @click="goToRoute('rfq')"
+              @click="goToRoute('contact')"
             />
             <Button
               :text="t('home.hero.secondary_cta')"

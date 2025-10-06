@@ -10,16 +10,6 @@ const baseRoutes = [
     component: () => import('../pages/Home.vue'),
   },
   {
-    path: 'rfq',
-    name: 'rfq',
-    component: () => import('../pages/RFQ.vue'),
-  },
-  {
-    path: 'rfq/success',
-    name: 'rfq-success',
-    component: () => import('../pages/RFQSuccess.vue'),
-  },
-  {
     path: 'process',
     name: 'process',
     component: () => import('../pages/Process.vue'),

@@ -162,13 +162,13 @@
               variant="secondary"
               size="lg"
             />
-            <Button 
-              :text="t('serviceDetail.cta.requestQuote')"
-              @click="$router.push({ name: isRTL ? 'fa-rfq' : 'en-rfq' })"
-              variant="outline"
-              size="lg"
-              class="border-white text-white hover:bg-white hover:text-primary-600"
-            />
+          <Button 
+            :text="t('serviceDetail.cta.requestQuote')"
+            @click="$router.push({ name: isRTL ? 'fa-contact' : 'en-contact' })"
+            variant="outline"
+            size="lg"
+            class="border-white text-white hover:bg-white hover:text-primary-600"
+          />
           </div>
         </div>
 

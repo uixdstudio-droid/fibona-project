@@ -37,7 +37,7 @@
               variant="primary"
               size="lg"
               class="min-w-[170px]"
-              @click="goTo('rfq')"
+              @click="goTo('contact')"
             />
             <Button
               :text="hero.secondary_cta"
@@ -259,7 +259,7 @@
                 variant="primary"
                 size="lg"
                 class="min-w-[180px]"
-                @click="goTo('rfq')"
+                @click="goTo('contact')"
               />
               <Button
                 :text="cta.secondary_cta"

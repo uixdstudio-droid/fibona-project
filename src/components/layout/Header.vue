@@ -58,13 +58,6 @@
           <!-- Desktop CTA + Language -->
           <div class="hidden items-center gap-3 md:flex">
             <LanguageSwitcher />
-            <Button
-              :text="$t('nav.rfq')"
-              variant="primary"
-              size="sm"
-              class="whitespace-nowrap"
-              @click="$router.push({ name: `${locale}-rfq` })"
-            />
           </div>
 
           <!-- Mobile Controls -->
@@ -149,15 +142,7 @@
             </nav>
 
             <!-- Mobile CTA Buttons -->
-            <div class="space-y-3 border-t border-gray-200 px-5 py-5">
-              <Button
-                :text="$t('nav.rfq')"
-                variant="primary"
-                size="sm"
-                class="w-full min-h-[44px]"
-                @click="navigateTo('rfq')"
-              />
-            </div>
+            <div class="space-y-3 border-t border-gray-200 px-5 py-5" />
           </div>
         </div>
       </div>
@@ -169,7 +154,6 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { RouterLink, useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import Button from '../ui/Button.vue'
 import LanguageSwitcher from '../ui/LanguageSwitcher.vue'
 import Icon from '../ui/Icon.vue'
 
@@ -245,13 +229,6 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
   unlockBodyScroll()
   returnFocusToToggle()
-}
-
-// Navigation function
-const navigateTo = (routeName: string) => {
-  const fullRouteName = `${locale.value}-${routeName}`
-  router.push({ name: fullRouteName })
-  closeMobileMenu()
 }
 
 // Keyboard event handling
