@@ -27,17 +27,26 @@ def create_sample_users(db: Session):
         User(
             email="admin@fibona.com",
             role=UserRole.ADMIN,
-            password_hash=get_password_hash("admin123")
+            password_hash=get_password_hash("admin123"),
+            first_name="Admin",
+            last_name="User",
+            is_active=True
         ),
         User(
             email="editor@fibona.com",
             role=UserRole.EDITOR,
-            password_hash=get_password_hash("editor123")
+            password_hash=get_password_hash("editor123"),
+            first_name="Editor",
+            last_name="User",
+            is_active=True
         ),
         User(
             email="viewer@fibona.com",
             role=UserRole.VIEWER,
-            password_hash=get_password_hash("viewer123")
+            password_hash=get_password_hash("viewer123"),
+            first_name="Viewer",
+            last_name="User",
+            is_active=True
         )
     ]
     
@@ -249,6 +258,7 @@ def create_sample_use_cases(db: Session):
             slug="port-optimization-tehran-2024",
             locale=Locale.FA,
             title="بهینه‌سازی عملیات بندری تهران",
+            summary="پروژه موفق بهینه‌سازی عملیات بندری تهران با کاهش 30% زمان تخلیه و افزایش 25% رضایت مشتریان",
             category="مدیریت بندر",
             metrics=["کاهش 30% زمان تخلیه", "افزایش 25% رضایت مشتریان", "صرفه‌جویی 40% در هزینه‌ها"],
             body_rich="<h2>پروژه بهینه‌سازی عملیات بندری تهران</h2><p>این پروژه با هدف بهبود کارایی و کاهش زمان انتظار در بندر تهران اجرا شد. با استفاده از تکنولوژی‌های پیشرفته و روش‌های نوین مدیریت، موفق به دستیابی به نتایج چشمگیری شدیم.</p><h3>نتایج حاصل:</h3><ul><li>کاهش 30% زمان تخلیه کالا</li><li>افزایش 25% رضایت مشتریان</li><li>صرفه‌جویی 40% در هزینه‌های عملیاتی</li><li>بهبود 50% در دقت برنامه‌ریزی</li></ul><p>این پروژه به عنوان نمونه‌ای موفق از نوآوری در صنعت دریایی شناخته می‌شود.</p>",
@@ -268,6 +278,7 @@ def create_sample_use_cases(db: Session):
             slug="port-optimization-tehran-2024",
             locale=Locale.EN,
             title="Tehran Port Operations Optimization",
+            summary="Successful Tehran port operations optimization project with 30% reduction in unloading time and 25% increase in customer satisfaction",
             category="Port Management",
             metrics=["30% reduction in unloading time", "25% increase in customer satisfaction", "40% cost savings"],
             body_rich="<h2>Tehran Port Operations Optimization Project</h2><p>This project was implemented to improve efficiency and reduce waiting time at Tehran Port. Using advanced technologies and modern management methods, we achieved remarkable results.</p><h3>Achieved Results:</h3><ul><li>30% reduction in cargo unloading time</li><li>25% increase in customer satisfaction</li><li>40% savings in operational costs</li><li>50% improvement in planning accuracy</li></ul><p>This project is recognized as a successful example of innovation in the marine industry.</p>",

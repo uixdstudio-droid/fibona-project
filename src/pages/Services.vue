@@ -152,6 +152,8 @@
             variant="elevated"
             padding="lg"
             interactive
+            @click="navigateToService(service.slug)"
+            class="cursor-pointer hover:shadow-lg transition-shadow"
           >
             <Stack spacing="md">
               <!-- Hero Image (if from CMS) -->
@@ -329,7 +331,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import Badge from '../components/ui/Badge.vue'
@@ -377,7 +379,12 @@ const { services: cmsServices, loading: servicesLoading, error: servicesError, f
 
 // Fetch services on mount
 onMounted(async () => {
-  await fetchServices({ limit: 20 })
+  await fetchServices({ limit: 20, locale: locale.value as 'en' | 'fa' })
+})
+
+// Refetch services when locale changes
+watch(locale, async (newLocale) => {
+  await fetchServices({ limit: 20, locale: newLocale as 'en' | 'fa' })
 })
 
 // Static data for overview, metrics, etc. (keep in i18n for now)
@@ -435,6 +442,11 @@ const isDevelopment = import.meta.env.DEV
 
 const goTo = (routeName: string) => {
   router.push({ name: `${locale.value}-${routeName}` })
+}
+
+const navigateToService = (slug: string) => {
+  const routeName = isRTL.value ? 'fa-service-detail' : 'en-service-detail'
+  router.push({ name: routeName, params: { slug } })
 }
 
 const openAdminPanel = () => {

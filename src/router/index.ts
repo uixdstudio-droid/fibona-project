@@ -30,6 +30,11 @@ const baseRoutes = [
     component: () => import('../pages/Services.vue'),
   },
   {
+    path: 'services/:slug',
+    name: 'service-detail',
+    component: () => import('../pages/ServiceDetail.vue'),
+  },
+  {
     path: 'about',
     name: 'about',
     component: () => import('../pages/About.vue'),

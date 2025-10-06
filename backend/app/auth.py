@@ -19,11 +19,7 @@ security = HTTPBearer()
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a password against its hash"""
-    # Simple hash verification for testing
-    import hashlib
-    hash_obj = hashlib.sha256()
-    hash_obj.update(plain_password.encode())
-    return hash_obj.hexdigest() == hashed_password
+    return pwd_context.verify(plain_password, hashed_password)
 
 
 def get_password_hash(password: str) -> str:

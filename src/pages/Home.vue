@@ -60,6 +60,24 @@
       </Container>
     </section>
 
+    <!-- Awards Section -->
+    <section class="py-16 bg-white">
+      <Container size="xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <AwardBox 
+            :award="award2024" 
+            :to="{ name: 'about' }"
+            @learn-more="handleAwardLearnMore"
+          />
+          <AwardBox 
+            :award="award2025" 
+            :to="{ name: 'about' }"
+            @learn-more="handleAwardLearnMore"
+          />
+        </div>
+      </Container>
+    </section>
+
     <!-- Trust Indicators -->
     <section class="py-16">
       <Container size="xl">
@@ -302,6 +320,7 @@ import Text from '../components/ui/Text.vue'
 import LoadingState from '../components/cms/LoadingState.vue'
 import ErrorState from '../components/cms/ErrorState.vue'
 import ResponsiveImage from '../components/cms/ResponsiveImage.vue'
+import AwardBox from '../components/sections/AwardBox.vue'
 import { useCMSServices } from '@/composables/useCMSServices'
 import { useCMSContent } from '@/composables/useCMSContent'
 import type { UseCase } from '@/types/cms'
@@ -353,6 +372,28 @@ const trustHighlights = computed(() =>
     icon: trustIcons[index] ?? 'star'
   }))
 )
+
+// Award data
+const award2024 = computed(() => ({
+  year: t('awards.iranRetail2024.year'),
+  category: t('awards.iranRetail2024.category'),
+  status: t('awards.iranRetail2024.status'),
+  persianText: t('awards.iranRetail2024.persianText')
+}))
+
+const award2025 = computed(() => ({
+  year: t('awards.iranRetail2025.year'),
+  category: t('awards.iranRetail2025.category'),
+  status: t('awards.iranRetail2025.status'),
+  persianText: t('awards.iranRetail2025.persianText')
+}))
+
+// Award learn more handler
+const handleAwardLearnMore = (award: any) => {
+  console.log('Award learn more clicked:', award.year)
+  // You can add custom logic here, like analytics tracking
+  // The routing is already handled by the Button component when `to` prop is provided
+}
 
 // Services with CMS data ONLY - no static fallback
 const services = computed(() => {

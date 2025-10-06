@@ -24,11 +24,18 @@
               <div
                 class="flex min-w-0 flex-col"
                 :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
+                :dir="isRTL ? 'rtl' : 'ltr'"
               >
-                <span class="text-lg font-semibold text-primary-900 tracking-tight">
+                <span 
+                  class="text-lg font-semibold text-primary-900 tracking-tight"
+                  :class="isRTL ? 'text-right' : 'text-left'"
+                >
                   {{ $t('meta.company_name') }}
                 </span>
-                <span class="hidden text-xs font-medium text-gray-500 lg:block">
+                <span 
+                  class="hidden text-xs font-medium text-gray-500 lg:block"
+                  :class="isRTL ? 'text-right' : 'text-left'"
+                >
                   {{ $t('meta.tagline') }}
                 </span>
               </div>
@@ -102,9 +109,20 @@
             <div
               class="flex flex-col"
               :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
+              :dir="isRTL ? 'rtl' : 'ltr'"
             >
-              <span class="text-sm font-semibold text-primary-900">{{ $t('meta.company_name') }}</span>
-              <span class="text-xs text-gray-500">{{ $t('meta.tagline') }}</span>
+              <span 
+                class="text-sm font-semibold text-primary-900"
+                :class="isRTL ? 'text-right' : 'text-left'"
+              >
+                {{ $t('meta.company_name') }}
+              </span>
+              <span 
+                class="text-xs text-gray-500"
+                :class="isRTL ? 'text-right' : 'text-left'"
+              >
+                {{ $t('meta.tagline') }}
+              </span>
             </div>
             <button
               @click="closeMobileMenu"
@@ -171,7 +189,6 @@ const isRTL = computed(() => locale.value === 'fa')
 
 // Navigation data
 const navigation = [
-  { key: 'home', routeName: 'home' },
   { key: 'services', routeName: 'services' },
   { key: 'process', routeName: 'process' },
   { key: 'about', routeName: 'about' },

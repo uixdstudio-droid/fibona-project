@@ -38,7 +38,20 @@ class UserCreate(UserBase):
 
 class UserResponse(UserBase):
     id: int
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    is_active: bool = True
+    last_login: Optional[datetime] = None
     created_at: datetime
+    updated_at: datetime
+
+
+class PaginatedResponse(BaseModel):
+    items: List[Any]
+    total: int
+    page: int
+    per_page: int
+    pages: int
 
 
 class UserLogin(BaseModel):
@@ -56,24 +69,35 @@ class Token(BaseModel):
 class AssetResponse(BaseModel):
     id: int
     filename: str
+    original_filename: str
+    file_size: int
     mime_type: str
-    size: int
+    asset_type: str
     width: Optional[int] = None
     height: Optional[int] = None
+    alt_text: Optional[str] = None
+    description: Optional[str] = None
+    tags: List[str]
     variants: Dict[str, Any]
     checksum: str
     cdn_url: str
     blur_data_url: Optional[str] = None
     created_at: datetime
+    updated_at: datetime
 
 
 class AssetCreate(BaseModel):
     filename: str
+    original_filename: str
+    file_size: int
     mime_type: str
-    size: int
+    asset_type: str = "image"
     width: Optional[int] = None
     height: Optional[int] = None
-    variants: Dict[str, Any]
+    alt_text: Optional[str] = None
+    description: Optional[str] = None
+    tags: List[str] = []
+    variants: Dict[str, Any] = {}
     checksum: str
     cdn_url: str
     blur_data_url: Optional[str] = None
@@ -164,6 +188,7 @@ class UseCaseBase(BaseModel):
     slug: str = Field(..., min_length=3, max_length=100, pattern=r'^[a-z0-9-]+$')
     locale: Locale
     title: str = Field(..., min_length=3, max_length=200)
+    summary: str = Field(..., min_length=10, max_length=500)
     category: str = Field(..., min_length=2, max_length=50)
     metrics: List[str] = Field(default_factory=list, max_items=10)
     body_rich: str = Field(..., min_length=20, max_length=10000)
@@ -184,6 +209,12 @@ class UseCaseBase(BaseModel):
     def validate_title(cls, v):
         if len(v.strip()) < 3:
             raise ValueError('Title must be at least 3 characters long')
+        return v.strip()
+
+    @validator('summary')
+    def validate_summary(cls, v):
+        if len(v.strip()) < 10:
+            raise ValueError('Summary must be at least 10 characters long')
         return v.strip()
 
     @validator('body_rich')
@@ -211,6 +242,7 @@ class UseCaseUpdate(BaseModel):
     event: Optional[str] = None
     slug: Optional[str] = None
     title: Optional[str] = None
+    summary: Optional[str] = None
     category: Optional[str] = None
     metrics: Optional[List[str]] = None
     body_rich: Optional[str] = None

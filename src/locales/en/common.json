@@ -43,5 +43,20 @@
   "meta": {
     "company_name": "Fibona",
     "tagline": "End-to-end marketing solutions for regulated industries"
+  },
+  "awards": {
+    "learnMore": "Learn More",
+    "iranRetail2024": {
+      "year": "IRAN RETAIL AWARDS 2024",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۴ مارکتینگ و ایونت مارکتینگ"
+    },
+    "iranRetail2025": {
+      "year": "IRAN RETAIL AWARDS 2025",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۵ مارکتینگ و ایونت مارکتینگ"
+    }
   }
 }

@@ -43,22 +43,33 @@ class User(SQLModel, table=True):
     email: str = Field(unique=True, index=True)
     role: UserRole = Field(default=UserRole.VIEWER)
     password_hash: str
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    is_active: bool = Field(default=True)
+    last_login: Optional[datetime] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
 # Asset Model
 class Asset(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     filename: str
+    original_filename: str
+    file_size: int
     mime_type: str
-    size: int
+    asset_type: str = Field(default="image")
     width: Optional[int] = None
     height: Optional[int] = None
+    alt_text: Optional[str] = None
+    description: Optional[str] = None
+    tags: List[str] = Field(default_factory=list, sa_type=JSON)
     variants: Dict[str, Any] = Field(default_factory=dict, sa_type=JSON)  # WebP/AVIF variants
     checksum: str = Field(unique=True, index=True)
     cdn_url: str
     blur_data_url: Optional[str] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 
 # Taxonomy Model
@@ -96,6 +107,7 @@ class UseCase(SQLModel, table=True):
     slug: str = Field(index=True)
     locale: Locale = Field(index=True)
     title: str
+    summary: str
     category: str
     metrics: List[str] = Field(default_factory=list, sa_type=JSON)
     body_rich: str  # Rich text content

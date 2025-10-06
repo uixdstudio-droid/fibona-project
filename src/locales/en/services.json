@@ -166,5 +166,30 @@
     "subtitle": "Share your targets and we\u2019ll shape the roadmap, resourcing plan, and first-90-day wins.",
     "primary_cta": "Talk To Our Team",
     "secondary_cta": "See Sample Engagement Plan"
+  },
+  "serviceDetail": {
+    "error": {
+      "title": "Service Not Available",
+      "backToServices": "Back to Services"
+    },
+    "notFound": {
+      "title": "Service Not Found",
+      "message": "The service you're looking for doesn't exist or has been moved.",
+      "backToServices": "Back to Services"
+    },
+    "details": {
+      "title": "Service Details"
+    },
+    "cta": {
+      "contact": "Get in Touch",
+      "learnMore": "Learn More",
+      "title": "Ready to Get Started?",
+      "subtitle": "Let's discuss how this service can help your business grow.",
+      "contactUs": "Contact Us",
+      "requestQuote": "Request Quote"
+    },
+    "related": {
+      "title": "Related Services"
+    }
   }
 }
