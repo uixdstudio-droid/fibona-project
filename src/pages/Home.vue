@@ -389,7 +389,7 @@ const award2025 = computed(() => ({
 }))
 
 // Award learn more handler
-const handleAwardLearnMore = (award: any) => {
+const handleAwardLearnMore = (award: { year: string; category: string; status: string; persianText: string }) => {
   console.log('Award learn more clicked:', award.year)
   // You can add custom logic here, like analytics tracking
   // The routing is already handled by the Button component when `to` prop is provided

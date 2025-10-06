@@ -3,7 +3,7 @@
     <!-- Award Trophy (positioned in top right, overlapping) -->
     <div class="absolute -top-2 -right-2 w-24 h-24 md:w-40 md:h-40 z-10">
       <img 
-        src="/images/star-award.png" 
+        :src="trophyImage" 
         alt="Award Trophy" 
         class="w-full h-full object-contain drop-shadow-lg"
       />
@@ -48,6 +48,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RouteLocationRaw } from 'vue-router'
 import Button from '../ui/Button.vue'
+import trophyImageUrl from '@/assets/images/icons/star-award.png'
 
 interface Award {
   year: string
@@ -71,7 +72,9 @@ const emit = defineEmits<{
   'learn-more': [award: Award]
 }>()
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
+
+const trophyImage = trophyImageUrl
 
 const isRTL = computed(() => locale.value === 'fa')
 
