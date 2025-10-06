@@ -48,14 +48,16 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('Fibona-website/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
+        working-directory: ./Fibona-website
         run: pnpm install --frozen-lockfile
 
       - name: Check for outdated packages
+        working-directory: ./Fibona-website
         run: |
           echo "Checking for outdated packages..."
           pnpm outdated --format=json > outdated.json || true
@@ -112,9 +114,11 @@ jobs:
           git config --local user.name "GitHub Action"
 
       - name: Install dependencies
+        working-directory: ./Fibona-website
         run: pnpm install --frozen-lockfile
 
       - name: Update dependencies
+        working-directory: ./Fibona-website
         run: |
           UPDATE_TYPE="${{ github.event.inputs.update-type }}"
           echo "Updating dependencies with type: $UPDATE_TYPE"
@@ -132,6 +136,7 @@ jobs:
           esac
 
       - name: Run tests after update
+        working-directory: ./Fibona-website
         run: |
           pnpm install
           pnpm validate:i18n
@@ -189,9 +194,11 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
 
       - name: Install dependencies
+        working-directory: ./Fibona-website
         run: pnpm install --frozen-lockfile
 
       - name: Check for security updates
+        working-directory: ./Fibona-website
         run: |
           echo "Checking for security updates..."
           pnpm audit --audit-level moderate
