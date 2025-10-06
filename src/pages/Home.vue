@@ -66,12 +66,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <AwardBox 
             :award="award2024" 
-            :to="{ name: 'about' }"
+            to="/about"
             @learn-more="handleAwardLearnMore"
           />
           <AwardBox 
             :award="award2025" 
-            :to="{ name: 'about' }"
+            to="/about"
             @learn-more="handleAwardLearnMore"
           />
         </div>

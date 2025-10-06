@@ -46,9 +46,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { RouteLocationRaw } from 'vue-router'
 import Button from '../ui/Button.vue'
-import trophyImageUrl from '@/assets/images/icons/star-award.png'
 
 interface Award {
   year: string
@@ -59,7 +57,7 @@ interface Award {
 
 interface Props {
   award: Award
-  to?: string | RouteLocationRaw
+  to?: string
   learnMoreLabel?: string
 }
 
@@ -74,7 +72,7 @@ const emit = defineEmits<{
 
 const { locale } = useI18n()
 
-const trophyImage = trophyImageUrl
+const trophyImage = '/images/star-award.png'
 
 const isRTL = computed(() => locale.value === 'fa')
 
