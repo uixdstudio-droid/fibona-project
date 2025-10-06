@@ -3,7 +3,7 @@
     "eyebrow": "Delivery Framework",
     "title": "A Compliance-Ready Process From Brief To Impact",
     "subtitle": "Every engagement follows a transparent sequence \u2013 from discovery and supplier alignment to analytics-backed optimisation \u2013 so regulated teams stay in control at every milestone.",
-    "primary_cta": "Start Your RFQ",
+    "primary_cta": "Contact Us",
     "secondary_cta": "Talk To Our Team"
   },
   "overview": {
@@ -63,7 +63,7 @@
         "details": {
           "description": "Our category specialists benchmark verified suppliers, negotiate terms, and deliver samples for review.",
           "activities": [
-            "Issue RFQs to pre-vetted suppliers across regions",
+            "Issue requests to pre-vetted suppliers across regions",
             "Evaluate compliance history and certifications",
             "Coordinate sampling and product validation",
             "Negotiate pricing, SLAs, and payment structure"
@@ -237,7 +237,7 @@
   "cta": {
     "title": "Ready To Activate Your Next Programme?",
     "subtitle": "Share your requirements and we\u2019ll map the delivery milestones, dependencies, and first wins.",
-    "primary_cta": "Start Your RFQ",
+    "primary_cta": "Contact Us",
     "secondary_cta": "Talk To Our Team"
   },
   "activities_title": "Key activities",
