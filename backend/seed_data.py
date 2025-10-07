@@ -95,8 +95,9 @@ def create_sample_assets(db: Session):
     assets = [
         Asset(
             filename="hero-marine-services.jpg",
+            original_filename="hero-marine-services.jpg",
+            file_size=1024000,
             mime_type="image/jpeg",
-            size=1024000,
             width=1920,
             height=1080,
             variants={
@@ -110,8 +111,9 @@ def create_sample_assets(db: Session):
         ),
         Asset(
             filename="usecase-gallery-1.jpg",
+            original_filename="usecase-gallery-1.jpg",
+            file_size=800000,
             mime_type="image/jpeg",
-            size=800000,
             width=1200,
             height=800,
             variants={
@@ -125,8 +127,9 @@ def create_sample_assets(db: Session):
         ),
         Asset(
             filename="usecase-gallery-2.jpg",
+            original_filename="usecase-gallery-2.jpg",
+            file_size=900000,
             mime_type="image/jpeg",
-            size=900000,
             width=1400,
             height=900,
             variants={

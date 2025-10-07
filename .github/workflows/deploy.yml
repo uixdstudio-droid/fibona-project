@@ -28,7 +28,7 @@ jobs:
   deploy-staging:
     name: Deploy to Staging
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'staging')
+    if: (github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'staging')
     environment: staging
     steps:
       - name: Checkout code
@@ -56,6 +56,18 @@ jobs:
           key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
+
+      - name: Validate required secrets
+        run: |
+          if [ -z "${{ secrets.VERCEL_TOKEN }}" ]; then
+            echo "❌ ERROR: VERCEL_TOKEN secret is not set"
+            exit 1
+          fi
+          if [ -z "${{ secrets.NETLIFY_AUTH_TOKEN }}" ]; then
+            echo "❌ ERROR: NETLIFY_AUTH_TOKEN secret is not set"
+            exit 1
+          fi
+          echo "✅ All required secrets are present"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -192,8 +204,8 @@ jobs:
             - Deployed to production environment
             
             ### Deployment URLs
-            - **Vercel**: https://nbc-website.vercel.app
-            - **Netlify**: https://nbc-website.netlify.app
+            - **Vercel**: https://fibona-website.vercel.app
+            - **Netlify**: https://fibona-website.netlify.app
           draft: false
           prerelease: false
 
@@ -244,14 +256,14 @@ jobs:
         run: |
           pnpm test:e2e --config=playwright.staging.config.ts
         env:
-          BASE_URL: https://nbc-website-staging.netlify.app
+          BASE_URL: https://fibona-website-staging.netlify.app
 
       - name: Run smoke tests on production
         if: needs.deploy-production.result == 'success'
         run: |
           pnpm test:e2e --config=playwright.production.config.ts
         env:
-          BASE_URL: https://nbc-website.netlify.app
+          BASE_URL: https://fibona-website.netlify.app
 
   # Deployment Summary
   deployment-summary:
@@ -271,7 +283,7 @@ jobs:
           echo "| Post-deployment Tests | ${{ needs.post-deployment-tests.result == 'success' && '✅ Passed' || needs.post-deployment-tests.result == 'skipped' && '⏭️ Skipped' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Deployment URLs" >> $GITHUB_STEP_SUMMARY
-          echo "- **Staging**: https://nbc-website-staging.netlify.app" >> $GITHUB_STEP_SUMMARY
-          echo "- **Production**: https://nbc-website.netlify.app" >> $GITHUB_STEP_SUMMARY
+          echo "- **Staging**: https://fibona-website-staging.netlify.app" >> $GITHUB_STEP_SUMMARY
+          echo "- **Production**: https://fibona-website.netlify.app" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**Deployment Trigger**: ${{ github.event_name == 'workflow_dispatch' && 'Manual' || 'Automatic' }}" >> $GITHUB_STEP_SUMMARY

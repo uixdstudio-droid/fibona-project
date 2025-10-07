@@ -1,0 +1,77 @@
+name: Reusable PNPM Setup
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        description: 'Node.js version to use'
+        required: false
+        type: string
+        default: '20'
+      pnpm-version:
+        description: 'PNPM version to use'
+        required: false
+        type: string
+        default: '10'
+      working-directory:
+        description: 'Working directory for pnpm install'
+        required: false
+        type: string
+        default: '.'
+      cache-key-prefix:
+        description: 'Prefix for cache key'
+        required: false
+        type: string
+        default: 'pnpm-store'
+      frozen-lockfile:
+        description: 'Use --frozen-lockfile flag'
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ inputs.pnpm-version }}
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-${{ inputs.cache-key-prefix }}-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ inputs.cache-key-prefix }}-
+
+      - name: Install dependencies
+        working-directory: ${{ inputs.working-directory }}
+        run: |
+          if [ "${{ inputs.frozen-lockfile }}" = "true" ]; then
+            pnpm install --frozen-lockfile
+          else
+            pnpm install
+          fi
+
+      - name: Cache node_modules
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ inputs.working-directory }}/node_modules
+            ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-${{ inputs.cache-key-prefix }}-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ github.sha }}

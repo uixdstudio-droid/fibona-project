@@ -1,0 +1,31 @@
+# Development and Testing Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+httpx==0.25.2  # Already in requirements.txt but needed for testing
+
+# Code Quality
+ruff==0.1.8  # Fast Python linter
+black==23.12.1  # Code formatter
+isort==5.13.2  # Import sorter
+mypy==1.7.1  # Type checker
+
+# Type stubs
+types-passlib==1.7.7.13
+types-python-jose==3.3.4.8
+
+# Security
+bandit==1.7.5  # Security linter
+safety==2.3.5  # Dependency security checker
+
+# Database
+alembic==1.13.1  # Already in requirements.txt but needed for migration testing
+
+# Development tools
+ipython==8.18.1  # Better Python shell
+ipdb==0.13.13  # Debugger
+watchdog==3.0.0  # File system monitoring

@@ -1,0 +1,252 @@
+name: Backend CI Pipeline
+
+on:
+  push:
+    branches: [ master, main, develop ]
+    paths:
+      - 'Fibona-website/backend/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches: [ master, main, develop ]
+    paths:
+      - 'Fibona-website/backend/**'
+      - '.github/workflows/backend-ci.yml'
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  # Lint and Format Check
+  lint:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: 'Fibona-website/backend/requirements.txt'
+
+      - name: Install dependencies
+        working-directory: Fibona-website/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff flake8 black isort
+
+      - name: Run Ruff linter
+        working-directory: Fibona-website/backend
+        run: ruff check app/ tests/ --output-format=github
+        continue-on-error: true
+
+      - name: Run Flake8
+        working-directory: Fibona-website/backend
+        run: flake8 app/ tests/ --max-line-length=120 --extend-ignore=E203,W503
+        continue-on-error: true
+
+      - name: Check code formatting with Black
+        working-directory: Fibona-website/backend
+        run: black --check --diff app/ tests/
+
+      - name: Check import sorting with isort
+        working-directory: Fibona-website/backend
+        run: isort --check-only --diff app/ tests/
+
+  # Type Checking
+  type-check:
+    name: Type Check (mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: 'Fibona-website/backend/requirements.txt'
+
+      - name: Install dependencies
+        working-directory: Fibona-website/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install mypy types-passlib types-python-jose
+
+      - name: Run mypy
+        working-directory: Fibona-website/backend
+        run: mypy app/ --ignore-missing-imports --check-untyped-defs
+        continue-on-error: true
+
+  # Unit Tests
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: 'Fibona-website/backend/requirements.txt'
+
+      - name: Install dependencies
+        working-directory: Fibona-website/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest-cov
+
+      - name: Run pytest
+        working-directory: Fibona-website/backend
+        run: |
+          pytest tests/ \
+            --verbose \
+            --cov=app \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            --junit-xml=test-results.xml
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-results
+          path: Fibona-website/backend/test-results.xml
+          retention-days: 7
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v4
+        if: success()
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          file: ./Fibona-website/backend/coverage.xml
+          flags: backend
+          name: backend-coverage
+
+  # Database Migration Validation
+  migration-check:
+    name: Alembic Migration Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: 'Fibona-website/backend/requirements.txt'
+
+      - name: Install dependencies
+        working-directory: Fibona-website/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check migration files syntax
+        working-directory: Fibona-website/backend
+        run: |
+          python -m py_compile alembic/versions/*.py
+
+      - name: Generate SQL for migration (dry run)
+        working-directory: Fibona-website/backend
+        run: |
+          alembic upgrade head --sql > migration-test.sql
+          echo "=== Migration SQL Preview ==="
+          head -n 50 migration-test.sql
+
+      - name: Check for migration errors
+        working-directory: Fibona-website/backend
+        run: |
+          if grep -i "error" migration-test.sql; then
+            echo "❌ Migration contains errors"
+            exit 1
+          else
+            echo "✅ Migration validation passed"
+          fi
+
+  # Security Scanning
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+          cache-dependency-path: 'Fibona-website/backend/requirements.txt'
+
+      - name: Install dependencies
+        working-directory: Fibona-website/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install bandit safety
+
+      - name: Run Bandit security scanner
+        working-directory: Fibona-website/backend
+        run: |
+          bandit -r app/ \
+            -f json \
+            -o bandit-report.json \
+            --severity-level medium \
+            --confidence-level medium
+        continue-on-error: true
+
+      - name: Run Safety check
+        working-directory: Fibona-website/backend
+        run: |
+          safety check \
+            --file=requirements.txt \
+            --json \
+            --output safety-report.json
+        continue-on-error: true
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            Fibona-website/backend/bandit-report.json
+            Fibona-website/backend/safety-report.json
+          retention-days: 30
+
+  # CI Summary
+  backend-ci-summary:
+    name: Backend CI Summary
+    runs-on: ubuntu-latest
+    needs: [lint, type-check, test, migration-check, security]
+    if: always()
+    steps:
+      - name: Backend CI Summary
+        run: |
+          echo "## 🐍 Backend CI Pipeline Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Lint & Format | ${{ needs.lint.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Type Check | ${{ needs.type-check.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Unit Tests | ${{ needs.test.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Migration Check | ${{ needs.migration-check.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security Scan | ${{ needs.security.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Overall Status**: ${{ needs.lint.result == 'success' && needs.type-check.result == 'success' && needs.test.result == 'success' && needs.migration-check.result == 'success' && needs.security.result == 'success' && '✅ All checks passed!' || '❌ Some checks failed' }}" >> $GITHUB_STEP_SUMMARY
