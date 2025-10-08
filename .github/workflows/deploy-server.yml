@@ -168,48 +168,57 @@ jobs:
           echo "✅ Admin panel deployed successfully"
 
       - name: Deploy Backend (Optional)
-        if: secrets.BACKEND_DEPLOY_PATH != ''
         run: |
-          echo "🚀 Deploying backend code to server..."
-          # Create temporary checkout
-          git clone --depth 1 --branch ${{ github.ref_name }} ${{ github.server_url }}/${{ github.repository }}.git repo-temp
-          
-          # Sync backend code
-          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-            rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
-            --exclude 'venv' \
-            --exclude '__pycache__' \
-            --exclude '*.pyc' \
-            --exclude '.pytest_cache' \
-            --exclude 'fibona_cms.db' \
-            ./repo-temp/Fibona-website/backend/ \
-            ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.BACKEND_DEPLOY_PATH }}
-          
-          rm -rf repo-temp
-          echo "✅ Backend code deployed"
+          if [ -n "${{ secrets.BACKEND_DEPLOY_PATH }}" ]; then
+            echo "🚀 Deploying backend code to server..."
+            # Create temporary checkout
+            git clone --depth 1 --branch ${{ github.ref_name }} ${{ github.server_url }}/${{ github.repository }}.git repo-temp
+            
+            # Sync backend code
+            sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+              rsync -avz --delete \
+              -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
+              --exclude 'venv' \
+              --exclude '__pycache__' \
+              --exclude '*.pyc' \
+              --exclude '.pytest_cache' \
+              --exclude 'fibona_cms.db' \
+              ./repo-temp/Fibona-website/backend/ \
+              ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.BACKEND_DEPLOY_PATH }}
+            
+            rm -rf repo-temp
+            echo "✅ Backend code deployed"
+          else
+            echo "⏭️ Skipping backend deployment (BACKEND_DEPLOY_PATH not set)"
+          fi
 
       - name: Run Server Post-Deploy Commands
-        if: secrets.POST_DEPLOY_COMMANDS != ''
         run: |
-          echo "🔧 Running post-deployment commands..."
-          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-            ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no \
-            ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
-            "${{ secrets.POST_DEPLOY_COMMANDS }}"
-          echo "✅ Post-deploy commands completed"
+          if [ -n "${{ secrets.POST_DEPLOY_COMMANDS }}" ]; then
+            echo "🔧 Running post-deployment commands..."
+            sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+              ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no \
+              ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
+              "${{ secrets.POST_DEPLOY_COMMANDS }}"
+            echo "✅ Post-deploy commands completed"
+          else
+            echo "⏭️ Skipping post-deploy commands (POST_DEPLOY_COMMANDS not set)"
+          fi
 
       - name: Health Check
-        if: secrets.HEALTH_CHECK_URL != ''
         run: |
-          echo "🏥 Running health check..."
-          sleep 5
-          response=$(curl -s -o /dev/null -w "%{http_code}" ${{ secrets.HEALTH_CHECK_URL }})
-          if [ $response -eq 200 ]; then
-            echo "✅ Health check passed (HTTP $response)"
+          if [ -n "${{ secrets.HEALTH_CHECK_URL }}" ]; then
+            echo "🏥 Running health check..."
+            sleep 5
+            response=$(curl -s -o /dev/null -w "%{http_code}" ${{ secrets.HEALTH_CHECK_URL }})
+            if [ $response -eq 200 ]; then
+              echo "✅ Health check passed (HTTP $response)"
+            else
+              echo "❌ Health check failed (HTTP $response)"
+              exit 1
+            fi
           else
-            echo "❌ Health check failed (HTTP $response)"
-            exit 1
+            echo "⏭️ Skipping health check (HEALTH_CHECK_URL not set)"
           fi
 
       - name: Deployment Summary
