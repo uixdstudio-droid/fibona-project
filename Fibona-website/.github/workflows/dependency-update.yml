@@ -1,0 +1,245 @@
+name: Dependency Update
+
+on:
+  schedule:
+    # Run dependency updates weekly on Monday at 9 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      update-type:
+        description: 'Type of update to perform'
+        required: true
+        default: 'minor'
+        type: choice
+        options:
+        - patch
+        - minor
+        - major
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '10'
+
+jobs:
+  # Check for outdated dependencies
+  check-outdated:
+    name: Check Outdated Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        working-directory: ./Fibona-website
+        run: pnpm install --frozen-lockfile
+
+      - name: Check for outdated packages
+        working-directory: ./Fibona-website
+        run: |
+          echo "Checking for outdated packages..."
+          pnpm outdated --format=json > outdated.json || true
+          
+          if [ -s outdated.json ]; then
+            echo "Found outdated packages:"
+            cat outdated.json | jq '.'
+            
+            # Count outdated packages
+            OUTDATED_COUNT=$(cat outdated.json | jq 'length')
+            echo "Total outdated packages: $OUTDATED_COUNT"
+            
+            # Create summary
+            echo "## 📦 Outdated Dependencies" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "Found **$OUTDATED_COUNT** outdated packages:" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "| Package | Current | Latest | Type |" >> $GITHUB_STEP_SUMMARY
+            echo "|---------|---------|--------|------|" >> $GITHUB_STEP_SUMMARY
+            
+            cat outdated.json | jq -r '.[] | "| \(.name) | \(.current) | \(.latest) | \(.type) |"' >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ All packages are up to date!"
+            echo "## 📦 Dependency Status" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "✅ All packages are up to date!" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # Update dependencies
+  update-dependencies:
+    name: Update Dependencies
+    runs-on: ubuntu-latest
+    needs: [check-outdated]
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Install dependencies
+        working-directory: ./Fibona-website
+        run: pnpm install --frozen-lockfile
+
+      - name: Update dependencies
+        working-directory: ./Fibona-website
+        run: |
+          UPDATE_TYPE="${{ github.event.inputs.update-type }}"
+          echo "Updating dependencies with type: $UPDATE_TYPE"
+          
+          case $UPDATE_TYPE in
+            "patch")
+              pnpm update --recursive
+              ;;
+            "minor")
+              pnpm update --recursive --latest
+              ;;
+            "major")
+              pnpm update --recursive --latest --latest
+              ;;
+          esac
+
+      - name: Run tests after update
+        working-directory: ./Fibona-website
+        run: |
+          pnpm install
+          pnpm validate:i18n
+          pnpm type-check
+          pnpm test:unit
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update dependencies (${{ github.event.inputs.update-type }})"
+          title: "🔄 Update Dependencies (${{ github.event.inputs.update-type }})"
+          body: |
+            ## 📦 Dependency Update
+            
+            This PR updates dependencies with **${{ github.event.inputs.update-type }}** level changes.
+            
+            ### Changes
+            - Updated dependencies to latest compatible versions
+            - All tests passing
+            - i18n validation passed
+            - TypeScript type check passed
+            
+            ### Testing
+            - [x] i18n validation
+            - [x] TypeScript type check
+            - [x] Unit tests
+            
+            ### Review Checklist
+            - [ ] Review dependency changes
+            - [ ] Test application functionality
+            - [ ] Check for breaking changes
+            - [ ] Update documentation if needed
+            
+            **Auto-generated by GitHub Actions**
+          branch: dependency-update-${{ github.run_number }}
+          delete-branch: true
+
+  # Security update check
+  security-update-check:
+    name: Security Update Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        working-directory: ./Fibona-website
+        run: pnpm install --frozen-lockfile
+
+      - name: Check for security updates
+        working-directory: ./Fibona-website
+        run: |
+          echo "Checking for security updates..."
+          pnpm audit --audit-level moderate
+          
+          # Check if there are any security vulnerabilities
+          if pnpm audit --audit-level moderate 2>&1 | grep -q "found [1-9]"; then
+            echo "⚠️ Security vulnerabilities found!"
+            echo "## 🔒 Security Update Required" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "⚠️ Security vulnerabilities detected. Please run security updates." >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "Run the following command to fix:" >> $GITHUB_STEP_SUMMARY
+            echo "```bash" >> $GITHUB_STEP_SUMMARY
+            echo "pnpm audit --fix" >> $GITHUB_STEP_SUMMARY
+            echo "```" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ No security vulnerabilities found"
+            echo "## 🔒 Security Status" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "✅ No security vulnerabilities found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # Dependency update summary
+  update-summary:
+    name: Update Summary
+    runs-on: ubuntu-latest
+    needs: [check-outdated, update-dependencies, security-update-check]
+    if: always()
+    steps:
+      - name: Update Summary
+        run: |
+          echo "## 📦 Dependency Update Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Outdated Check | ${{ needs.check-outdated.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Dependency Update | ${{ needs.update-dependencies.result == 'success' && '✅' || needs.update-dependencies.result == 'skipped' && '⏭️' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Security Check | ${{ needs.security-update-check.result == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Next Steps" >> $GITHUB_STEP_SUMMARY
+          echo "- Review any outdated dependencies" >> $GITHUB_STEP_SUMMARY
+          echo "- Address security vulnerabilities if found" >> $GITHUB_STEP_SUMMARY
+          echo "- Test updates in development environment" >> $GITHUB_STEP_SUMMARY
+          echo "- Create PR for dependency updates" >> $GITHUB_STEP_SUMMARY

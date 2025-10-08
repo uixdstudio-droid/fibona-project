@@ -1,0 +1,104 @@
+/**
+ * Yekan Bakh Font Family
+ * Persian Web Font Implementation
+ * Version: 3.1
+ * Author: Reza Bakhtiarifard, Majan Jafarzadeh
+ * Vendor: http://fontiran.com
+ * Copyright: Commercial/Proprietary Software
+ */
+
+/* Yekan Bakh - Main Family */
+@font-face {
+  font-family: 'Yekan Bakh';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakh-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Yekan Bakh';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakh-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Yekan Bakh';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakh-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Yekan Bakh';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakh-Bold.woff2') format('woff2');
+}
+
+/* Yekan Bakh Variable Font */
+@font-face {
+  font-family: 'Yekan Bakh VF';
+  font-style: normal;
+  font-weight: 100 950;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakh-VF.woff2') format('woff2-variations');
+}
+
+/* Yekan Bakh FaNum - Persian Numerals */
+@font-face {
+  font-family: 'Yekan Bakh FaNum';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakhFaNum-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Yekan Bakh FaNum';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakhFaNum-Bold.woff2') format('woff2');
+}
+
+/* Yekan Bakh FaNum Variable Font */
+@font-face {
+  font-family: 'Yekan Bakh FaNum VF';
+  font-style: normal;
+  font-weight: 100 950;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('/fonts/yekan-bakh/YekanBakhFaNum-VF.woff2') format('woff2-variations');
+}
+
+/* Font Family Classes */
+.font-yekan {
+  font-family: 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+.font-yekan-fanum {
+  font-family: 'Yekan Bakh FaNum', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+.font-yekan-vf {
+  font-family: 'Yekan Bakh VF', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+.font-yekan-fanum-vf {
+  font-family: 'Yekan Bakh FaNum VF', 'Yekan Bakh FaNum', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+/* Persian Text Direction */
+[dir="rtl"] {
+  font-family: 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+[dir="rtl"] .font-fanum {
+  font-family: 'Yekan Bakh FaNum', 'Yekan Bakh', 'Vazirmatn', 'Tahoma', sans-serif;
+}

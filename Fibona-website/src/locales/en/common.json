@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "process": "Process",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "downloads": "Downloads",
+    "menu": "Menu",
+    "open_menu": "Open navigation menu",
+    "close_menu": "Close navigation menu"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "next": "Next Step",
+    "previous": "Previous Step",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "download": "Download",
+    "upload": "Upload",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset"
+  },
+  "status": {
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Invalid email format",
+    "phone": "Invalid phone number",
+    "min_length": "Minimum {count} characters required",
+    "max_length": "Maximum {count} characters allowed",
+    "numeric": "Only numbers allowed"
+  },
+  "meta": {
+    "company_name": "Fibona",
+    "tagline": "End-to-end marketing solutions for regulated industries"
+  },
+  "awards": {
+    "learnMore": "Learn More",
+    "iranRetail2024": {
+      "year": "IRAN RETAIL AWARDS 2024",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۴ مارکتینگ و ایونت مارکتینگ"
+    },
+    "iranRetail2025": {
+      "year": "IRAN RETAIL AWARDS 2025",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۵ مارکتینگ و ایونت مارکتینگ"
+    }
+  }
+}

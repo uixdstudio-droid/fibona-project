@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "خانه",
+    "process": "فرآیند",
+    "services": "خدمات",
+    "about": "درباره ما",
+    "contact": "تماس",
+    "downloads": "دانلودها",
+    "menu": "منو",
+    "open_menu": "باز کردن منوی ناوبری",
+    "close_menu": "بستن منوی ناوبری"
+  },
+  "buttons": {
+    "submit": "ارسال",
+    "cancel": "انصراف",
+    "next": "مرحله بعد",
+    "previous": "مرحله قبل",
+    "save": "ذخیره",
+    "edit": "ویرایش",
+    "delete": "حذف",
+    "download": "دانلود",
+    "upload": "آپلود",
+    "search": "جستجو",
+    "filter": "فیلتر",
+    "reset": "بازنشانی"
+  },
+  "status": {
+    "loading": "در حال بارگذاری...",
+    "success": "موفقیت‌آمیز",
+    "error": "خطا",
+    "warning": "هشدار",
+    "info": "اطلاعات"
+  },
+  "validation": {
+    "required": "این فیلد الزامی است",
+    "email": "فرمت ایمیل نامعتبر است",
+    "phone": "شماره تلفن نامعتبر است",
+    "min_length": "حداقل {count} کاراکتر وارد کنید",
+    "max_length": "حداکثر {count} کاراکتر مجاز است",
+    "numeric": "فقط عدد وارد کنید"
+  },
+  "meta": {
+    "company_name": "فیبونا",
+    "tagline": "راهکارهای بازاریابی سرتاسری برای صنایع قانون‌مند"
+  },
+  "awards": {
+    "learnMore": "بیشتر بدانید",
+    "iranRetail2024": {
+      "year": "IRAN RETAIL AWARDS 2024",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۴ مارکتینگ و ایونت مارکتینگ"
+    },
+    "iranRetail2025": {
+      "year": "IRAN RETAIL AWARDS 2025",
+      "category": "MARKETING & EVENT MARKETING",
+      "status": "WINNER",
+      "persianText": "برنده جایزه ایران ریتل اواردز ۲۰۲۵ مارکتینگ و ایونت مارکتینگ"
+    }
+  }
+}

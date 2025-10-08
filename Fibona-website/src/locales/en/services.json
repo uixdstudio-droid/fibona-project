@@ -1,0 +1,195 @@
+{
+  "hero": {
+    "eyebrow": "Full-Funnel Delivery",
+    "title": "Services Engineered For Measurable Growth",
+    "subtitle": "Strategists, creators, and performance specialists working as one team so regulated brands can scale with confidence.",
+    "primary_cta": "Book A Strategy Call",
+    "secondary_cta": "Download Capability Deck"
+  },
+  "overview": {
+    "title": "What We Stand Up For Every Engagement",
+    "items": [
+      {
+        "title": "Industry Expertise",
+        "description": "Dedicated pods for healthcare, fintech, SaaS, manufacturing, e-commerce, and real estate verticals."
+      },
+      {
+        "title": "Compliance First",
+        "description": "HIPAA, GDPR, FINRA, and regional frameworks woven into every playbook, workflow, and deliverable."
+      },
+      {
+        "title": "Outcome Obsessed",
+        "description": "We anchor every sprint on the metrics that matter: acquisition cost, activation, retention, and lifetime value."
+      }
+    ]
+  },
+  "services": {
+    "title": "Core Service Lines",
+    "subtitle": "Six integrated capabilities designed to cover the entire demand, conversion, and retention lifecycle.",
+    "items": [
+      {
+        "title": "Digital Marketing Strategy",
+        "subtitle": "Growth Roadmaps & Operating Models",
+        "description": "Market sizing, positioning, and go-to-market blueprints that align leadership, revenue teams, and compliance stakeholders.",
+        "benefits": [
+          "Executive-ready growth roadmaps",
+          "Segment and persona prioritisation",
+          "Integrated channel and budget mix",
+          "Measurement frameworks with KPIs"
+        ]
+      },
+      {
+        "title": "Content Marketing & SEO",
+        "subtitle": "Authority, Relevance, and Conversion",
+        "description": "Modular content engines that pair editorial excellence with structured data and technical SEO.",
+        "benefits": [
+          "Editorial governance and voice systems",
+          "Topic clusters mapped to demand stages",
+          "Schema and on-page optimisation",
+          "Conversion-oriented resource hubs"
+        ]
+      },
+      {
+        "title": "Digital Advertising & PPC",
+        "subtitle": "Performance Media Management",
+        "description": "Always-on acquisition programs with disciplined testing cadences, compliance guardrails, and transparent ROI reporting.",
+        "benefits": [
+          "Multi-channel media orchestration",
+          "Experiment pipelines and creative testing",
+          "Attribution modelling and budget reallocation",
+          "Regulatory-compliant workflows"
+        ]
+      },
+      {
+        "title": "Email & Lifecycle Automation",
+        "subtitle": "Lifecycle Acceleration",
+        "description": "Behavioural journeys and retention programs that keep decision makers engaged across long sales cycles.",
+        "benefits": [
+          "Journey strategy from onboarding to advocacy",
+          "Platform implementation and hygiene",
+          "Deliverability and compliance monitoring",
+          "Lead scoring and sales enablement triggers"
+        ]
+      },
+      {
+        "title": "Social Media & Community",
+        "subtitle": "Reputation And Engagement",
+        "description": "Channel-specific storytelling and social governance that balances voice, agility, and risk management.",
+        "benefits": [
+          "Channel playbooks and asset systems",
+          "Community management and listening",
+          "Executive and thought-leadership programming",
+          "Real-time response and escalation plans"
+        ]
+      },
+      {
+        "title": "Conversion Rate Optimisation",
+        "subtitle": "Experience Design & Experimentation",
+        "description": "Evidence-based UX, analytics, and experimentation to lift qualified conversion volume across every touchpoint.",
+        "benefits": [
+          "Quant and qual research diagnostics",
+          "Hypothesis backlogs ranked by impact",
+          "A/B and multivariate testing operations",
+          "Cross-device performance optimisation"
+        ]
+      }
+    ],
+    "benefits_label": "What you gain"
+  },
+  "metrics": {
+    "title": "What Partners Count On",
+    "items": [
+      {
+        "value": "< 2 hrs",
+        "label": "Average response time",
+        "description": "Dedicated pods stay on-call across time zones."
+      },
+      {
+        "value": "300%",
+        "label": "Median growth uplift",
+        "description": "Benchmarked across multiyear retainers in regulated industries."
+      },
+      {
+        "value": "40%",
+        "label": "Acquisition cost reduction",
+        "description": "Achieved via integrated media, CRO, and lifecycle loops."
+      },
+      {
+        "value": "94%",
+        "label": "Client satisfaction",
+        "description": "Measured quarterly with NPS + value delivery surveys."
+      }
+    ]
+  },
+  "enablement": {
+    "title": "How We De-risk Delivery",
+    "subtitle": "Every engagement includes the operating system that keeps programmes compliant, visible, and scalable.",
+    "items": [
+      {
+        "title": "Embedded Compliance",
+        "description": "Review checkpoints, approval workflows, and audit trails mapped to your regulatory framework."
+      },
+      {
+        "title": "Analytics & Reporting",
+        "description": "Unified dashboards, source-of-truth metrics, and executive readouts aligned to shared KPIs."
+      },
+      {
+        "title": "Partnership Model",
+        "description": "Cross-functional pods with strategists, specialists, and operations managers staying close to your teams."
+      }
+    ]
+  },
+  "process": {
+    "title": "From Discovery To Compounding Wins",
+    "subtitle": "Repeatable collaboration model that keeps momentum high and surprises low.",
+    "steps": [
+      {
+        "title": "Alignment Workshop",
+        "description": "Calibrate objectives, constraints, and compliance requirements with stakeholders."
+      },
+      {
+        "title": "Experience Blueprint",
+        "description": "Design the journeys, content architecture, and measurement plan that ties to revenue targets."
+      },
+      {
+        "title": "Activation Sprints",
+        "description": "Launch coordinated channel programs with QA, instrumentation, and training."
+      },
+      {
+        "title": "Optimisation Cycles",
+        "description": "Analyse results, iterate experiments, and scale what delivers outsized impact."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready To Unlock Predictable Growth?",
+    "subtitle": "Share your targets and we\u2019ll shape the roadmap, resourcing plan, and first-90-day wins.",
+    "primary_cta": "Talk To Our Team",
+    "secondary_cta": "See Sample Engagement Plan"
+  },
+  "serviceDetail": {
+    "error": {
+      "title": "Service Not Available",
+      "backToServices": "Back to Services"
+    },
+    "notFound": {
+      "title": "Service Not Found",
+      "message": "The service you're looking for doesn't exist or has been moved.",
+      "backToServices": "Back to Services"
+    },
+    "details": {
+      "title": "Service Details"
+    },
+    "cta": {
+      "contact": "Get in Touch",
+      "learnMore": "Learn More",
+      "title": "Ready to Get Started?",
+      "subtitle": "Let's discuss how this service can help your business grow.",
+      "contactUs": "Contact Us",
+      "requestQuote": "Request Quote"
+    },
+    "related": {
+      "title": "Related Services"
+    }
+  }
+}

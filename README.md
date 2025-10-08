@@ -1,13 +1,17 @@
 # 🚀 Fibona Website & CMS
 
-End-to-end marketing solutions platform with integrated content management system.
+End-to-end marketing solutions platform with integrated content management system for regulated industries.
+
+[![CI/CD](https://github.com/oshaghisina/New-Fibona/actions/workflows/ci.yml/badge.svg)](https://github.com/oshaghisina/New-Fibona/actions)
+[![Deploy](https://github.com/oshaghisina/New-Fibona/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/oshaghisina/New-Fibona/actions)
 
 ## 📋 Table of Contents
-- [Quick Start](#quick-start)
-- [Services](#services)
-- [Development](#development)
-- [Production](#production)
-- [Documentation](#documentation)
+- [Quick Start](#-quick-start)
+- [Services](#-services)
+- [Development](#-development)
+- [Production](#-production)
+- [Documentation](#-documentation)
+- [Contributing](#-contributing)
 
 ## 🚀 Quick Start
 
@@ -19,7 +23,7 @@ cd New-Fibona
 # Start all development servers
 ./scripts/start-dev.sh
 
-# Health check
+# Health check (wait 10 seconds)
 ./scripts/health-check.sh
 
 # Stop all servers
@@ -29,15 +33,18 @@ cd New-Fibona
 ## 🌐 Services
 
 ### Local Development
-- **Frontend**: http://localhost:5173
-- **Admin Panel**: http://localhost:3001
-- **Backend API**: http://localhost:8000
-- **API Docs**: http://localhost:8000/docs
+| Service | URL | Description |
+|---------|-----|-------------|
+| **Frontend** | http://localhost:5173 | Public website |
+| **Admin Panel** | http://localhost:3001 | CMS interface |
+| **Backend API** | http://localhost:8000 | REST API |
+| **API Docs** | http://localhost:8000/docs | Swagger UI |
 
 ### Production
-- **Website**: http://5.223.41.183
-- **Admin Panel**: http://5.223.41.183/panel
-- **Backend API**: http://5.223.41.183:8000
+| Service | URL | Status |
+|---------|-----|--------|
+| **Website** | http://5.223.41.183 | ✅ Live |
+| **Admin Panel** | http://5.223.41.183/panel | ✅ Live |
 
 ## 💻 Development
 
@@ -48,32 +55,32 @@ cd New-Fibona
 
 ### Installation
 
-#### Frontend & Admin
 ```bash
+# Frontend
 cd Fibona-website
 pnpm install
 
+# Admin
 cd ../admin
 pnpm install
-```
 
-#### Backend
-```bash
-cd Fibona-website/backend
+# Backend
+cd ../Fibona-website/backend
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### Running Services
 
-#### Option 1: Use Scripts (Recommended)
+**Option 1: Automated (Recommended)**
 ```bash
-./scripts/start-dev.sh  # Start all services
-./scripts/stop-dev.sh   # Stop all services
+./scripts/start-dev.sh    # Start all
+./scripts/health-check.sh # Verify
+./scripts/stop-dev.sh     # Stop all
 ```
 
-#### Option 2: Manual Start
+**Option 2: Manual**
 ```bash
 # Backend
 cd Fibona-website/backend
@@ -91,29 +98,24 @@ pnpm dev
 
 ## 🚀 Production
 
-### Manual Deployment
+### Automated Deployment
+Push to `master` branch triggers automatic deployment:
 ```bash
-# Build frontend
-cd Fibona-website
-pnpm build
-
-# Build admin
-cd ../admin
-pnpm build
-
-# Deploy to server
-./scripts/deploy.sh
+git push origin master
 ```
 
-### Automated Deployment
-Push to `master` branch triggers automatic deployment via GitHub Actions.
+Monitor at: https://github.com/oshaghisina/New-Fibona/actions
+
+### Manual Deployment
+See [Deployment Guide](docs/DEPLOYMENT.md)
 
 ## 📚 Documentation
 
-- **Business Information**: `docs/Business information/`
-- **Setup Guide**: Coming soon
-- **API Documentation**: http://localhost:8000/docs
-- **Troubleshooting**: Coming soon
+- **[Project Summary](docs/PROJECT-SUMMARY.md)** - Architecture & overview
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Production deployment
+- **[Troubleshooting](docs/TROUBLESHOOTING.md)** - Common issues & solutions
+- **[Contributing](CONTRIBUTING.md)** - Development guidelines
+- **[Business Information](docs/Business%20information/)** - Business docs
 
 ## 🔧 Tech Stack
 
@@ -122,24 +124,52 @@ Push to `master` branch triggers automatic deployment via GitHub Actions.
 - Vite
 - TailwindCSS
 - Vue Router
-- Vue I18n
+- Vue I18n (English/Persian)
 
 ### Admin Panel
 - Vue 3 + TypeScript
 - Vuetify 3
 - Vite
-- Vue Router
+- Axios
 
 ### Backend
 - FastAPI (Python)
 - SQLModel
-- SQLite
+- SQLite / PostgreSQL
 - Pydantic
+- Alembic (migrations)
+
+### DevOps
+- GitHub Actions (CI/CD)
+- Nginx
+- Ubuntu 20.04 LTS
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## 🐛 Issues & Support
+
+- **Bugs**: [GitHub Issues](https://github.com/oshaghisina/New-Fibona/issues)
+- **Questions**: [Discussions](https://github.com/oshaghisina/New-Fibona/discussions)
+- **Troubleshooting**: [Guide](docs/TROUBLESHOOTING.md)
+
+## 📊 Project Status
+
+| Component | Status |
+|-----------|--------|
+| Frontend | ✅ Production Ready |
+| Admin Panel | ✅ Production Ready |
+| Backend API | ✅ Production Ready |
+| CI/CD | ✅ Automated |
+| Documentation | ✅ Complete |
 
 ## 📝 License
 
-Copyright © 2025 Fibona
+Copyright © 2025 Fibona. All rights reserved.
 
 ---
 
 **Built with ❤️ by the Fibona team**
+
+For more information, visit our [documentation](docs/).

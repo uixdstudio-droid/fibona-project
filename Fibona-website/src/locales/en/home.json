@@ -1,0 +1,107 @@
+{
+  "hero": {
+    "eyebrow": "Data-Driven Growth For Regulated Industries",
+    "title": "Full-Funnel Marketing That Scales With Confidence",
+    "subtitle": "Fibona pairs industry expertise with compliance-ready execution so you hit ambitious growth targets without compromising trust.",
+    "primary_cta": "Contact Us",
+    "secondary_cta": "Talk To Our Team"
+  },
+  "trust_indicators": [
+    "ISO 9001 Certified Operations",
+    "300% Client Growth Benchmarks",
+    "40% Lower Cost Per Acquisition",
+    "94% Client Satisfaction"
+  ],
+  "services": {
+    "title": "End-to-End Services Built Around Revenue Impact",
+    "subtitle": "Every engagement combines strategy, execution, and optimization to keep you ahead of market shifts.",
+    "items": [
+      {
+        "title": "Digital Marketing Strategy",
+        "subtitle": "Roadmaps & Market Intelligence",
+        "description": "Growth roadmaps, TAM analysis, and performance frameworks tailored to your industry."
+      },
+      {
+        "title": "Content Marketing & SEO",
+        "subtitle": "Authority & Demand",
+        "description": "Search-optimized content engines, editorial operations, and conversion-focused resource hubs."
+      },
+      {
+        "title": "Digital Advertising & PPC",
+        "subtitle": "Performance Media",
+        "description": "Full-funnel paid campaigns with testing cadences, compliance guardrails, and ROI visibility."
+      },
+      {
+        "title": "Email Marketing & Automation",
+        "subtitle": "Lifecycle Acceleration",
+        "description": "Behavior-based nurture, marketing automation, and deliverability governance across segments."
+      },
+      {
+        "title": "Social Media Marketing",
+        "subtitle": "Engagement & Advocacy",
+        "description": "Platform-specific storytelling, community management, and reputation protection programs."
+      },
+      {
+        "title": "Conversion Rate Optimization",
+        "subtitle": "Experience Design",
+        "description": "Journey diagnostics, experimentation, and UX enhancements that convert qualified demand."
+      }
+    ]
+  },
+  "case_studies": {
+    "title": "Proven Outcomes Across Regulated Industries",
+    "subtitle": "Our playbooks pair compliance with measurable growth for high-stakes teams.",
+    "items": [
+      {
+        "title": "MediTech Solutions",
+        "category": "Healthcare",
+        "result": "300% lift in patient acquisition",
+        "summary": "Integrated digital strategy, HIPAA-ready automations, and localized content that tripled patient intake."
+      },
+      {
+        "title": "PayFlow Pro",
+        "category": "Fintech",
+        "result": "40% reduction in CAC",
+        "summary": "Regulatory-aligned demand gen with multi-channel attribution and optimized onboarding funnels."
+      },
+      {
+        "title": "TechFlow Inc",
+        "category": "SaaS",
+        "result": "94% expansion revenue retention",
+        "summary": "Lifecycle programs, product adoption journeys, and CRO experiments that deepened account value."
+      }
+    ]
+  },
+  "process": {
+    "title": "How Fibona Delivers Repeatable Growth",
+    "cta": "See The Full Process",
+    "steps": [
+      {
+        "title": "Strategy & Discovery",
+        "description": "Market intelligence, compliance checkpoints, and goal alignment with every stakeholder.",
+        "duration": "Week 1"
+      },
+      {
+        "title": "Experience Design",
+        "description": "UX audits, creative direction, and content architectures built to win conversions.",
+        "duration": "Weeks 2-3"
+      },
+      {
+        "title": "Campaign Launch",
+        "description": "Coordinated channel activation with analytics instrumentation and QA workflows.",
+        "duration": "Weeks 4-5"
+      },
+      {
+        "title": "Optimization Sprints",
+        "description": "Testing roadmaps, CRO initiatives, and budget shifts informed by real-time performance.",
+        "duration": "Ongoing"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Ready To Build Sustainable Growth?",
+    "subtitle": "Let’s align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
+    "primary_cta": "Book A Strategy Call",
+    "secondary_cta": "Download Capability Deck"
+  }
+}
