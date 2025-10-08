@@ -5,7 +5,7 @@ import axios from 'axios'
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(localStorage.getItem('access_token'))
   const refreshToken = ref<string | null>(localStorage.getItem('refresh_token'))
-  const user = ref<any>(null)
+  const user = ref<unknown>(null)
   const loading = ref(false)
 
   const isAuthenticated = computed(() => !!token.value)
@@ -28,6 +28,7 @@ export const useAuthStore = defineStore('auth', () => {
       
       return response.data
     } catch (error) {
+      console.error('Login failed:', error)
       throw error
     } finally {
       loading.value = false
@@ -54,7 +55,7 @@ export const useAuthStore = defineStore('auth', () => {
       })
       user.value = response.data
     } catch (error) {
-      // Silent fail for now
+      console.error('Failed to fetch user info:', error)
     }
   }
 
