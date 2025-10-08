@@ -58,11 +58,11 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        working-directory: ./Fibona-website
+        working-directory: .
 
       - name: Build frontend
         run: pnpm build
-        working-directory: ./Fibona-website
+        working-directory: .
         env:
           NODE_ENV: production
 
@@ -70,7 +70,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frontend-dist
-          path: ./Fibona-website/dist/
+          path: ./dist/
           retention-days: 1
 
   build-admin:
@@ -104,11 +104,11 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        working-directory: ./admin
+        working-directory: ../admin
 
       - name: Build admin panel
         run: pnpm build
-        working-directory: ./admin
+        working-directory: ../admin
         env:
           NODE_ENV: production
 
@@ -116,7 +116,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: admin-dist
-          path: ./admin/dist/
+          path: ../admin/dist/
           retention-days: 1
 
   deploy-to-server:
