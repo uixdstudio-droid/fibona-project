@@ -139,8 +139,8 @@ jobs:
 
       - name: Install SSH tools
         run: |
-          apt-get update
-          apt-get install -y sshpass rsync
+          sudo apt-get update
+          sudo apt-get install -y sshpass rsync
 
       - name: Add server to known hosts
         run: |

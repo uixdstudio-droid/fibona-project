@@ -6,7 +6,7 @@
           <v-card-title class="text-center">
             <h2>{{ $t('common.appName') }}</h2>
           </v-card-title>
-          
+
           <v-card-text>
             <v-form @submit.prevent="handleLogin">
               <v-text-field
@@ -16,7 +16,7 @@
                 required
                 :error-messages="emailErrors"
               ></v-text-field>
-              
+
               <v-text-field
                 v-model="password"
                 label="Password"
@@ -24,7 +24,7 @@
                 required
                 :error-messages="passwordErrors"
               ></v-text-field>
-              
+
               <v-btn
                 type="submit"
                 color="primary"
@@ -61,7 +61,7 @@ const handleLogin = async () => {
   // Clear previous errors
   emailErrors.value = []
   passwordErrors.value = []
-  
+
   // Basic validation
   if (!email.value) {
     emailErrors.value.push('Email is required')
@@ -69,15 +69,15 @@ const handleLogin = async () => {
   if (!password.value) {
     passwordErrors.value.push('Password is required')
   }
-  
+
   if (emailErrors.value.length > 0 || passwordErrors.value.length > 0) {
     return
   }
-  
+
   try {
     await authStore.login(email.value, password.value)
     router.push('/dashboard')
-  } catch (error: any) {
+  } catch (error: unknown) {
     // Handle login error
     console.error('Login failed:', error)
   }
