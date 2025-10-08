@@ -44,21 +44,33 @@ server {
     listen 80;
     server_name 5.223.41.183 fibona.com www.fibona.com;
     
-    root /var/www/html/fibona;
-    index index.html;
-    
     # Gzip compression
     gzip on;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
     
-    location / {
-        try_files $uri $uri/ /index.html;
+    # Admin panel at /panel/
+    location /panel/ {
+        alias /var/www/html/fibona-admin/;
+        try_files $uri $uri/ /panel/index.html;
+        
+        # Cache static assets
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+        }
     }
     
-    # Cache static assets
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+    # Main frontend
+    location / {
+        root /var/www/html/fibona;
+        index index.html;
+        try_files $uri $uri/ /index.html;
+        
+        # Cache static assets
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+        }
     }
 }
 EOF
