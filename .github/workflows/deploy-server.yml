@@ -168,7 +168,7 @@ jobs:
           echo "✅ Admin panel deployed successfully"
 
       - name: Deploy Backend (Optional)
-        if: ${{ secrets.BACKEND_DEPLOY_PATH != '' }}
+        if: secrets.BACKEND_DEPLOY_PATH != ''
         run: |
           echo "🚀 Deploying backend code to server..."
           # Create temporary checkout
@@ -190,7 +190,7 @@ jobs:
           echo "✅ Backend code deployed"
 
       - name: Run Server Post-Deploy Commands
-        if: ${{ secrets.POST_DEPLOY_COMMANDS != '' }}
+        if: secrets.POST_DEPLOY_COMMANDS != ''
         run: |
           echo "🔧 Running post-deployment commands..."
           sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
@@ -200,7 +200,7 @@ jobs:
           echo "✅ Post-deploy commands completed"
 
       - name: Health Check
-        if: ${{ secrets.HEALTH_CHECK_URL != '' }}
+        if: secrets.HEALTH_CHECK_URL != ''
         run: |
           echo "🏥 Running health check..."
           sleep 5
