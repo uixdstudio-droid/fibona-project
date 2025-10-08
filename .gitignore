@@ -91,3 +91,4 @@ docs/PORT-CONFIGURATION.md
 # DevOps investigation files
 GITHUB-ACTIONS-DIAGNOSIS.md
 SYSTEMATIC-DEPLOYMENT-PLAN.md
+logs/*.log
