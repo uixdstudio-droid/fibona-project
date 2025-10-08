@@ -137,10 +137,10 @@ jobs:
           name: admin-dist
           path: ./admin-dist
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+      - name: Install SSH tools
+        run: |
+          apt-get update
+          apt-get install -y sshpass rsync
 
       - name: Add server to known hosts
         run: |
@@ -150,8 +150,9 @@ jobs:
       - name: Deploy Frontend to Server
         run: |
           echo "🚀 Deploying frontend to ${{ secrets.SERVER_HOST }}..."
-          rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT || '22' }}" \
+          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+            rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
             ./frontend-dist/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.FRONTEND_DEPLOY_PATH }}
           echo "✅ Frontend deployed successfully"
@@ -159,8 +160,9 @@ jobs:
       - name: Deploy Admin to Server
         run: |
           echo "🚀 Deploying admin panel to ${{ secrets.SERVER_HOST }}..."
-          rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT || '22' }}" \
+          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+            rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
             ./admin-dist/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.ADMIN_DEPLOY_PATH }}
           echo "✅ Admin panel deployed successfully"
@@ -173,8 +175,9 @@ jobs:
           git clone --depth 1 --branch ${{ github.ref_name }} ${{ github.server_url }}/${{ github.repository }}.git repo-temp
           
           # Sync backend code
-          rsync -avz --delete \
-            -e "ssh -p ${{ secrets.SSH_PORT || '22' }}" \
+          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+            rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
             --exclude 'venv' \
             --exclude '__pycache__' \
             --exclude '*.pyc' \
@@ -190,7 +193,8 @@ jobs:
         if: ${{ secrets.POST_DEPLOY_COMMANDS != '' }}
         run: |
           echo "🔧 Running post-deployment commands..."
-          ssh -p ${{ secrets.SSH_PORT || '22' }} \
+          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
+            ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
             "${{ secrets.POST_DEPLOY_COMMANDS }}"
           echo "✅ Post-deploy commands completed"
