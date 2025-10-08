@@ -1,4 +1,5 @@
 import tokens from './src/design/tokens.json' assert { type: 'json' }
+import forms from '@tailwindcss/forms'
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -22,6 +23,6 @@ export default {
     },
   },
   plugins: [
-    require('@tailwindcss/forms'),
+    forms,
   ],
 }
