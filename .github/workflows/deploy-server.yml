@@ -125,6 +125,9 @@ jobs:
     needs: [build-frontend, build-admin]
     environment: ${{ github.event.inputs.environment || 'staging' }}
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Download frontend artifacts
         uses: actions/download-artifact@v4
         with:
@@ -166,10 +169,6 @@ jobs:
             ./admin-dist/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.ADMIN_DEPLOY_PATH }}
           echo "✅ Admin panel deployed successfully"
-
-      - name: Checkout code for backend deployment
-        if: ${{ secrets.BACKEND_DEPLOY_PATH != '' }}
-        uses: actions/checkout@v4
 
       - name: Deploy Backend (Optional)
         run: |
