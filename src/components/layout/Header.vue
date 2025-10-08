@@ -152,12 +152,11 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
-import { RouterLink, useRouter, useRoute } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import LanguageSwitcher from '../ui/LanguageSwitcher.vue'
 import Icon from '../ui/Icon.vue'
 
-const router = useRouter()
 const route = useRoute()
 const { locale } = useI18n()
 
