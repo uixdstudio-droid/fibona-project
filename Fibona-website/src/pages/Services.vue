@@ -94,7 +94,7 @@
             {{ t('services.services.subtitle') }}
           </Text>
         </Stack>
-        
+
         <!-- Loading State -->
         <LoadingState
           v-if="servicesLoading"
@@ -103,7 +103,7 @@
           :columns="3"
           class="mt-12"
         />
-        
+
         <!-- Error State -->
         <ErrorState
           v-else-if="servicesError"
@@ -113,7 +113,7 @@
           @retry="fetchServices"
           class="mt-12"
         />
-        
+
         <!-- Empty State -->
         <div v-else-if="serviceItems.length === 0" class="mt-12 text-center py-16">
           <div class="max-w-md mx-auto">
@@ -143,7 +143,7 @@
             </Stack>
           </div>
         </div>
-        
+
         <!-- Services Grid -->
         <Grid v-else :cols="{ base: 1, md: 2, xl: 3 }" gap="lg" class="mt-12">
           <Card
@@ -164,7 +164,7 @@
                 class="rounded-lg -mx-4 -mt-4 mb-2"
                 object-fit="cover"
               />
-              
+
               <Stack spacing="xs">
                 <Heading variant="heading-3" color="default">
                   {{ service.title }}
@@ -347,6 +347,8 @@ import LoadingState from '../components/cms/LoadingState.vue'
 import ErrorState from '../components/cms/ErrorState.vue'
 import ResponsiveImage from '../components/cms/ResponsiveImage.vue'
 import { useCMSServices } from '@/composables/useCMSServices'
+import { useSeo } from '@/composables/useSeo'
+import { useSettingsStore } from '@/stores/settings'
 
 interface OverviewItem {
   title: string
@@ -371,6 +373,8 @@ interface ProcessStep {
 
 const { t, tm, locale } = useI18n()
 const router = useRouter()
+const { setSeo } = useSeo()
+const settingsStore = useSettingsStore()
 
 const isRTL = computed(() => locale.value === 'fa')
 
@@ -379,6 +383,13 @@ const { services: cmsServices, loading: servicesLoading, error: servicesError, f
 
 // Fetch services on mount
 onMounted(async () => {
+  // Set page-specific SEO
+  setSeo({
+    title: `${t('services.hero.title')} | ${settingsStore.settings.site_name}`,
+    description: t('services.hero.subtitle'),
+    type: 'website'
+  })
+
   await fetchServices({ limit: 20, locale: locale.value as 'en' | 'fa' })
 })
 

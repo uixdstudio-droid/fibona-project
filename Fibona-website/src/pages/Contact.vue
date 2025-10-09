@@ -171,14 +171,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSettingsStore } from '../stores/settings'
+import { useSeo } from '../composables/useSeo'
 import Button from '../components/ui/Button.vue'
 import Icon from '../components/ui/Icon.vue'
 
 const { t, tm, locale } = useI18n()
 const settingsStore = useSettingsStore()
+const { setSeo } = useSeo()
 
 const isRTL = computed(() => locale.value === 'fa')
 
@@ -186,6 +188,15 @@ const isRTL = computed(() => locale.value === 'fa')
 const officeAddress = computed(() => settingsStore.settings.office_address || t('contact.contact_info.address.value'))
 const phoneNumber = computed(() => settingsStore.settings.phone_number || t('contact.contact_info.phone.value'))
 const supportEmail = computed(() => settingsStore.settings.support_email || t('contact.contact_info.email.value'))
+
+// Set page-specific SEO
+onMounted(() => {
+  setSeo({
+    title: `${t('contact.title')} | ${settingsStore.settings.site_name}`,
+    description: t('contact.subtitle'),
+    type: 'website'
+  })
+})
 
 const businessHours = computed(() => {
   try {

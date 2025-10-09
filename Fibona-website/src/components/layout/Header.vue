@@ -180,7 +180,8 @@ const allNavItems = [
   { key: 'services', routeName: 'services', alwaysShow: true },
   { key: 'process', routeName: 'process', alwaysShow: true },
   { key: 'about', routeName: 'about', alwaysShow: true },
-  { key: 'blog', routeName: 'home', alwaysShow: false, toggleKey: 'enable_blog' }, // Placeholder until blog exists
+  // Blog is disabled until blog routes are created
+  // { key: 'blog', routeName: 'blog', alwaysShow: false, toggleKey: 'enable_blog' },
   { key: 'contact', routeName: 'contact', alwaysShow: true },
   { key: 'downloads', routeName: 'downloads', alwaysShow: true }
 ]
@@ -189,7 +190,8 @@ const allNavItems = [
 const navigation = computed(() => {
   return allNavItems.filter(item => {
     if (item.alwaysShow) return true
-    if (item.toggleKey === 'enable_blog') return settingsStore.settings.enable_blog
+    // Future: when blog routes exist, uncomment and add toggleKey logic
+    // if (item.toggleKey === 'enable_blog') return settingsStore.settings.enable_blog
     return true
   })
 })

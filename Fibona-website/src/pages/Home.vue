@@ -400,6 +400,7 @@ import AwardBox from '../components/sections/AwardBox.vue'
 import { useCMSServices } from '@/composables/useCMSServices'
 import { useCMSContent } from '@/composables/useCMSContent'
 import { useSettingsStore } from '@/stores/settings'
+import { useSeo } from '@/composables/useSeo'
 import type { UseCase } from '@/types/cms'
 
 interface ProcessStep {
@@ -410,6 +411,7 @@ interface ProcessStep {
 
 const { t, tm, locale } = useI18n()
 const router = useRouter()
+const { setSeo } = useSeo()
 
 const isRTL = computed(() => locale.value === 'fa')
 
@@ -434,9 +436,19 @@ const {
 const showNewsletterCTA = computed(() => settingsStore.settings.show_newsletter_cta)
 const showClientLogos = computed(() => settingsStore.settings.show_client_logos)
 const showTestimonials = computed(() => settingsStore.settings.show_testimonials)
+// Note: enable_blog and enable_comments are defined in settings but not yet implemented
+// enable_blog: Requires blog routes and blog page to be created
+// enable_comments: Requires comment system implementation (future feature)
 
 // Fetch services on mount
 onMounted(async () => {
+  // Set page-specific SEO
+  setSeo({
+    title: `${t('home.hero.title')} | ${settingsStore.settings.site_name}`,
+    description: t('home.hero.subtitle'),
+    type: 'website'
+  })
+
   // Clear cache to ensure fresh data
   console.log('[Home] Clearing cache before fetching services...')
   clearCache()
