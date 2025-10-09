@@ -15,13 +15,24 @@ export default [
       globals: {
         localStorage: 'readonly',
         console: 'readonly',
+        window: 'readonly',
+        document: 'readonly',
+        File: 'readonly',
+        FormData: 'readonly',
       },
     },
     plugins: {
       '@typescript-eslint': tseslint,
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          args: 'none',
+          varsIgnorePattern: '^_'
+        }
+      ],
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-useless-catch': 'off',
     },

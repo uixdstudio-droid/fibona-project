@@ -8,6 +8,17 @@
           </v-card-title>
 
           <v-card-text>
+            <v-alert
+              v-if="errorMessage"
+              type="error"
+              variant="tonal"
+              class="mb-4"
+              closable
+              @click:close="errorMessage = ''"
+            >
+              {{ errorMessage }}
+            </v-alert>
+
             <v-form @submit.prevent="handleLogin">
               <v-text-field
                 v-model="email"
@@ -54,6 +65,7 @@ const email = ref('')
 const password = ref('')
 const emailErrors = ref<string[]>([])
 const passwordErrors = ref<string[]>([])
+const errorMessage = ref('')
 
 const loading = computed(() => authStore.loading)
 
@@ -61,6 +73,7 @@ const handleLogin = async () => {
   // Clear previous errors
   emailErrors.value = []
   passwordErrors.value = []
+  errorMessage.value = ''
 
   // Basic validation
   if (!email.value) {
@@ -77,9 +90,21 @@ const handleLogin = async () => {
   try {
     await authStore.login(email.value, password.value)
     router.push('/dashboard')
-  } catch (error: unknown) {
+  } catch (error: any) {
     // Handle login error
     console.error('Login failed:', error)
+
+    if (error.code === 'ECONNABORTED') {
+      errorMessage.value = 'Connection timeout. Please check if the backend server is running.'
+    } else if (error.response?.status === 401) {
+      errorMessage.value = 'Invalid email or password'
+    } else if (error.response?.data?.message) {
+      errorMessage.value = error.response.data.message
+    } else if (error.message) {
+      errorMessage.value = error.message
+    } else {
+      errorMessage.value = 'Login failed. Please try again.'
+    }
   }
 }
 </script>

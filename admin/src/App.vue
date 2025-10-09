@@ -1,44 +1,5 @@
 <template>
-  <v-app>
-    <v-app-bar
-      app
-      color="primary"
-      dark
-    >
-      <v-toolbar-title>{{ $t('common.appName') }}</v-toolbar-title>
-      
-      <v-spacer></v-spacer>
-      
-      <v-btn
-        v-if="!authStore.isAuthenticated"
-        to="/login"
-        text
-      >
-        Login
-      </v-btn>
-      
-      <v-menu v-else>
-        <template v-slot:activator="{ props }">
-          <v-btn
-            icon
-            v-bind="props"
-          >
-            <v-icon>mdi-account</v-icon>
-          </v-btn>
-        </template>
-        
-        <v-list>
-          <v-list-item @click="authStore.logout">
-            <v-list-item-title>Logout</v-list-item-title>
-          </v-list-item>
-        </v-list>
-      </v-menu>
-    </v-app-bar>
-
-    <v-main>
-      <router-view />
-    </v-main>
-  </v-app>
+  <router-view />
 </template>
 
 <script setup lang="ts">
@@ -46,3 +7,46 @@ import { useAuthStore } from './stores/auth'
 
 const authStore = useAuthStore()
 </script>
+
+<style>
+/* Global CSS reset to remove any gaps and toolbar */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide any Vuetify app bars or toolbars globally */
+.v-app-bar,
+.v-toolbar,
+.v-toolbar__content,
+.v-app-bar__content {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+#app {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.v-application {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.v-application__wrap {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+</style>
