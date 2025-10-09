@@ -356,6 +356,7 @@ const galleryPickerOpen = ref(false)
 const selectedGalleryAssets = ref<Asset[]>([])
 const selectedGalleryAssetIds = computed(() => selectedGalleryAssets.value.map(asset => asset.id))
 const loadingGalleryAssets = ref(false)
+let latestFetchId = 0
 
 const defaultForm: UseCaseCreate & { status?: Status; publish_at?: string; seo: SEO } = {
   project: '',
@@ -555,7 +556,10 @@ const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
 
 // Fetch multiple assets and manage loading state
 const fetchMultipleAssets = async (assetIds: number[]): Promise<Asset[]> => {
+  // Track this fetch request
+  const currentFetchId = ++latestFetchId
   loadingGalleryAssets.value = true
+
   try {
     const assetPromises = assetIds.map(id => fetchAssetDetails(id))
     const assets = await Promise.all(assetPromises)
@@ -564,7 +568,10 @@ const fetchMultipleAssets = async (assetIds: number[]): Promise<Asset[]> => {
     console.error('Failed to fetch gallery assets:', error)
     return []
   } finally {
-    loadingGalleryAssets.value = false
+    // Only clear loading state if this is still the most recent request
+    if (currentFetchId === latestFetchId) {
+      loadingGalleryAssets.value = false
+    }
   }
 }
 

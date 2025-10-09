@@ -167,10 +167,34 @@ describe('settingsSchema', () => {
       await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/dark mode default is required/i)
     })
 
-    it('should require feature toggles', async () => {
+    it('should require show_newsletter_cta', async () => {
       const { show_newsletter_cta: _show_newsletter_cta, ...invalidData } = baseFixture
 
       await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/newsletter cta toggle is required/i)
+    })
+
+    it('should require show_client_logos', async () => {
+      const { show_client_logos: _show_client_logos, ...invalidData } = baseFixture
+
+      await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/client logos toggle is required/i)
+    })
+
+    it('should require show_testimonials', async () => {
+      const { show_testimonials: _show_testimonials, ...invalidData } = baseFixture
+
+      await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/testimonials toggle is required/i)
+    })
+
+    it('should require enable_blog', async () => {
+      const { enable_blog: _enable_blog, ...invalidData } = baseFixture
+
+      await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/blog toggle is required/i)
+    })
+
+    it('should require enable_comments', async () => {
+      const { enable_comments: _enable_comments, ...invalidData } = baseFixture
+
+      await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/comments toggle is required/i)
     })
   })
 
