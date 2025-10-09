@@ -161,7 +161,6 @@ import { useUsers } from '../composables/useUsers'
 import type { User, UserCreate, UserUpdate } from '../types/api'
 import { UserRole } from '../types/api'
 import UserForm from '../components/UserForm.vue'
-// @ts-ignore
 import PasswordChangeDialog from '../components/PasswordChangeDialog.vue'
 import { useToast } from 'vue-toastification'
 import { useAuthStore } from '../stores/auth'
