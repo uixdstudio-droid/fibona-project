@@ -6,12 +6,17 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import i18n from './plugins/i18n'
+import { useSettingsStore } from './stores/settings'
 
 const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
 app.use(i18n)
+
+// Initialize settings store
+const settingsStore = useSettingsStore()
+settingsStore.initialize()
 
 // Make i18n globally available for router navigation guard
 declare global {
