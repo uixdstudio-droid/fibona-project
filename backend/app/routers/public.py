@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlmodel import Session, select
 from typing import List, Optional
 from app.database import get_db
-from app.models import Service, UseCase, Asset, Locale
-from app.schemas import ServiceResponse, UseCaseResponse, AssetResponse, SearchResponse, SearchRequest
+from app.models import Service, UseCase, Asset, Locale, SiteSettings
+from app.schemas import ServiceResponse, UseCaseResponse, AssetResponse, SearchResponse, SearchRequest, SiteSettingsPublicRead
 
 router = APIRouter(prefix="/api/v1", tags=["public"])
 
@@ -140,3 +140,41 @@ async def search_content(
         use_cases=use_cases,
         total=total
     )
+
+
+@router.get("/settings", response_model=SiteSettingsPublicRead)
+async def get_public_settings(db: Session = Depends(get_db)):
+    """Get site settings (public read-only)"""
+    settings = db.exec(select(SiteSettings)).first()
+    
+    if not settings:
+        # Create default settings if they don't exist
+        from datetime import datetime
+        settings = SiteSettings(
+            site_name="Fibona CMS",
+            site_tagline="Your Digital Solutions Partner",
+            default_locale=Locale.EN,
+            timezone="UTC",
+            primary_color="#1976D2",
+            secondary_color="#424242",
+            dark_mode_default=False,
+            company_name="Fibona",
+            support_email="support@fibona.com",
+            phone_number="+1 (555) 123-4567",
+            office_address="123 Business St, Tech City, TC 12345",
+            twitter_url="https://twitter.com/fibona",
+            linkedin_url="https://linkedin.com/company/fibona",
+            default_seo_title="Fibona - Digital Solutions Partner",
+            default_seo_description="Leading provider of innovative digital solutions for businesses worldwide.",
+            show_newsletter_cta=True,
+            show_client_logos=True,
+            show_testimonials=True,
+            enable_blog=False,
+            enable_comments=False,
+            updated_at=datetime.utcnow()
+        )
+        db.add(settings)
+        db.commit()
+        db.refresh(settings)
+    
+    return settings
