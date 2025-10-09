@@ -337,28 +337,6 @@
   </div>
 </template>
 
-<style scoped>
-:root {
-  --primary-color: v-bind(primaryColor);
-  --secondary-color: v-bind(secondaryColor);
-}
-
-.dynamic-primary {
-  background-color: var(--primary-color);
-}
-
-.dynamic-primary-text {
-  color: var(--primary-color);
-}
-
-.dynamic-secondary {
-  background-color: var(--secondary-color);
-}
-
-.dynamic-secondary-text {
-  color: var(--secondary-color);
-}
-</style>
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
@@ -413,10 +391,6 @@ const {
 // Feature toggles
 const showNewsletterCTA = computed(() => settingsStore.settings.show_newsletter_cta)
 const showClientLogos = computed(() => settingsStore.settings.show_client_logos)
-
-// Dynamic theming
-const primaryColor = computed(() => settingsStore.settings.primary_color)
-const secondaryColor = computed(() => settingsStore.settings.secondary_color)
 
 // Fetch services on mount
 onMounted(async () => {

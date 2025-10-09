@@ -137,13 +137,15 @@
             </v-btn>
 
             <!-- Selected Gallery Assets Preview -->
-            <div v-if="selectedGalleryAssets.length > 0" class="mt-3">
+            <div v-if="selectedGalleryAssets.length > 0 || loadingGalleryAssets" class="mt-3">
               <v-card variant="outlined" class="pa-3">
                 <div class="d-flex align-center justify-space-between mb-3">
                   <span class="text-subtitle-2">
-                    {{ selectedGalleryAssets.length }} asset{{ selectedGalleryAssets.length > 1 ? 's' : '' }} selected
+                    <v-skeleton-loader v-if="loadingGalleryAssets" type="text" width="120" />
+                    <span v-else>{{ selectedGalleryAssets.length }} asset{{ selectedGalleryAssets.length > 1 ? 's' : '' }} selected</span>
                   </span>
                   <v-btn
+                    v-if="!loadingGalleryAssets"
                     color="error"
                     variant="text"
                     size="small"
@@ -154,7 +156,24 @@
                 </div>
 
                 <div class="d-flex flex-wrap gap-2">
+                  <!-- Loading skeleton for gallery assets -->
                   <v-card
+                    v-if="loadingGalleryAssets"
+                    v-for="n in 3"
+                    :key="`loading-${n}`"
+                    variant="outlined"
+                    class="pa-2"
+                    style="width: 120px"
+                  >
+                    <div class="d-flex flex-column align-center">
+                      <v-skeleton-loader type="image" width="80" height="80" />
+                      <v-skeleton-loader type="text" width="100" class="mt-1" />
+                    </div>
+                  </v-card>
+
+                  <!-- Actual gallery assets -->
+                  <v-card
+                    v-else
                     v-for="asset in selectedGalleryAssets"
                     :key="asset.id"
                     variant="outlined"
@@ -336,6 +355,7 @@ const galleryItems = ref<{ title: string }[]>([])
 const galleryPickerOpen = ref(false)
 const selectedGalleryAssets = ref<Asset[]>([])
 const selectedGalleryAssetIds = computed(() => selectedGalleryAssets.value.map(asset => asset.id))
+const loadingGalleryAssets = ref(false)
 
 const defaultForm: UseCaseCreate & { status?: Status; publish_at?: string; seo: SEO } = {
   project: '',
@@ -401,28 +421,28 @@ const initializeForm = () => {
     if (props.useCase.gallery && props.useCase.gallery.length > 0) {
       galleryItems.value = props.useCase.gallery.map(id => ({ title: id.toString() }))
 
-      // Fetch real asset details for preview
-      const assetPromises = props.useCase.gallery.map(id => fetchAssetDetails(id))
-      Promise.all(assetPromises).then(assets => {
-        selectedGalleryAssets.value = assets.filter(asset => asset !== null) as Asset[]
-      }).catch(error => {
-        console.error('Failed to fetch gallery assets:', error)
-        // Fallback to placeholders
-        if (props.useCase?.gallery) {
-          selectedGalleryAssets.value = props.useCase.gallery.map(id => ({
-            id,
-            filename: `Asset ${id}`,
-            original_filename: `asset-${id}`,
-            asset_type: 'image',
-            file_size: 0,
-            mime_type: 'image/jpeg',
-            cdn_url: '',
-            tags: [],
-            variants: {},
-            checksum: '',
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          } as Asset))
+      // Fetch real asset details for preview using the new helper
+      fetchMultipleAssets(props.useCase.gallery).then(assets => {
+        if (assets.length > 0) {
+          selectedGalleryAssets.value = assets
+        } else {
+          // Fallback to placeholders if all fetches failed
+          if (props.useCase?.gallery) {
+            selectedGalleryAssets.value = props.useCase.gallery.map(id => ({
+              id,
+              filename: `Asset ${id}`,
+              original_filename: `asset-${id}`,
+              asset_type: 'image',
+              file_size: 0,
+              mime_type: 'image/jpeg',
+              cdn_url: '',
+              tags: [],
+              variants: {},
+              checksum: '',
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            } as Asset))
+          }
         }
       })
     } else {
@@ -522,7 +542,7 @@ const clearGalleryAssets = () => {
   galleryItems.value = []
 }
 
-// Fetch asset details by ID
+// Fetch asset details by ID (without managing loading state)
 const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
   try {
     const response = await axios.get<Asset>(`/api/v1/admin/assets/${assetId}`)
@@ -530,6 +550,21 @@ const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
   } catch (error) {
     console.error('Failed to fetch asset details:', error)
     return null
+  }
+}
+
+// Fetch multiple assets and manage loading state
+const fetchMultipleAssets = async (assetIds: number[]): Promise<Asset[]> => {
+  loadingGalleryAssets.value = true
+  try {
+    const assetPromises = assetIds.map(id => fetchAssetDetails(id))
+    const assets = await Promise.all(assetPromises)
+    return assets.filter(asset => asset !== null) as Asset[]
+  } catch (error) {
+    console.error('Failed to fetch gallery assets:', error)
+    return []
+  } finally {
+    loadingGalleryAssets.value = false
   }
 }
 

@@ -80,18 +80,22 @@
               </v-btn>
 
               <!-- Selected Asset Preview -->
-              <div v-if="selectedHeroAsset" class="mt-3">
+              <div v-if="selectedHeroAsset || loadingAsset" class="mt-3">
                 <v-card variant="outlined" class="pa-3">
                   <div class="d-flex align-center">
                     <v-avatar size="64" rounded>
-                      <v-img v-if="selectedHeroAsset.asset_type === 'image'" :src="selectedHeroAsset.cdn_url" alt="Hero asset preview" cover />
+                      <v-skeleton-loader v-if="loadingAsset" type="image" />
+                      <v-img v-else-if="selectedHeroAsset?.asset_type === 'image'" :src="selectedHeroAsset.cdn_url" alt="Hero asset preview" cover />
                       <v-icon v-else size="32" color="primary">mdi-file-document</v-icon>
                     </v-avatar>
                     <div class="ml-3 flex-grow-1">
-                      <div class="font-weight-medium">{{ selectedHeroAsset.filename }}</div>
-                      <div class="text-caption text-grey">{{ formatFileSize(selectedHeroAsset.file_size) }}</div>
+                      <v-skeleton-loader v-if="loadingAsset" type="text" width="120" />
+                      <div v-else class="font-weight-medium">{{ selectedHeroAsset?.filename }}</div>
+                      <v-skeleton-loader v-if="loadingAsset" type="text" width="80" />
+                      <div v-else class="text-caption text-grey">{{ formatFileSize(selectedHeroAsset?.file_size || 0) }}</div>
                     </div>
                     <v-btn
+                      v-if="!loadingAsset"
                       icon="mdi-close"
                       size="small"
                       variant="text"
@@ -330,6 +334,7 @@ const errors = ref<Record<string, string>>({})
 const assetPickerOpen = ref(false)
 const selectedHeroAsset = ref<Asset | null>(null)
 const selectedAssetIds = computed(() => selectedHeroAsset.value ? [selectedHeroAsset.value.id] : [])
+const loadingAsset = ref(false)
 
 // Watch for service prop changes to populate form in edit mode
 watch(
@@ -454,12 +459,15 @@ const clearHeroAsset = () => {
 
 // Fetch asset details by ID
 const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
+  loadingAsset.value = true
   try {
     const response = await axios.get<Asset>(`/api/v1/admin/assets/${assetId}`)
     return response.data
   } catch (error) {
     console.error('Failed to fetch asset details:', error)
     return null
+  } finally {
+    loadingAsset.value = false
   }
 }
 

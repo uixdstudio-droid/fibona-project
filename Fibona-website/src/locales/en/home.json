@@ -100,8 +100,14 @@
   },
   "contact": {
     "title": "Ready To Build Sustainable Growth?",
-    "subtitle": "Let’s align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
+    "subtitle": "Let's align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
     "primary_cta": "Book A Strategy Call",
     "secondary_cta": "Download Capability Deck"
+  },
+  "newsletter": {
+    "title": "Stay Ahead of Market Shifts",
+    "subtitle": "Get strategic insights, compliance updates, and growth tactics delivered to your inbox.",
+    "email_placeholder": "Enter your email address",
+    "subscribe": "Subscribe Now"
   }
 }
