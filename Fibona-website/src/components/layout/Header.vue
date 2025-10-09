@@ -26,17 +26,17 @@
                 :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
                 :dir="isRTL ? 'rtl' : 'ltr'"
               >
-                <span 
+                <span
                   class="text-lg font-semibold text-primary-900 tracking-tight"
                   :class="isRTL ? 'text-right' : 'text-left'"
                 >
-                  {{ $t('meta.company_name') }}
+                  {{ companyName }}
                 </span>
-                <span 
+                <span
                   class="hidden text-xs font-medium text-gray-500 lg:block"
                   :class="isRTL ? 'text-right' : 'text-left'"
                 >
-                  {{ $t('meta.tagline') }}
+                  {{ tagline }}
                 </span>
               </div>
             </RouterLink>
@@ -104,17 +104,17 @@
               :class="isRTL ? 'items-end text-right' : 'items-start text-left'"
               :dir="isRTL ? 'rtl' : 'ltr'"
             >
-              <span 
+              <span
                 class="text-sm font-semibold text-primary-900"
                 :class="isRTL ? 'text-right' : 'text-left'"
               >
-                {{ $t('meta.company_name') }}
+                {{ companyName }}
               </span>
-              <span 
+              <span
                 class="text-xs text-gray-500"
                 :class="isRTL ? 'text-right' : 'text-left'"
               >
-                {{ $t('meta.tagline') }}
+                {{ tagline }}
               </span>
             </div>
             <button
@@ -154,11 +154,13 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useSettingsStore } from '../../stores/settings'
 import LanguageSwitcher from '../ui/LanguageSwitcher.vue'
 import Icon from '../ui/Icon.vue'
 
 const route = useRoute()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const settingsStore = useSettingsStore()
 
 // Refs
 const headerRef = ref<HTMLElement>()
@@ -169,6 +171,8 @@ const isScrolled = ref(false)
 
 // Computed
 const isRTL = computed(() => locale.value === 'fa')
+const companyName = computed(() => settingsStore.settings.site_name || t('meta.company_name'))
+const tagline = computed(() => settingsStore.settings.site_tagline || t('meta.tagline'))
 
 // Navigation data
 const navigation = [
