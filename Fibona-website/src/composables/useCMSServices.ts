@@ -1,6 +1,6 @@
 /**
  * useCMSServices Composable
- * 
+ *
  * Vue 3 composable for fetching and managing services from the CMS API.
  * Includes caching, error handling, and fallback to static content.
  */
@@ -15,7 +15,7 @@ import { useI18n } from 'vue-i18n'
 
 export function useCMSServices(): UseCMSServicesReturn {
   const { locale } = useI18n()
-  
+
   // State
   const services = ref<Service[]>([])
   const loading = ref(false)
@@ -46,6 +46,7 @@ export function useCMSServices(): UseCMSServicesReturn {
     // Check cache first
     const cached = cache.get<Service[]>(cacheKey)
     if (cached) {
+      console.log('[useCMSServices] Using cached data:', cached.length, 'services')
       services.value = cached
       loading.value = false
       return
@@ -58,7 +59,8 @@ export function useCMSServices(): UseCMSServicesReturn {
       })
 
       services.value = data
-      
+      console.log('[useCMSServices] Fetched fresh data from API:', data.length, 'services')
+
       // Cache the response
       cache.set(cacheKey, data)
     } catch (err: unknown) {
@@ -94,10 +96,10 @@ export function useCMSServices(): UseCMSServicesReturn {
     try {
       // Fetch from API
       const data = await api.get<Service>(endpoints.serviceBySlug(slug))
-      
+
       // Cache the response
       cache.set(cacheKey, data)
-      
+
       loading.value = false
       return data
     } catch (err: unknown) {
@@ -113,10 +115,9 @@ export function useCMSServices(): UseCMSServicesReturn {
    * Clear cache
    */
   const clearCache = (): void => {
+    console.log('[useCMSServices] Clearing cache...')
     cache.clear()
-    if (apiConfig.debug) {
-      console.log('[useCMSServices] Cache cleared')
-    }
+    console.log('[useCMSServices] Cache cleared successfully')
   }
 
   return {
@@ -124,12 +125,12 @@ export function useCMSServices(): UseCMSServicesReturn {
     services,
     loading,
     error,
-    
+
     // Methods
     fetchServices,
     fetchServiceBySlug,
     clearCache,
-    
+
     // Computed (for convenience)
     hasServices,
     isEmpty,

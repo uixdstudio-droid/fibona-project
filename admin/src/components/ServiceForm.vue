@@ -258,6 +258,7 @@ import type { Service, ServiceCreate, ServiceUpdate, Locale, Status, Asset } fro
 import { serviceCreateSchema, serviceUpdateSchema } from '../validation/schemas'
 import RichTextEditor from './RichTextEditor.vue'
 import AssetPickerDialog from './AssetPickerDialog.vue'
+import axios from '../lib/axios'
 
 const props = defineProps<{
   modelValue: boolean
@@ -349,21 +350,28 @@ watch(
 
       // Set selected hero asset if it exists
       if (service.hero_asset_id) {
-        // We'll need to fetch the asset details, but for now we'll create a placeholder
-        selectedHeroAsset.value = {
-          id: service.hero_asset_id,
-          filename: `Asset ${service.hero_asset_id}`,
-          original_filename: `asset-${service.hero_asset_id}`,
-          asset_type: 'image',
-          file_size: 0,
-          mime_type: 'image/jpeg',
-          cdn_url: '',
-          tags: [],
-          variants: {},
-          checksum: '',
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        } as Asset
+        // Fetch real asset details
+        fetchAssetDetails(service.hero_asset_id).then(asset => {
+          if (asset) {
+            selectedHeroAsset.value = asset
+          } else {
+            // Fallback to placeholder if fetch fails
+            selectedHeroAsset.value = {
+              id: service.hero_asset_id,
+              filename: `Asset ${service.hero_asset_id}`,
+              original_filename: `asset-${service.hero_asset_id}`,
+              asset_type: 'image',
+              file_size: 0,
+              mime_type: 'image/jpeg',
+              cdn_url: '',
+              tags: [],
+              variants: {},
+              checksum: '',
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            } as Asset
+          }
+        })
       } else {
         selectedHeroAsset.value = null
       }
@@ -442,6 +450,17 @@ const handleAssetSelection = (assets: Asset[]) => {
 const clearHeroAsset = () => {
   selectedHeroAsset.value = null
   form.value.hero_asset_id = null
+}
+
+// Fetch asset details by ID
+const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
+  try {
+    const response = await axios.get<Asset>(`/api/v1/admin/assets/${assetId}`)
+    return response.data
+  } catch (error) {
+    console.error('Failed to fetch asset details:', error)
+    return null
+  }
 }
 
 // Utility function for file size formatting

@@ -64,13 +64,13 @@
     <section class="py-16 bg-white">
       <Container size="xl">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <AwardBox 
-            :award="award2024" 
+          <AwardBox
+            :award="award2024"
             to="/about"
             @learn-more="handleAwardLearnMore"
           />
-          <AwardBox 
-            :award="award2025" 
+          <AwardBox
+            :award="award2025"
             to="/about"
             @learn-more="handleAwardLearnMore"
           />
@@ -79,7 +79,7 @@
     </section>
 
     <!-- Trust Indicators -->
-    <section class="py-16">
+    <section v-if="showClientLogos" class="py-16">
       <Container size="xl">
         <Grid :cols="{ base: 1, sm: 2, lg: 4 }" gap="lg">
           <Card
@@ -113,7 +113,7 @@
             {{ t('home.services.subtitle') }}
           </Text>
         </Stack>
-        
+
         <!-- Loading State -->
         <LoadingState
           v-if="servicesLoading"
@@ -122,7 +122,7 @@
           :columns="3"
           class="mt-12"
         />
-        
+
         <!-- Error State -->
         <ErrorState
           v-else-if="servicesError"
@@ -132,7 +132,7 @@
           @retry="fetchServices"
           class="mt-12"
         />
-        
+
         <!-- Services Grid -->
         <Grid v-else :cols="{ base: 1, md: 2, xl: 3 }" gap="lg" class="mt-12">
           <Card
@@ -152,7 +152,7 @@
                 object-fit="cover"
                 :aspect-ratio="1.5"
               />
-              
+
               <Badge variant="primary" size="sm" class="w-fit">
                 {{ service.subtitle }}
               </Badge>
@@ -179,7 +179,7 @@
             {{ t('home.case_studies.subtitle') }}
           </Text>
         </Stack>
-        
+
         <!-- Loading State -->
         <LoadingState
           v-if="useCasesLoading"
@@ -188,7 +188,7 @@
           :columns="3"
           class="mt-12"
         />
-        
+
         <!-- Error State -->
         <ErrorState
           v-else-if="useCasesError"
@@ -196,7 +196,7 @@
           :message="useCasesError"
           class="mt-12"
         />
-        
+
         <!-- Case Studies Grid -->
         <Grid v-else :cols="{ base: 1, lg: 3 }" gap="lg" class="mt-12">
           <Card
@@ -268,6 +268,39 @@
       </Container>
     </section>
 
+    <!-- Newsletter CTA Section -->
+    <section v-if="showNewsletterCTA" class="py-20 bg-primary-50">
+      <Container size="lg">
+        <Card variant="elevated" padding="xl" class="bg-white">
+          <Stack spacing="lg" align="center">
+            <Stack spacing="sm" align="center">
+              <Heading variant="display-2" align="center">
+                {{ t('home.newsletter.title') }}
+              </Heading>
+              <Text variant="lead" align="center" color="muted">
+                {{ t('home.newsletter.subtitle') }}
+              </Text>
+            </Stack>
+            <div class="w-full max-w-md">
+              <div class="flex gap-2">
+                <input
+                  type="email"
+                  :placeholder="t('home.newsletter.email_placeholder')"
+                  class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                />
+                <Button
+                  :text="t('home.newsletter.subscribe')"
+                  variant="primary"
+                  size="lg"
+                  class="px-6"
+                />
+              </div>
+            </div>
+          </Stack>
+        </Card>
+      </Container>
+    </section>
+
     <!-- Contact Section -->
     <section class="py-24">
       <Container size="md">
@@ -304,6 +337,29 @@
   </div>
 </template>
 
+<style scoped>
+:root {
+  --primary-color: v-bind(primaryColor);
+  --secondary-color: v-bind(secondaryColor);
+}
+
+.dynamic-primary {
+  background-color: var(--primary-color);
+}
+
+.dynamic-primary-text {
+  color: var(--primary-color);
+}
+
+.dynamic-secondary {
+  background-color: var(--secondary-color);
+}
+
+.dynamic-secondary-text {
+  color: var(--secondary-color);
+}
+</style>
+
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -323,6 +379,7 @@ import ResponsiveImage from '../components/cms/ResponsiveImage.vue'
 import AwardBox from '../components/sections/AwardBox.vue'
 import { useCMSServices } from '@/composables/useCMSServices'
 import { useCMSContent } from '@/composables/useCMSContent'
+import { useSettingsStore } from '@/stores/settings'
 import type { UseCase } from '@/types/cms'
 
 interface ProcessStep {
@@ -336,8 +393,11 @@ const router = useRouter()
 
 const isRTL = computed(() => locale.value === 'fa')
 
+// Settings store
+const settingsStore = useSettingsStore()
+
 // Use CMS for services
-const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices } = useCMSServices()
+const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices, clearCache } = useCMSServices()
 
 // Use CMS for use cases (case studies)
 const {
@@ -350,9 +410,22 @@ const {
   immediate: true
 })
 
+// Feature toggles
+const showNewsletterCTA = computed(() => settingsStore.settings.show_newsletter_cta)
+const showClientLogos = computed(() => settingsStore.settings.show_client_logos)
+
+// Dynamic theming
+const primaryColor = computed(() => settingsStore.settings.primary_color)
+const secondaryColor = computed(() => settingsStore.settings.secondary_color)
+
 // Fetch services on mount
 onMounted(async () => {
+  // Clear cache to ensure fresh data
+  console.log('[Home] Clearing cache before fetching services...')
+  clearCache()
+  console.log('[Home] Cache cleared, fetching services...')
   await fetchServices({ limit: 6 })
+  console.log('[Home] Services fetched:', cmsServices.value.length, 'services')
 })
 
 const trustIndicators = computed(() => {
@@ -407,7 +480,7 @@ const services = computed(() => {
       hero_asset: service.hero_asset
     }))
   }
-  
+
   // No fallback - return empty array when CMS is empty
   return []
 })
@@ -425,7 +498,7 @@ const caseStudies = computed(() => {
       event: useCase.event
     }))
   }
-  
+
   // No fallback - return empty array when CMS is empty
   return []
 })

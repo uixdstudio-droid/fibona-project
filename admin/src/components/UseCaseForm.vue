@@ -317,6 +317,7 @@ import { useCaseCreateSchema, useCaseUpdateSchema } from '../validation/schemas'
 import RichTextEditor from './RichTextEditor.vue'
 import AssetPickerDialog from './AssetPickerDialog.vue'
 import * as yup from 'yup'
+import axios from '../lib/axios'
 
 interface Props {
   useCase: UseCase | null
@@ -399,21 +400,31 @@ const initializeForm = () => {
     // Initialize gallery items for chips
     if (props.useCase.gallery && props.useCase.gallery.length > 0) {
       galleryItems.value = props.useCase.gallery.map(id => ({ title: id.toString() }))
-      // Create placeholder assets for the selected gallery assets
-      selectedGalleryAssets.value = props.useCase.gallery.map(id => ({
-        id,
-        filename: `Asset ${id}`,
-        original_filename: `asset-${id}`,
-        asset_type: 'image',
-        file_size: 0,
-        mime_type: 'image/jpeg',
-        cdn_url: '',
-        tags: [],
-        variants: {},
-        checksum: '',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      } as Asset))
+
+      // Fetch real asset details for preview
+      const assetPromises = props.useCase.gallery.map(id => fetchAssetDetails(id))
+      Promise.all(assetPromises).then(assets => {
+        selectedGalleryAssets.value = assets.filter(asset => asset !== null) as Asset[]
+      }).catch(error => {
+        console.error('Failed to fetch gallery assets:', error)
+        // Fallback to placeholders
+        if (props.useCase?.gallery) {
+          selectedGalleryAssets.value = props.useCase.gallery.map(id => ({
+            id,
+            filename: `Asset ${id}`,
+            original_filename: `asset-${id}`,
+            asset_type: 'image',
+            file_size: 0,
+            mime_type: 'image/jpeg',
+            cdn_url: '',
+            tags: [],
+            variants: {},
+            checksum: '',
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          } as Asset))
+        }
+      })
     } else {
       galleryItems.value = []
       selectedGalleryAssets.value = []
@@ -509,6 +520,17 @@ const clearGalleryAssets = () => {
   selectedGalleryAssets.value = []
   form.value.gallery = undefined
   galleryItems.value = []
+}
+
+// Fetch asset details by ID
+const fetchAssetDetails = async (assetId: number): Promise<Asset | null> => {
+  try {
+    const response = await axios.get<Asset>(`/api/v1/admin/assets/${assetId}`)
+    return response.data
+  } catch (error) {
+    console.error('Failed to fetch asset details:', error)
+    return null
+  }
 }
 
 defineExpose({
