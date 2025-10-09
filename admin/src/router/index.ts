@@ -71,7 +71,7 @@ router.beforeEach((to, from, next) => {
     next('/login')
   } else if (to.meta.requiresGuest && authStore.isAuthenticated) {
     next('/dashboard')
-  } else if (to.meta.requiresAdmin && authStore.user?.role !== 'ADMIN') {
+  } else if (to.meta.requiresAdmin && authStore.user?.role !== 'admin') {
     // Non-admin users cannot access admin-only routes
     toast.warning('Access denied: Administrator privileges required')
     next('/dashboard')
