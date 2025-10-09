@@ -90,6 +90,7 @@ const submitForm = async () => {
       const yupError = err as { errors: string[] }
       if (yupError.errors.length > 0) {
         errorMessage.value = yupError.errors[0]
+      }
     }
     console.error('Validation error:', err)
   }
