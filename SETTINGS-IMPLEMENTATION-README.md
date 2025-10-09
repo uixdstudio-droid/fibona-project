@@ -247,16 +247,66 @@ curl -v http://localhost:8000/api/v1/settings
 # Open browser dev tools and check network tab
 ```
 
+## Recent Updates (PR 1 & PR 2)
+
+### PR 1: Critical Integration Fixes
+- ✅ Added newsletter translation keys (EN/FA)
+- ✅ Moved CSS color variables from scoped to global context
+- ✅ Added loading states to ServiceForm and UseCaseForm asset fetching
+- ✅ Created comprehensive unit tests (24 tests) for settings schema validation
+- ✅ Fixed gallery asset loading race conditions with request tracking
+
+### PR 2: Settings Integration
+- ✅ Integrated dynamic settings into Contact page (email, phone, address)
+- ✅ Added testimonials section with `show_testimonials` toggle
+- ✅ Implemented per-route SEO meta tags (Home, Contact, Services)
+- ✅ Infrastructure ready for `enable_blog` toggle (awaiting blog routes)
+- ✅ Documented `enable_comments` as future feature
+
+### Feature Toggles Status
+| Toggle | Status | Implementation |
+|--------|--------|----------------|
+| `show_newsletter_cta` | ✅ Active | Controls newsletter CTA section in Home.vue |
+| `show_client_logos` | ✅ Active | Controls trust indicators section in Home.vue |
+| `show_testimonials` | ✅ Active | Controls testimonials section in Home.vue |
+| `enable_blog` | ⏳ Ready | Infrastructure ready, awaiting blog routes |
+| `enable_comments` | ⏳ Planned | Future feature, not yet implemented |
+
+### Per-Route SEO
+Pages now set custom meta tags using `useSeo().setSeo()`:
+```typescript
+// Example from Contact.vue
+onMounted(() => {
+  setSeo({
+    title: `${t('contact.title')} | ${settingsStore.settings.site_name}`,
+    description: t('contact.subtitle'),
+    type: 'website'
+  })
+})
+```
+
+Pages with per-route SEO:
+- ✅ Home.vue
+- ✅ Contact.vue
+- ✅ Services.vue
+- ⏳ About.vue (pending)
+- ⏳ Downloads.vue (pending)
+- ⏳ Process.vue (pending)
+- ⏳ ServiceDetail.vue (pending)
+
 ## Future Enhancements
 
-1. **Audit Logging**: Track who changed what settings
-2. **Environment Overrides**: Different settings per environment
-3. **Bulk Import/Export**: Settings backup and restore
-4. **Real-time Updates**: WebSocket updates for live changes
-5. **Advanced Caching**: Redis-based caching for high traffic
-6. **Settings Templates**: Pre-configured setting sets
-7. **A/B Testing**: Feature flag integration
-8. **Analytics Integration**: Track settings usage
+1. **Complete Per-Route SEO**: Add setSeo() to remaining pages
+2. **Blog Feature**: Create blog routes and CMS integration
+3. **Comment System**: Implement comments with enable_comments toggle
+4. **Audit Logging**: Track who changed what settings
+5. **Environment Overrides**: Different settings per environment
+6. **Bulk Import/Export**: Settings backup and restore
+7. **Real-time Updates**: WebSocket updates for live changes
+8. **Advanced Caching**: Redis-based caching for high traffic
+9. **Settings Templates**: Pre-configured setting sets
+10. **A/B Testing**: Feature flag integration
+11. **Analytics Integration**: Track settings usage
 
 ## Support
 

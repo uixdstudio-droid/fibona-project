@@ -450,11 +450,8 @@ onMounted(async () => {
   })
 
   // Clear cache to ensure fresh data
-  console.log('[Home] Clearing cache before fetching services...')
   clearCache()
-  console.log('[Home] Cache cleared, fetching services...')
   await fetchServices({ limit: 6 })
-  console.log('[Home] Services fetched:', cmsServices.value.length, 'services')
 })
 
 const trustIndicators = computed(() => {
@@ -499,11 +496,10 @@ const award2025 = computed(() => ({
   persianText: t('awards.iranRetail2025.persianText')
 }))
 
-// Award learn more handler
-const handleAwardLearnMore = (award: { year: string; category: string; status: string; persianText: string }) => {
-  console.log('Award learn more clicked:', award.year)
-  // You can add custom logic here, like analytics tracking
-  // The routing is already handled by the Button component when `to` prop is provided
+// Award learn more handler (routing handled by Button component `to` prop)
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const handleAwardLearnMore = (_award: { year: string; category: string; status: string; persianText: string }) => {
+  // Reserved for future analytics tracking
 }
 
 // Services with CMS data ONLY - no static fallback

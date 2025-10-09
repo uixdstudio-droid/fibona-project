@@ -46,7 +46,6 @@ export function useCMSServices(): UseCMSServicesReturn {
     // Check cache first
     const cached = cache.get<Service[]>(cacheKey)
     if (cached) {
-      console.log('[useCMSServices] Using cached data:', cached.length, 'services')
       services.value = cached
       loading.value = false
       return
@@ -59,7 +58,6 @@ export function useCMSServices(): UseCMSServicesReturn {
       })
 
       services.value = data
-      console.log('[useCMSServices] Fetched fresh data from API:', data.length, 'services')
 
       // Cache the response
       cache.set(cacheKey, data)
@@ -115,9 +113,7 @@ export function useCMSServices(): UseCMSServicesReturn {
    * Clear cache
    */
   const clearCache = (): void => {
-    console.log('[useCMSServices] Clearing cache...')
     cache.clear()
-    console.log('[useCMSServices] Cache cleared successfully')
   }
 
   return {
