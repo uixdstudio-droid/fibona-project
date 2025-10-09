@@ -241,7 +241,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useSeo } from '../composables/useSeo'
@@ -312,14 +312,24 @@ const isRTL = computed(() => locale.value === 'fa')
 
 const hero = computed(() => tm('about.hero') as HeroContent)
 
-// Set page-specific SEO
-onMounted(() => {
+// Update SEO helper
+const updateSeo = () => {
   const heroData = tm('about.hero') as HeroContent
   setSeo({
     title: `${heroData.title} | ${settingsStore.settings.site_name}`,
     description: heroData.subtitle,
     type: 'website'
   })
+}
+
+// Set page-specific SEO on mount
+onMounted(() => {
+  updateSeo()
+})
+
+// Update SEO when locale changes
+watch(locale, () => {
+  updateSeo()
 })
 
 const stats = computed(() => tm('about.stats') as { items: StatItem[] })

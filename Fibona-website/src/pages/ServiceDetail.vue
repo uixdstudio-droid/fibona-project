@@ -213,7 +213,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useCMSServices } from '@/composables/useCMSServices'
@@ -305,6 +305,11 @@ const scrollToDetails = () => {
 
 // Lifecycle
 onMounted(() => {
+  loadService()
+})
+
+// Reload service when route params or locale changes
+watch([() => route.params.slug, locale], () => {
   loadService()
 })
 </script>

@@ -171,7 +171,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSettingsStore } from '../stores/settings'
 import { useSeo } from '../composables/useSeo'
@@ -189,13 +189,23 @@ const officeAddress = computed(() => settingsStore.settings.office_address || t(
 const phoneNumber = computed(() => settingsStore.settings.phone_number || t('contact.contact_info.phone.value'))
 const supportEmail = computed(() => settingsStore.settings.support_email || t('contact.contact_info.email.value'))
 
-// Set page-specific SEO
-onMounted(() => {
+// Update SEO helper
+const updateSeo = () => {
   setSeo({
     title: `${t('contact.title')} | ${settingsStore.settings.site_name}`,
     description: t('contact.subtitle'),
     type: 'website'
   })
+}
+
+// Set page-specific SEO on mount
+onMounted(() => {
+  updateSeo()
+})
+
+// Update SEO when locale changes
+watch(locale, () => {
+  updateSeo()
 })
 
 const businessHours = computed(() => {

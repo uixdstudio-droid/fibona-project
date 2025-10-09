@@ -381,7 +381,7 @@
 
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import Badge from '../components/ui/Badge.vue'
@@ -440,17 +440,24 @@ const showTestimonials = computed(() => settingsStore.settings.show_testimonials
 // enable_blog: Requires blog routes and blog page to be created
 // enable_comments: Requires comment system implementation (future feature)
 
-// Fetch services on mount
-onMounted(async () => {
-  // Set page-specific SEO
+// Update SEO helper
+const updateSeo = () => {
   setSeo({
     title: `${t('home.hero.title')} | ${settingsStore.settings.site_name}`,
     description: t('home.hero.subtitle'),
     type: 'website'
   })
+}
 
-  // Fetch services (cache will be used if fresh)
+// Fetch services on mount
+onMounted(async () => {
+  updateSeo()
   await fetchServices({ limit: 6 })
+})
+
+// Update SEO when locale changes
+watch(locale, () => {
+  updateSeo()
 })
 
 const trustIndicators = computed(() => {

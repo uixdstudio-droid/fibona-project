@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSeo } from '../composables/useSeo'
 import { useSettingsStore } from '../stores/settings'
@@ -19,12 +19,22 @@ const settingsStore = useSettingsStore()
 
 const isRTL = computed(() => locale.value === 'fa')
 
-// Set page-specific SEO
-onMounted(() => {
+// Update SEO helper
+const updateSeo = () => {
   setSeo({
     title: `${t('downloads.title')} | ${settingsStore.settings.site_name}`,
     description: t('downloads.subtitle'),
     type: 'website'
   })
+}
+
+// Set page-specific SEO on mount
+onMounted(() => {
+  updateSeo()
+})
+
+// Update SEO when locale changes
+watch(locale, () => {
+  updateSeo()
 })
 </script>

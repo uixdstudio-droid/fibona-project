@@ -381,20 +381,24 @@ const isRTL = computed(() => locale.value === 'fa')
 // Use CMS for services data
 const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices } = useCMSServices()
 
-// Fetch services on mount
-onMounted(async () => {
-  // Set page-specific SEO
+// Update SEO helper
+const updateSeo = () => {
   setSeo({
     title: `${t('services.hero.title')} | ${settingsStore.settings.site_name}`,
     description: t('services.hero.subtitle'),
     type: 'website'
   })
+}
 
+// Fetch services on mount
+onMounted(async () => {
+  updateSeo()
   await fetchServices({ limit: 20, locale: locale.value as 'en' | 'fa' })
 })
 
-// Refetch services when locale changes
+// Refetch services and update SEO when locale changes
 watch(locale, async (newLocale) => {
+  updateSeo()
   await fetchServices({ limit: 20, locale: newLocale as 'en' | 'fa' })
 })
 

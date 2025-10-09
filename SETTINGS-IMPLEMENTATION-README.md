@@ -264,13 +264,13 @@ curl -v http://localhost:8000/api/v1/settings
 - ✅ Documented `enable_comments` as future feature
 
 ### Feature Toggles Status
-| Toggle | Status | Implementation |
-|--------|--------|----------------|
-| `show_newsletter_cta` | ✅ Active | Controls newsletter CTA section in Home.vue |
-| `show_client_logos` | ✅ Active | Controls trust indicators section in Home.vue |
-| `show_testimonials` | ✅ Active | Controls testimonials section in Home.vue |
-| `enable_blog` | ⏳ Ready | Infrastructure ready, awaiting blog routes |
-| `enable_comments` | ⏳ Planned | Future feature, not yet implemented |
+| Toggle | Status | Implementation | Notes |
+|--------|--------|----------------|-------|
+| `show_newsletter_cta` | ✅ **Functional** | Controls newsletter CTA section in Home.vue | Fully working |
+| `show_client_logos` | ✅ **Functional** | Controls trust indicators section in Home.vue | Fully working |
+| `show_testimonials` | ✅ **Functional** | Controls testimonials section in Home.vue | Fully working |
+| `enable_blog` | ❌ **Non-Functional** | Admin UI exists, no runtime effect | Blog nav item commented out in Header.vue:184. Requires blog routes and pages to be built. |
+| `enable_comments` | ❌ **Non-Functional** | Admin UI exists, no runtime effect | Only documented in code comments (Home.vue:439-441). Requires comment system implementation. |
 
 ### Per-Route SEO
 Pages now set custom meta tags using `useSeo().setSeo()`:
@@ -285,14 +285,14 @@ onMounted(() => {
 })
 ```
 
-Pages with per-route SEO:
-- ✅ Home.vue
-- ✅ Contact.vue
-- ✅ Services.vue
-- ⏳ About.vue (pending)
-- ⏳ Downloads.vue (pending)
-- ⏳ Process.vue (pending)
-- ⏳ ServiceDetail.vue (pending)
+Pages with per-route SEO (all update on locale change):
+- ✅ Home.vue - Hero title + subtitle
+- ✅ Contact.vue - Contact title + subtitle  
+- ✅ Services.vue - Services title + subtitle
+- ✅ About.vue - About hero title + subtitle
+- ✅ Downloads.vue - Downloads title + subtitle
+- ✅ Process.vue - Process hero title + subtitle
+- ✅ ServiceDetail.vue - Dynamic per-service title, summary, og_image (updates on route/locale change)
 
 ## Future Enhancements
 
