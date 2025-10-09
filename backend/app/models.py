@@ -117,3 +117,59 @@ class UseCase(SQLModel, table=True):
     publish_at: Optional[datetime] = None
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+# SiteSettings Model (single row configuration)
+class SiteSettings(SQLModel, table=True):
+    __tablename__ = "site_settings"
+    
+    id: Optional[int] = Field(default=None, primary_key=True)
+    
+    # General Settings
+    site_name: str = Field(default="Fibona CMS")
+    site_tagline: Optional[str] = Field(default="Your Digital Solutions Partner")
+    default_locale: Locale = Field(default=Locale.EN)
+    timezone: str = Field(default="UTC")
+    
+    # Branding
+    primary_color: str = Field(default="#1976D2")  # Blue
+    secondary_color: str = Field(default="#424242")  # Dark Gray
+    dark_mode_default: bool = Field(default=False)
+    logo_asset_id: Optional[int] = Field(default=None, foreign_key="asset.id")
+    favicon_url: Optional[str] = None
+    
+    # Contact Information
+    company_name: Optional[str] = Field(default="Fibona")
+    support_email: Optional[str] = None
+    phone_number: Optional[str] = None
+    office_address: Optional[str] = None
+    
+    # Social Links
+    twitter_url: Optional[str] = None
+    linkedin_url: Optional[str] = None
+    youtube_url: Optional[str] = None
+    instagram_url: Optional[str] = None
+    
+    # SEO Defaults
+    default_seo_title: Optional[str] = None
+    default_seo_description: Optional[str] = None
+    open_graph_image_url: Optional[str] = None
+    
+    # Integrations
+    google_analytics_id: Optional[str] = None
+    google_tag_manager_id: Optional[str] = None
+    facebook_pixel_id: Optional[str] = None
+    
+    # Feature Toggles
+    show_newsletter_cta: bool = Field(default=True)
+    show_client_logos: bool = Field(default=True)
+    show_testimonials: bool = Field(default=True)
+    enable_blog: bool = Field(default=False)
+    enable_comments: bool = Field(default=False)
+    
+    # Metadata
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_by: Optional[int] = Field(default=None, foreign_key="user.id")  # User who last updated
+    
+    # Relationships
+    logo_asset: Optional[Asset] = Relationship()

@@ -10,9 +10,50 @@ sys.path.append(os.path.dirname(__file__))
 
 from sqlmodel import Session, select
 from app.database import engine, create_tables
-from app.models import User, Service, UseCase, Asset, Taxonomy, UserRole, Locale, Status
+from app.models import User, Service, UseCase, Asset, Taxonomy, SiteSettings, UserRole, Locale, Status
 from app.auth import get_password_hash
 from datetime import datetime, timedelta
+
+def create_default_settings(db: Session):
+    """Create or update default site settings"""
+    print("Creating default site settings...")
+    
+    # Check if settings already exist
+    settings = db.exec(select(SiteSettings)).first()
+    
+    if settings:
+        print("Settings already exist, skipping...")
+        return
+    
+    # Create default settings
+    settings = SiteSettings(
+        site_name="Fibona CMS",
+        site_tagline="Your Digital Solutions Partner",
+        default_locale=Locale.EN,
+        timezone="UTC",
+        primary_color="#1976D2",
+        secondary_color="#424242",
+        dark_mode_default=False,
+        company_name="Fibona",
+        support_email="support@fibona.com",
+        phone_number="+1 (555) 123-4567",
+        office_address="123 Business St, Tech City, TC 12345",
+        twitter_url="https://twitter.com/fibona",
+        linkedin_url="https://linkedin.com/company/fibona",
+        default_seo_title="Fibona - Digital Solutions Partner",
+        default_seo_description="Leading provider of innovative digital solutions for businesses worldwide.",
+        show_newsletter_cta=True,
+        show_client_logos=True,
+        show_testimonials=True,
+        enable_blog=False,
+        enable_comments=False,
+        updated_at=datetime.utcnow()
+    )
+    
+    db.add(settings)
+    db.commit()
+    print("✓ Default settings created")
+
 
 def create_sample_users(db: Session):
     """Create sample users"""
@@ -314,6 +355,7 @@ def main():
     # Create database session
     with Session(engine) as db:
         # Create sample data
+        create_default_settings(db)
         create_sample_users(db)
         create_sample_taxonomies(db)
         create_sample_assets(db)
@@ -322,6 +364,7 @@ def main():
     
     print("🎉 Seed process completed successfully!")
     print("\n📋 Sample data created:")
+    print("  - Default site settings")
     print("  - 3 users (admin@fibona.com, editor@fibona.com, viewer@fibona.com)")
     print("  - 6 taxonomies (service categories and use case tags)")
     print("  - 3 assets with image variants")

@@ -274,3 +274,87 @@ export interface UserListParams extends ListParams {
   status?: 'active' | 'inactive'
 }
 
+// ============================================================================
+// Site Settings
+// ============================================================================
+
+export interface SiteSettings {
+  id: number
+  // General Settings
+  site_name: string
+  site_tagline?: string
+  default_locale: Locale
+  timezone: string
+  // Branding
+  primary_color: string
+  secondary_color: string
+  dark_mode_default: boolean
+  logo_asset_id?: number
+  favicon_url?: string
+  // Contact Information
+  company_name?: string
+  support_email?: string
+  phone_number?: string
+  office_address?: string
+  // Social Links
+  twitter_url?: string
+  linkedin_url?: string
+  youtube_url?: string
+  instagram_url?: string
+  // SEO Defaults
+  default_seo_title?: string
+  default_seo_description?: string
+  open_graph_image_url?: string
+  // Integrations
+  google_analytics_id?: string
+  google_tag_manager_id?: string
+  facebook_pixel_id?: string
+  // Feature Toggles
+  show_newsletter_cta: boolean
+  show_client_logos: boolean
+  show_testimonials: boolean
+  enable_blog: boolean
+  enable_comments: boolean
+  // Metadata
+  updated_at: string
+  updated_by?: number
+}
+
+export interface SiteSettingsUpdate {
+  // General Settings
+  site_name?: string
+  site_tagline?: string
+  default_locale?: Locale
+  timezone?: string
+  // Branding
+  primary_color?: string
+  secondary_color?: string
+  dark_mode_default?: boolean
+  logo_asset_id?: number
+  favicon_url?: string
+  // Contact Information
+  company_name?: string
+  support_email?: string
+  phone_number?: string
+  office_address?: string
+  // Social Links
+  twitter_url?: string
+  linkedin_url?: string
+  youtube_url?: string
+  instagram_url?: string
+  // SEO Defaults
+  default_seo_title?: string
+  default_seo_description?: string
+  open_graph_image_url?: string
+  // Integrations
+  google_analytics_id?: string
+  google_tag_manager_id?: string
+  facebook_pixel_id?: string
+  // Feature Toggles
+  show_newsletter_cta?: boolean
+  show_client_logos?: boolean
+  show_testimonials?: boolean
+  enable_blog?: boolean
+  enable_comments?: boolean
+}
+

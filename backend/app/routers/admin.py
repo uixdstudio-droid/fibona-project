@@ -3,12 +3,13 @@ from sqlmodel import Session, select
 from typing import List, Optional
 from datetime import datetime
 from app.database import get_db
-from app.models import Service, UseCase, Asset, Taxonomy, User, UserRole, Status
+from app.models import Service, UseCase, Asset, Taxonomy, User, UserRole, Status, SiteSettings
 from app.schemas import (
     ServiceCreate, ServiceUpdate, ServiceResponse,
     UseCaseCreate, UseCaseUpdate, UseCaseResponse,
     AssetResponse, TaxonomyCreate, TaxonomyResponse,
-    UserCreate, UserResponse, PublishRequest, PaginatedResponse
+    UserCreate, UserResponse, PublishRequest, PaginatedResponse,
+    SiteSettingsRead, SiteSettingsUpdate
 )
 from app.auth import require_role, get_current_user
 # from app.storage import storage_client
@@ -859,3 +860,52 @@ async def publish_content(
     db.commit()
     
     return {"message": f"Content {request.content_type} {request.content_id} status updated to {request.status}"}
+
+
+# Settings endpoints
+@router.get("/settings", response_model=SiteSettingsRead)
+async def get_settings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role(UserRole.ADMIN))
+):
+    """Get site settings (admin only)"""
+    settings = db.exec(select(SiteSettings)).first()
+    
+    if not settings:
+        # Create default settings if they don't exist
+        settings = SiteSettings()
+        db.add(settings)
+        db.commit()
+        db.refresh(settings)
+    
+    return settings
+
+
+@router.put("/settings", response_model=SiteSettingsRead)
+async def update_settings(
+    settings_update: SiteSettingsUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_role(UserRole.ADMIN))
+):
+    """Update site settings (admin only)"""
+    settings = db.exec(select(SiteSettings)).first()
+    
+    if not settings:
+        # Create if doesn't exist
+        settings = SiteSettings()
+        db.add(settings)
+    
+    # Update only provided fields
+    update_data = settings_update.dict(exclude_unset=True)
+    for key, value in update_data.items():
+        setattr(settings, key, value)
+    
+    # Update metadata
+    settings.updated_at = datetime.utcnow()
+    settings.updated_by = current_user.id
+    
+    db.add(settings)
+    db.commit()
+    db.refresh(settings)
+    
+    return settings

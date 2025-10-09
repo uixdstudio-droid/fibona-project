@@ -277,3 +277,120 @@ class PublishRequest(BaseModel):
     content_type: str  # "service" or "usecase"
     content_id: int
     status: Status
+
+
+# SiteSettings schemas
+class SiteSettingsRead(BaseModel):
+    id: int
+    # General Settings
+    site_name: str
+    site_tagline: Optional[str]
+    default_locale: Locale
+    timezone: str
+    # Branding
+    primary_color: str
+    secondary_color: str
+    dark_mode_default: bool
+    logo_asset_id: Optional[int]
+    favicon_url: Optional[str]
+    # Contact Information
+    company_name: Optional[str]
+    support_email: Optional[str]
+    phone_number: Optional[str]
+    office_address: Optional[str]
+    # Social Links
+    twitter_url: Optional[str]
+    linkedin_url: Optional[str]
+    youtube_url: Optional[str]
+    instagram_url: Optional[str]
+    # SEO Defaults
+    default_seo_title: Optional[str]
+    default_seo_description: Optional[str]
+    open_graph_image_url: Optional[str]
+    # Integrations
+    google_analytics_id: Optional[str]
+    google_tag_manager_id: Optional[str]
+    facebook_pixel_id: Optional[str]
+    # Feature Toggles
+    show_newsletter_cta: bool
+    show_client_logos: bool
+    show_testimonials: bool
+    enable_blog: bool
+    enable_comments: bool
+    # Metadata
+    updated_at: datetime
+    updated_by: Optional[int]
+
+    @validator('primary_color', 'secondary_color')
+    def validate_color(cls, v):
+        if v and not re.match(r'^#[0-9A-Fa-f]{6}$', v):
+            raise ValueError('Color must be in hex format #RRGGBB')
+        return v
+
+    @validator('support_email')
+    def validate_email(cls, v):
+        if v and not re.match(r'^[^@]+@[^@]+\.[^@]+$', v):
+            raise ValueError('Invalid email format')
+        return v
+
+    @validator('twitter_url', 'linkedin_url', 'youtube_url', 'instagram_url', 'favicon_url', 'open_graph_image_url')
+    def validate_url(cls, v):
+        if v and not re.match(r'^https?://.+', v):
+            raise ValueError('URL must start with http:// or https://')
+        return v
+
+
+class SiteSettingsUpdate(BaseModel):
+    # General Settings
+    site_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    site_tagline: Optional[str] = Field(None, max_length=200)
+    default_locale: Optional[Locale] = None
+    timezone: Optional[str] = None
+    # Branding
+    primary_color: Optional[str] = None
+    secondary_color: Optional[str] = None
+    dark_mode_default: Optional[bool] = None
+    logo_asset_id: Optional[int] = None
+    favicon_url: Optional[str] = None
+    # Contact Information
+    company_name: Optional[str] = Field(None, max_length=100)
+    support_email: Optional[str] = Field(None, max_length=255)
+    phone_number: Optional[str] = Field(None, max_length=50)
+    office_address: Optional[str] = Field(None, max_length=500)
+    # Social Links
+    twitter_url: Optional[str] = Field(None, max_length=255)
+    linkedin_url: Optional[str] = Field(None, max_length=255)
+    youtube_url: Optional[str] = Field(None, max_length=255)
+    instagram_url: Optional[str] = Field(None, max_length=255)
+    # SEO Defaults
+    default_seo_title: Optional[str] = Field(None, max_length=60)
+    default_seo_description: Optional[str] = Field(None, max_length=160)
+    open_graph_image_url: Optional[str] = Field(None, max_length=500)
+    # Integrations
+    google_analytics_id: Optional[str] = Field(None, max_length=50)
+    google_tag_manager_id: Optional[str] = Field(None, max_length=50)
+    facebook_pixel_id: Optional[str] = Field(None, max_length=50)
+    # Feature Toggles
+    show_newsletter_cta: Optional[bool] = None
+    show_client_logos: Optional[bool] = None
+    show_testimonials: Optional[bool] = None
+    enable_blog: Optional[bool] = None
+    enable_comments: Optional[bool] = None
+
+    @validator('primary_color', 'secondary_color')
+    def validate_color(cls, v):
+        if v and not re.match(r'^#[0-9A-Fa-f]{6}$', v):
+            raise ValueError('Color must be in hex format #RRGGBB')
+        return v
+
+    @validator('support_email')
+    def validate_email(cls, v):
+        if v and not re.match(r'^[^@]+@[^@]+\.[^@]+$', v):
+            raise ValueError('Invalid email format')
+        return v
+
+    @validator('twitter_url', 'linkedin_url', 'youtube_url', 'instagram_url', 'favicon_url', 'open_graph_image_url')
+    def validate_url(cls, v):
+        if v and not re.match(r'^https?://.+', v):
+            raise ValueError('URL must start with http:// or https://')
+        return v
