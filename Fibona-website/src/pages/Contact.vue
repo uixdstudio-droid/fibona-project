@@ -22,7 +22,7 @@
             <h2 class="text-2xl font-bold text-gray-900 mb-6">
               {{ $t('contact.contact_info.title') }}
             </h2>
-            
+
             <div class="space-y-6">
               <div class="flex items-start" :class="isRTL ? 'flex-row-reverse' : ''">
                 <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center" :class="isRTL ? 'ml-4' : 'mr-4'">
@@ -30,7 +30,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">{{ $t('contact.contact_info.address.title') }}</h3>
-                  <p class="text-gray-600">{{ $t('contact.contact_info.address.value') }}</p>
+                  <p class="text-gray-600">{{ officeAddress }}</p>
                 </div>
               </div>
 
@@ -40,7 +40,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">{{ $t('contact.contact_info.phone.title') }}</h3>
-                  <p class="text-gray-600">{{ $t('contact.contact_info.phone.value') }}</p>
+                  <p class="text-gray-600">{{ phoneNumber }}</p>
                 </div>
               </div>
 
@@ -50,7 +50,7 @@
                 </div>
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-1">{{ $t('contact.contact_info.email.title') }}</h3>
-                  <p class="text-gray-600">{{ $t('contact.contact_info.email.value') }}</p>
+                  <p class="text-gray-600">{{ supportEmail }}</p>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@
           <h2 class="text-2xl font-bold text-gray-900 mb-6">
             {{ $t('contact.form.title') }}
           </h2>
-          
+
           <form class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -173,12 +173,19 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useSettingsStore } from '../stores/settings'
 import Button from '../components/ui/Button.vue'
 import Icon from '../components/ui/Icon.vue'
 
-const { tm, locale } = useI18n()
+const { t, tm, locale } = useI18n()
+const settingsStore = useSettingsStore()
 
 const isRTL = computed(() => locale.value === 'fa')
+
+// Dynamic contact information from settings with i18n fallbacks
+const officeAddress = computed(() => settingsStore.settings.office_address || t('contact.contact_info.address.value'))
+const phoneNumber = computed(() => settingsStore.settings.phone_number || t('contact.contact_info.phone.value'))
+const supportEmail = computed(() => settingsStore.settings.support_email || t('contact.contact_info.email.value'))
 
 const businessHours = computed(() => {
   try {

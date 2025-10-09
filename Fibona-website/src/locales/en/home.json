@@ -109,5 +109,29 @@
     "subtitle": "Get strategic insights, compliance updates, and growth tactics delivered to your inbox.",
     "email_placeholder": "Enter your email address",
     "subscribe": "Subscribe Now"
+  },
+  "testimonials": {
+    "title": "Trusted by Industry Leaders",
+    "subtitle": "See what our clients say about working with Fibona",
+    "items": [
+      {
+        "quote": "Fibona transformed our digital marketing strategy. Their data-driven approach helped us achieve a 300% increase in qualified leads within six months.",
+        "author": "Sarah Johnson",
+        "role": "CMO",
+        "company": "HealthTech Solutions"
+      },
+      {
+        "quote": "Working with Fibona has been a game-changer. Their team understands the complexities of regulated industries and delivers results that exceed expectations.",
+        "author": "Michael Chen",
+        "role": "VP of Marketing",
+        "company": "SecureBank"
+      },
+      {
+        "quote": "The ROI we've seen from Fibona's campaigns is remarkable. They're not just a vendor—they're a strategic partner invested in our success.",
+        "author": "Emily Rodriguez",
+        "role": "Director of Growth",
+        "company": "InnovatePharma"
+      }
+    ]
   }
 }

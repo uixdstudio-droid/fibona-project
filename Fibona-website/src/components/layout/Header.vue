@@ -175,13 +175,24 @@ const companyName = computed(() => settingsStore.settings.site_name || t('meta.c
 const tagline = computed(() => settingsStore.settings.site_tagline || t('meta.tagline'))
 
 // Navigation data
-const navigation = [
-  { key: 'services', routeName: 'services' },
-  { key: 'process', routeName: 'process' },
-  { key: 'about', routeName: 'about' },
-  { key: 'contact', routeName: 'contact' },
-  { key: 'downloads', routeName: 'downloads' }
+// Full navigation (some items controlled by feature toggles)
+const allNavItems = [
+  { key: 'services', routeName: 'services', alwaysShow: true },
+  { key: 'process', routeName: 'process', alwaysShow: true },
+  { key: 'about', routeName: 'about', alwaysShow: true },
+  { key: 'blog', routeName: 'home', alwaysShow: false, toggleKey: 'enable_blog' }, // Placeholder until blog exists
+  { key: 'contact', routeName: 'contact', alwaysShow: true },
+  { key: 'downloads', routeName: 'downloads', alwaysShow: true }
 ]
+
+// Filter navigation based on feature toggles
+const navigation = computed(() => {
+  return allNavItems.filter(item => {
+    if (item.alwaysShow) return true
+    if (item.toggleKey === 'enable_blog') return settingsStore.settings.enable_blog
+    return true
+  })
+})
 
 // Check if route is active
 const isActiveRoute = (routeName: string) => {

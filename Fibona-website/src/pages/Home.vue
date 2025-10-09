@@ -268,6 +268,48 @@
       </Container>
     </section>
 
+    <!-- Testimonials Section -->
+    <section v-if="showTestimonials" class="py-20 bg-gray-50">
+      <Container size="lg">
+        <Stack spacing="xl">
+          <Stack spacing="sm" align="center">
+            <Heading variant="display-2" align="center">
+              {{ t('home.testimonials.title') }}
+            </Heading>
+            <Text variant="lead" align="center" color="muted">
+              {{ t('home.testimonials.subtitle') }}
+            </Text>
+          </Stack>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+            <Card
+              v-for="(testimonial, index) in testimonials"
+              :key="index"
+              variant="elevated"
+              padding="lg"
+            >
+              <Stack spacing="md">
+                <div class="flex items-center gap-1">
+                  <Icon v-for="star in 5" :key="star" name="star" class="w-5 h-5 text-yellow-400 fill-current" />
+                </div>
+                <Text variant="body" class="text-gray-700 italic">
+                  "{{ testimonial.quote }}"
+                </Text>
+                <div class="border-t pt-4">
+                  <Text variant="caption" class="font-semibold text-gray-900">
+                    {{ testimonial.author }}
+                  </Text>
+                  <Text variant="caption" color="muted">
+                    {{ testimonial.role }}, {{ testimonial.company }}
+                  </Text>
+                </div>
+              </Stack>
+            </Card>
+          </div>
+        </Stack>
+      </Container>
+    </section>
+
     <!-- Newsletter CTA Section -->
     <section v-if="showNewsletterCTA" class="py-20 bg-primary-50">
       <Container size="lg">
@@ -391,6 +433,7 @@ const {
 // Feature toggles
 const showNewsletterCTA = computed(() => settingsStore.settings.show_newsletter_cta)
 const showClientLogos = computed(() => settingsStore.settings.show_client_logos)
+const showTestimonials = computed(() => settingsStore.settings.show_testimonials)
 
 // Fetch services on mount
 onMounted(async () => {
@@ -412,6 +455,15 @@ const trustIndicators = computed(() => {
 })
 
 const trustIcons = ['shield-check', 'target', 'currency-dollar', 'heart']
+
+const testimonials = computed(() => {
+  try {
+    return tm('home.testimonials.items') as Array<{ quote: string; author: string; role: string; company: string }>
+  } catch (error) {
+    console.error('Home: unable to load testimonials', error)
+    return []
+  }
+})
 
 const trustHighlights = computed(() =>
   trustIndicators.value.map((text, index) => ({
