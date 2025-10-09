@@ -601,6 +601,60 @@ Content-Type: application/json
 }
 ```
 
+### Settings
+
+#### Get Site Settings
+```http
+GET /api/v1/settings
+```
+
+**Response Headers:**
+```
+Cache-Control: public, max-age=300, s-maxage=3600
+Content-Type: application/json
+```
+
+**Response:**
+```json
+{
+  "site_name": "Fibona CMS",
+  "site_tagline": "Your Digital Solutions Partner",
+  "default_locale": "en",
+  "timezone": "UTC",
+  "primary_color": "#1976D2",
+  "secondary_color": "#424242",
+  "dark_mode_default": false,
+  "logo_asset_id": 1,
+  "favicon_url": "https://cdn.fibona.com/favicon.ico",
+  "company_name": "Fibona",
+  "support_email": "support@fibona.com",
+  "phone_number": "+1 (555) 123-4567",
+  "office_address": "123 Business St, Tech City, TC 12345",
+  "twitter_url": "https://twitter.com/fibona",
+  "linkedin_url": "https://linkedin.com/company/fibona",
+  "youtube_url": "https://youtube.com/@fibona",
+  "instagram_url": "https://instagram.com/fibona",
+  "default_seo_title": "Fibona - Digital Solutions Partner",
+  "default_seo_description": "Leading provider of innovative digital solutions for businesses worldwide.",
+  "open_graph_image_url": "https://cdn.fibona.com/og-image.jpg",
+  "google_analytics_id": "GA-XXXXXXXXX",
+  "google_tag_manager_id": "GTM-XXXXXXX",
+  "facebook_pixel_id": "123456789012345",
+  "show_newsletter_cta": true,
+  "show_client_logos": true,
+  "show_testimonials": true,
+  "enable_blog": false,
+  "enable_comments": false
+}
+```
+
+**Notes:**
+- This endpoint provides public site configuration that can be consumed by frontend applications
+- All fields are optional and may be null if not configured
+- The endpoint automatically creates default settings if none exist
+- Sensitive admin metadata (id, updated_at, updated_by) is excluded from the response
+- Frontend applications should cache this data with appropriate TTL (recommended: 5 minutes)
+
 ## Admin Endpoints
 
 ### Services
