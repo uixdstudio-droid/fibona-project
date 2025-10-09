@@ -1,7 +1,6 @@
 import * as yup from 'yup'
 
 const hexColorRegex = /^#[0-9A-Fa-f]{6}$/
-const urlRegex = /^https?:\/\/.+/
 
 export const settingsSchema = yup.object({
   // General Settings
@@ -42,7 +41,10 @@ export const settingsSchema = yup.object({
     .string()
     .nullable()
     .max(500, 'Favicon URL must be at most 500 characters')
-    .matches(urlRegex, 'Favicon URL must start with http:// or https://'),
+    .test('url-or-empty', 'Favicon URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
 
   // Contact Information
   company_name: yup
@@ -52,6 +54,7 @@ export const settingsSchema = yup.object({
   support_email: yup
     .string()
     .nullable()
+    .transform(value => value === '' ? undefined : value)
     .email('Invalid email format')
     .max(255, 'Support email must be at most 255 characters'),
   phone_number: yup
@@ -68,22 +71,34 @@ export const settingsSchema = yup.object({
     .string()
     .nullable()
     .max(255, 'Twitter URL must be at most 255 characters')
-    .matches(urlRegex, 'Twitter URL must start with http:// or https://'),
+    .test('url-or-empty', 'Twitter URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
   linkedin_url: yup
     .string()
     .nullable()
     .max(255, 'LinkedIn URL must be at most 255 characters')
-    .matches(urlRegex, 'LinkedIn URL must start with http:// or https://'),
+    .test('url-or-empty', 'LinkedIn URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
   youtube_url: yup
     .string()
     .nullable()
     .max(255, 'YouTube URL must be at most 255 characters')
-    .matches(urlRegex, 'YouTube URL must start with http:// or https://'),
+    .test('url-or-empty', 'YouTube URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
   instagram_url: yup
     .string()
     .nullable()
     .max(255, 'Instagram URL must be at most 255 characters')
-    .matches(urlRegex, 'Instagram URL must start with http:// or https://'),
+    .test('url-or-empty', 'Instagram URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
 
   // SEO Defaults
   default_seo_title: yup
@@ -98,7 +113,10 @@ export const settingsSchema = yup.object({
     .string()
     .nullable()
     .max(500, 'Open Graph image URL must be at most 500 characters')
-    .matches(urlRegex, 'Open Graph image URL must start with http:// or https://'),
+    .test('url-or-empty', 'Open Graph image URL must start with http:// or https://', function(value) {
+      if (!value || value.trim() === '') return true
+      return /^https?:\/\/.+/.test(value)
+    }),
 
   // Integrations
   google_analytics_id: yup

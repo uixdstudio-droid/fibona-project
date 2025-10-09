@@ -789,6 +789,49 @@ watch(
   { deep: true }
 )
 
+// Clear validation errors when optional fields go blank
+watch(() => form.favicon_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.favicon_url
+  }
+})
+
+watch(() => form.support_email, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.support_email
+  }
+})
+
+watch(() => form.twitter_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.twitter_url
+  }
+})
+
+watch(() => form.linkedin_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.linkedin_url
+  }
+})
+
+watch(() => form.youtube_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.youtube_url
+  }
+})
+
+watch(() => form.instagram_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.instagram_url
+  }
+})
+
+watch(() => form.open_graph_image_url, (newVal) => {
+  if (!newVal || newVal.trim() === '') {
+    delete validationErrors.open_graph_image_url
+  }
+})
+
 // Unsaved changes confirmation
 onBeforeRouteLeave((to, from, next) => {
   if (hasChanges.value) {
