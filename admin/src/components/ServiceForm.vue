@@ -66,15 +66,53 @@
             </v-col>
 
             <v-col cols="12" md="6">
+              <label class="text-subtitle-2 mb-2 d-block">Hero Asset</label>
+
+              <!-- Asset Picker Button -->
+              <v-btn
+                color="primary"
+                variant="outlined"
+                prepend-icon="mdi-image"
+                @click="openAssetPicker"
+                class="mb-2"
+              >
+                {{ selectedHeroAsset ? 'Change Hero Asset' : 'Select Hero Asset' }}
+              </v-btn>
+
+              <!-- Selected Asset Preview -->
+              <div v-if="selectedHeroAsset" class="mt-3">
+                <v-card variant="outlined" class="pa-3">
+                  <div class="d-flex align-center">
+                    <v-avatar size="64" rounded>
+                      <v-img v-if="selectedHeroAsset.asset_type === 'image'" :src="selectedHeroAsset.cdn_url" alt="Hero asset preview" cover />
+                      <v-icon v-else size="32" color="primary">mdi-file-document</v-icon>
+                    </v-avatar>
+                    <div class="ml-3 flex-grow-1">
+                      <div class="font-weight-medium">{{ selectedHeroAsset.filename }}</div>
+                      <div class="text-caption text-grey">{{ formatFileSize(selectedHeroAsset.file_size) }}</div>
+                    </div>
+                    <v-btn
+                      icon="mdi-close"
+                      size="small"
+                      variant="text"
+                      color="error"
+                      @click="clearHeroAsset"
+                    />
+                  </div>
+                </v-card>
+              </div>
+
+              <!-- Manual ID Input (Fallback) -->
               <v-text-field
                 v-model.number="form.hero_asset_id"
-                label="Hero Asset ID"
+                label="Or enter Asset ID manually"
                 type="number"
                 :error-messages="errors.hero_asset_id"
                 variant="outlined"
                 density="comfortable"
                 hint="Optional: ID of the hero image"
                 persistent-hint
+                class="mt-2"
               />
             </v-col>
 
@@ -201,15 +239,25 @@
         </v-btn>
       </v-card-actions>
     </v-card>
+
+    <!-- Asset Picker Dialog -->
+    <AssetPickerDialog
+      v-model="assetPickerOpen"
+      :selected-ids="selectedAssetIds"
+      :multiple="false"
+      asset-type="image"
+      @confirm="handleAssetSelection"
+    />
   </v-dialog>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useToast } from 'vue-toastification'
-import type { Service, ServiceCreate, ServiceUpdate, Locale, Status } from '../types/api'
+import type { Service, ServiceCreate, ServiceUpdate, Locale, Status, Asset } from '../types/api'
 import { serviceCreateSchema, serviceUpdateSchema } from '../validation/schemas'
 import RichTextEditor from './RichTextEditor.vue'
+import AssetPickerDialog from './AssetPickerDialog.vue'
 
 const props = defineProps<{
   modelValue: boolean
@@ -277,6 +325,11 @@ const defaultForm: FormData = {
 const form = ref<FormData>({ ...defaultForm })
 const errors = ref<Record<string, string>>({})
 
+// Asset picker state
+const assetPickerOpen = ref(false)
+const selectedHeroAsset = ref<Asset | null>(null)
+const selectedAssetIds = computed(() => selectedHeroAsset.value ? [selectedHeroAsset.value.id] : [])
+
 // Watch for service prop changes to populate form in edit mode
 watch(
   () => props.service,
@@ -293,8 +346,30 @@ watch(
         publish_at: service.publish_at ?? null,
         seo: service.seo || {},
       }
+
+      // Set selected hero asset if it exists
+      if (service.hero_asset_id) {
+        // We'll need to fetch the asset details, but for now we'll create a placeholder
+        selectedHeroAsset.value = {
+          id: service.hero_asset_id,
+          filename: `Asset ${service.hero_asset_id}`,
+          original_filename: `asset-${service.hero_asset_id}`,
+          asset_type: 'image',
+          file_size: 0,
+          mime_type: 'image/jpeg',
+          cdn_url: '',
+          tags: [],
+          variants: {},
+          checksum: '',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        } as Asset
+      } else {
+        selectedHeroAsset.value = null
+      }
     } else {
       form.value = { ...defaultForm }
+      selectedHeroAsset.value = null
     }
     errors.value = {}
   },
@@ -348,7 +423,34 @@ const handleSubmit = async () => {
 const handleCancel = () => {
   form.value = { ...defaultForm }
   errors.value = {}
+  selectedHeroAsset.value = null
   emit('update:modelValue', false)
+}
+
+// Asset picker methods
+const openAssetPicker = () => {
+  assetPickerOpen.value = true
+}
+
+const handleAssetSelection = (assets: Asset[]) => {
+  if (assets.length > 0) {
+    selectedHeroAsset.value = assets[0]
+    form.value.hero_asset_id = assets[0].id
+  }
+}
+
+const clearHeroAsset = () => {
+  selectedHeroAsset.value = null
+  form.value.hero_asset_id = null
+}
+
+// Utility function for file size formatting
+const formatFileSize = (bytes: number) => {
+  if (bytes === 0) return '0 Bytes'
+  const k = 1024
+  const sizes = ['Bytes', 'KB', 'MB', 'GB']
+  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
 }
 
 // Expose method for parent to reset submitting state

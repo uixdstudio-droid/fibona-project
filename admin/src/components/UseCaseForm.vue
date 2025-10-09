@@ -123,9 +123,70 @@
 
           <!-- Gallery -->
           <v-col cols="12">
+            <label class="text-subtitle-2 mb-2 d-block">Gallery Assets</label>
+
+            <!-- Asset Picker Button -->
+            <v-btn
+              color="primary"
+              variant="outlined"
+              prepend-icon="mdi-image-multiple"
+              @click="openGalleryPicker"
+              class="mb-3"
+            >
+              {{ selectedGalleryAssets.length > 0 ? 'Manage Gallery' : 'Select Gallery Assets' }}
+            </v-btn>
+
+            <!-- Selected Gallery Assets Preview -->
+            <div v-if="selectedGalleryAssets.length > 0" class="mt-3">
+              <v-card variant="outlined" class="pa-3">
+                <div class="d-flex align-center justify-space-between mb-3">
+                  <span class="text-subtitle-2">
+                    {{ selectedGalleryAssets.length }} asset{{ selectedGalleryAssets.length > 1 ? 's' : '' }} selected
+                  </span>
+                  <v-btn
+                    color="error"
+                    variant="text"
+                    size="small"
+                    @click="clearGalleryAssets"
+                  >
+                    Clear All
+                  </v-btn>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <v-card
+                    v-for="asset in selectedGalleryAssets"
+                    :key="asset.id"
+                    variant="outlined"
+                    class="pa-2"
+                    style="width: 120px"
+                  >
+                    <div class="d-flex flex-column align-center">
+                      <v-avatar size="80" rounded>
+                        <v-img v-if="asset.asset_type === 'image'" :src="asset.cdn_url" alt="Gallery asset preview" cover />
+                        <v-icon v-else size="40" color="primary">mdi-file-document</v-icon>
+                      </v-avatar>
+                      <div class="text-caption text-center mt-1" style="max-width: 100px; overflow: hidden; text-overflow: ellipsis;">
+                        {{ asset.filename }}
+                      </div>
+                      <v-btn
+                        icon="mdi-close"
+                        size="x-small"
+                        variant="text"
+                        color="error"
+                        @click="removeGalleryAsset(asset.id)"
+                        class="mt-1"
+                      />
+                    </div>
+                  </v-card>
+                </div>
+              </v-card>
+            </div>
+
+            <!-- Manual ID Input (Fallback) -->
             <v-combobox
               v-model="galleryItems"
-              label="Gallery (Asset IDs)"
+              label="Or enter Asset IDs manually"
               hint="Enter asset IDs and press Enter. Example: 1, 2, 3"
               persistent-hint
               chips
@@ -134,6 +195,7 @@
               density="comfortable"
               clearable
               @update:model-value="updateGallery"
+              class="mt-3"
             >
               <template #chip="{ item, props: chipProps }">
                 <v-chip v-bind="chipProps" closable>
@@ -141,9 +203,6 @@
                 </v-chip>
               </template>
             </v-combobox>
-            <p class="text-caption text-grey mt-1">
-              Tip: Add assets in the Assets page, then use their IDs here
-            </p>
           </v-col>
 
           <!-- Status & Publish Date (Edit mode only) -->
@@ -239,14 +298,24 @@
       <v-btn color="primary" variant="elevated" @click="submitForm" :loading="submitting">Save Use Case</v-btn>
     </v-card-actions>
   </v-card>
+
+  <!-- Asset Picker Dialog -->
+  <AssetPickerDialog
+    v-model="galleryPickerOpen"
+    :selected-ids="selectedGalleryAssetIds"
+    :multiple="true"
+    :max-selections="10"
+    @confirm="handleGallerySelection"
+  />
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch } from 'vue'
-import type { UseCase, UseCaseCreate, UseCaseUpdate, SEO } from '../types/api'
+import { ref, reactive, watch, computed } from 'vue'
+import type { UseCase, UseCaseCreate, UseCaseUpdate, SEO, Asset } from '../types/api'
 import { Locale, Status } from '../types/api'
 import { useCaseCreateSchema, useCaseUpdateSchema } from '../validation/schemas'
 import RichTextEditor from './RichTextEditor.vue'
+import AssetPickerDialog from './AssetPickerDialog.vue'
 import * as yup from 'yup'
 
 interface Props {
@@ -261,6 +330,11 @@ const formRef = ref<HTMLFormElement | null>(null)
 const submitting = ref(false)
 const formErrors = reactive<Record<string, string | undefined>>({})
 const galleryItems = ref<{ title: string }[]>([])
+
+// Gallery asset picker state
+const galleryPickerOpen = ref(false)
+const selectedGalleryAssets = ref<Asset[]>([])
+const selectedGalleryAssetIds = computed(() => selectedGalleryAssets.value.map(asset => asset.id))
 
 const defaultForm: UseCaseCreate & { status?: Status; publish_at?: string; seo: SEO } = {
   project: '',
@@ -325,12 +399,29 @@ const initializeForm = () => {
     // Initialize gallery items for chips
     if (props.useCase.gallery && props.useCase.gallery.length > 0) {
       galleryItems.value = props.useCase.gallery.map(id => ({ title: id.toString() }))
+      // Create placeholder assets for the selected gallery assets
+      selectedGalleryAssets.value = props.useCase.gallery.map(id => ({
+        id,
+        filename: `Asset ${id}`,
+        original_filename: `asset-${id}`,
+        asset_type: 'image',
+        file_size: 0,
+        mime_type: 'image/jpeg',
+        cdn_url: '',
+        tags: [],
+        variants: {},
+        checksum: '',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      } as Asset))
     } else {
       galleryItems.value = []
+      selectedGalleryAssets.value = []
     }
   } else {
     form.value = JSON.parse(JSON.stringify(defaultForm))
     galleryItems.value = []
+    selectedGalleryAssets.value = []
   }
   clearErrors()
 }
@@ -393,6 +484,31 @@ const resetForm = () => {
 
 const resetSubmitting = () => {
   submitting.value = false
+}
+
+// Gallery asset picker methods
+const openGalleryPicker = () => {
+  galleryPickerOpen.value = true
+}
+
+const handleGallerySelection = (assets: Asset[]) => {
+  selectedGalleryAssets.value = assets
+  // Update the form gallery with the selected asset IDs
+  form.value.gallery = assets.map(asset => asset.id)
+  // Also update the gallery items for the manual input
+  galleryItems.value = assets.map(asset => ({ title: asset.id.toString() }))
+}
+
+const removeGalleryAsset = (assetId: number) => {
+  selectedGalleryAssets.value = selectedGalleryAssets.value.filter(asset => asset.id !== assetId)
+  form.value.gallery = selectedGalleryAssets.value.map(asset => asset.id)
+  galleryItems.value = selectedGalleryAssets.value.map(asset => ({ title: asset.id.toString() }))
+}
+
+const clearGalleryAssets = () => {
+  selectedGalleryAssets.value = []
+  form.value.gallery = undefined
+  galleryItems.value = []
 }
 
 defineExpose({
