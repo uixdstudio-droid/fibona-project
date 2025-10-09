@@ -419,7 +419,7 @@ const isRTL = computed(() => locale.value === 'fa')
 const settingsStore = useSettingsStore()
 
 // Use CMS for services
-const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices, clearCache } = useCMSServices()
+const { services: cmsServices, loading: servicesLoading, error: servicesError, fetchServices } = useCMSServices()
 
 // Use CMS for use cases (case studies)
 const {
@@ -449,8 +449,7 @@ onMounted(async () => {
     type: 'website'
   })
 
-  // Clear cache to ensure fresh data
-  clearCache()
+  // Fetch services (cache will be used if fresh)
   await fetchServices({ limit: 6 })
 })
 

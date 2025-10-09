@@ -277,9 +277,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { useSeo } from '../composables/useSeo'
+import { useSettingsStore } from '../stores/settings'
 import Badge from '../components/ui/Badge.vue'
 import Button from '../components/ui/Button.vue'
 import Card from '../components/ui/Card.vue'
@@ -339,10 +341,22 @@ interface CTAContent {
 
 const { tm, locale } = useI18n()
 const router = useRouter()
+const { setSeo } = useSeo()
+const settingsStore = useSettingsStore()
 
 const isRTL = computed(() => locale.value === 'fa')
 
 const hero = computed(() => tm('process.hero') as HeroContent)
+
+// Set page-specific SEO
+onMounted(() => {
+  const heroData = tm('process.hero') as HeroContent
+  setSeo({
+    title: `${heroData.title} | ${settingsStore.settings.site_name}`,
+    description: heroData.subtitle,
+    type: 'website'
+  })
+})
 
 const overview = computed(() => ({
   title: tm('process.overview.title') as string,

@@ -217,6 +217,8 @@ import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useCMSServices } from '@/composables/useCMSServices'
+import { useSeo } from '@/composables/useSeo'
+import { useSettingsStore } from '@/stores/settings'
 import type { Service } from '@/types/cms'
 
 // Components
@@ -229,6 +231,8 @@ const route = useRoute()
 const router = useRouter()
 const { t, locale } = useI18n()
 const { services: cmsServices, fetchServiceBySlug, fetchServices } = useCMSServices()
+const { setSeo } = useSeo()
+const settingsStore = useSettingsStore()
 
 // State
 const service = ref<Service | null>(null)
@@ -257,6 +261,14 @@ const loadService = async () => {
     }
 
     service.value = serviceData
+
+    // Set page-specific SEO with service data
+    setSeo({
+      title: `${serviceData.title} | ${settingsStore.settings.site_name}`,
+      description: serviceData.summary || serviceData.seo?.description,
+      image: serviceData.seo?.og_image,
+      type: 'article'
+    })
 
     // Load related services (exclude current service)
     await fetchServices({ limit: 6 })
