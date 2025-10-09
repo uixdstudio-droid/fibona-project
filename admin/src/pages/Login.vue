@@ -90,17 +90,22 @@ const handleLogin = async () => {
   try {
     await authStore.login(email.value, password.value)
     router.push('/dashboard')
-  } catch (error: any) {
+  } catch (error: unknown) {
     // Handle login error
     console.error('Login failed:', error)
 
-    if (error.code === 'ECONNABORTED') {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ECONNABORTED') {
       errorMessage.value = 'Connection timeout. Please check if the backend server is running.'
-    } else if (error.response?.status === 401) {
+    } else if (error && typeof error === 'object' && 'response' in error &&
+               error.response && typeof error.response === 'object' &&
+               'status' in error.response && error.response.status === 401) {
       errorMessage.value = 'Invalid email or password'
-    } else if (error.response?.data?.message) {
-      errorMessage.value = error.response.data.message
-    } else if (error.message) {
+    } else if (error && typeof error === 'object' && 'response' in error &&
+               error.response && typeof error.response === 'object' &&
+               'data' in error.response && error.response.data &&
+               typeof error.response.data === 'object' && 'message' in error.response.data) {
+      errorMessage.value = (error.response.data as { message: string }).message
+    } else if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
       errorMessage.value = error.message
     } else {
       errorMessage.value = 'Login failed. Please try again.'

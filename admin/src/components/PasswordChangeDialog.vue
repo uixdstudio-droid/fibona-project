@@ -69,17 +69,10 @@ const newPassword = ref('')
 const showPassword = ref(false)
 const errorMessage = ref<string | undefined>(undefined)
 
-const submitForm = async () => {
+const resetForm = () => {
+  newPassword.value = ''
+  showPassword.value = false
   errorMessage.value = undefined
-  try {
-    await passwordChangeSchema.validate({ password: newPassword.value }, { abortEarly: false })
-    emit('submit', newPassword.value)
-  } catch (err: any) {
-    if (err.errors && err.errors.length > 0) {
-      errorMessage.value = err.errors[0]
-    }
-    console.error('Validation error:', err)
-  }
 }
 
 const close = () => {
@@ -87,11 +80,21 @@ const close = () => {
   resetForm()
 }
 
-const resetForm = () => {
-  newPassword.value = ''
-  showPassword.value = false
+const submitForm = async () => {
   errorMessage.value = undefined
+  try {
+    await passwordChangeSchema.validate({ password: newPassword.value }, { abortEarly: false })
+    emit('submit', newPassword.value)
+  } catch (err: unknown) {
+    if (err && typeof err === 'object' && 'errors' in err && Array.isArray((err as { errors: string[] }).errors)) {
+      const yupError = err as { errors: string[] }
+      if (yupError.errors.length > 0) {
+        errorMessage.value = yupError.errors[0]
+    }
+    console.error('Validation error:', err)
+  }
 }
+
 
 // Reset form when dialog is closed
 watch(() => props.modelValue, (newVal) => {
@@ -101,6 +104,7 @@ watch(() => props.modelValue, (newVal) => {
 })
 
 defineExpose({
+  close,
   resetForm,
 })
 </script>

@@ -199,7 +199,7 @@ const localeFilterOptions = [
   ...Object.values(Locale).map(l => ({ title: l.toUpperCase(), value: l }))
 ]
 
-const loadItems = async ({ page, itemsPerPage, sortBy }: { page: number; itemsPerPage: number; sortBy: any[] }) => {
+const loadItems = async ({ page, itemsPerPage, sortBy }: { page: number; itemsPerPage: number; sortBy: Array<{ key: string; order: string }> }) => {
   const params = {
     page,
     per_page: itemsPerPage,
@@ -247,9 +247,12 @@ const handleFormSubmit = async (payload: UseCaseCreate | UseCaseUpdate) => {
     }
     closeForm()
     await useCasesComposable.list({ page: useCasesComposable.pagination.value.page, per_page: itemsPerPage.value })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Use case form submission error:', error)
-    toast.error(error.detail || 'Failed to save use case.')
+    const errorMessage = error && typeof error === 'object' && 'detail' in error && typeof error.detail === 'string'
+      ? error.detail
+      : 'Failed to save use case.'
+    toast.error(errorMessage)
   } finally {
     if (useCaseFormRef.value) {
       useCaseFormRef.value.resetSubmitting()
@@ -270,9 +273,12 @@ const deleteUseCase = async () => {
       deleteDialog.value = false
       useCaseToDelete.value = null
       await useCasesComposable.list({ page: useCasesComposable.pagination.value.page, per_page: itemsPerPage.value })
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Use case deletion error:', error)
-      toast.error(error.detail || 'Failed to delete use case.')
+      const errorMessage = error && typeof error === 'object' && 'detail' in error && typeof error.detail === 'string'
+        ? error.detail
+        : 'Failed to delete use case.'
+      toast.error(errorMessage)
     }
   }
 }

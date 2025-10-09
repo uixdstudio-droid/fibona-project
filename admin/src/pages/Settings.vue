@@ -584,15 +584,13 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, watch, onBeforeUnmount } from 'vue'
-import { useRouter, onBeforeRouteLeave } from 'vue-router'
+import { onBeforeRouteLeave } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { useSettings } from '../composables/useSettings'
 import { useAuthStore } from '../stores/auth'
 import { settingsSchema } from '../validation/settingsSchema'
 import type { SiteSettings } from '../types/api'
 import { Locale } from '../types/api'
-
-const router = useRouter()
 const toast = useToast()
 const authStore = useAuthStore()
 const { data: settingsData, loading, error, fetchSettings, updateSettings } = useSettings()
@@ -760,7 +758,7 @@ async function handleSubmit() {
     await updateSettings(payload)
     toast.success('Settings saved successfully')
     lastSaved.value = new Date().toISOString()
-    
+
     // Update initial form data
     if (settingsData.value) {
       initialFormData.value = { ...settingsData.value }

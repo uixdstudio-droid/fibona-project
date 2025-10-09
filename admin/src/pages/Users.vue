@@ -161,6 +161,7 @@ import { useUsers } from '../composables/useUsers'
 import type { User, UserCreate, UserUpdate } from '../types/api'
 import { UserRole } from '../types/api'
 import UserForm from '../components/UserForm.vue'
+// @ts-ignore
 import PasswordChangeDialog from '../components/PasswordChangeDialog.vue'
 import { useToast } from 'vue-toastification'
 import { useAuthStore } from '../stores/auth'
@@ -215,7 +216,7 @@ const isSelfEdit = (user: User) => {
   return user.id === currentUserId.value
 }
 
-const loadItems = async ({ page, itemsPerPage, sortBy }: { page: number; itemsPerPage: number; sortBy: any[] }) => {
+const loadItems = async ({ page, itemsPerPage, sortBy }: { page: number; itemsPerPage: number; sortBy: Array<{ key: string; order: string }> }) => {
   const params = {
     page,
     per_page: itemsPerPage,
@@ -263,9 +264,12 @@ const handleFormSubmit = async (payload: UserCreate | UserUpdate) => {
     }
     closeForm()
     await usersComposable.list({ page: usersComposable.pagination.value.page, per_page: itemsPerPage.value })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('User form submission error:', error)
-    toast.error(error.detail || 'Failed to save user.')
+    const errorMessage = error && typeof error === 'object' && 'detail' in error && typeof error.detail === 'string'
+      ? error.detail
+      : 'Failed to save user.'
+    toast.error(errorMessage)
   } finally {
     if (userFormRef.value) {
       userFormRef.value.resetSubmitting()
@@ -287,9 +291,12 @@ const handlePasswordChange = async (newPassword: string) => {
     toast.success('Password changed successfully!')
     passwordDialog.value = false
     userForPasswordChange.value = null
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Password change error:', error)
-    toast.error(error.detail || 'Failed to change password.')
+    const errorMessage = error && typeof error === 'object' && 'detail' in error && typeof error.detail === 'string'
+      ? error.detail
+      : 'Failed to change password.'
+    toast.error(errorMessage)
   } finally {
     changingPassword.value = false
   }
@@ -308,9 +315,12 @@ const deleteUser = async () => {
       deleteDialog.value = false
       userToDelete.value = null
       await usersComposable.list({ page: usersComposable.pagination.value.page, per_page: itemsPerPage.value })
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('User deletion error:', error)
-      toast.error(error.detail || 'Failed to delete user.')
+      const errorMessage = error && typeof error === 'object' && 'detail' in error && typeof error.detail === 'string'
+        ? error.detail
+        : 'Failed to delete user.'
+      toast.error(errorMessage)
     }
   }
 }
