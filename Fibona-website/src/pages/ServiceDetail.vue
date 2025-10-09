@@ -27,7 +27,7 @@
           <p class="text-red-600 mb-6">
             {{ error }}
           </p>
-          <Button 
+          <Button
             :text="t('serviceDetail.error.backToServices')"
             @click="$router.push({ name: isRTL ? 'fa-services' : 'en-services' })"
             variant="primary"
@@ -47,7 +47,7 @@
           <p class="text-yellow-600 mb-6">
             {{ t('serviceDetail.notFound.message') }}
           </p>
-          <Button 
+          <Button
             :text="t('serviceDetail.notFound.backToServices')"
             @click="$router.push({ name: isRTL ? 'fa-services' : 'en-services' })"
             variant="primary"
@@ -63,7 +63,7 @@
         <nav class="mb-8">
           <ol class="flex items-center space-x-2 text-sm text-gray-600" :class="{ 'space-x-reverse': isRTL }">
             <li>
-              <router-link 
+              <router-link
                 :to="{ name: isRTL ? 'fa-home' : 'en-home' }"
                 class="hover:text-primary-600 transition-colors"
               >
@@ -72,7 +72,7 @@
             </li>
             <li class="text-gray-400" :class="{ 'rotate-180': isRTL }">/</li>
             <li>
-              <router-link 
+              <router-link
                 :to="{ name: isRTL ? 'fa-services' : 'en-services' }"
                 class="hover:text-primary-600 transition-colors"
               >
@@ -96,13 +96,13 @@
                 {{ service.summary }}
               </p>
               <div class="flex flex-wrap gap-4">
-                <Button 
+                <Button
                   :text="t('serviceDetail.cta.contact')"
                   @click="scrollToContact"
                   variant="primary"
                   size="lg"
                 />
-                <Button 
+                <Button
                   :text="t('serviceDetail.cta.learnMore')"
                   @click="scrollToDetails"
                   variant="outline"
@@ -120,7 +120,7 @@
                 class="rounded-lg shadow-lg"
                 :aspect-ratio="1.2"
               />
-              <div 
+              <div
                 v-else
                 class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-lg shadow-lg h-96 flex items-center justify-center"
               >
@@ -139,7 +139,7 @@
             <h2 class="text-3xl font-bold text-gray-900 mb-6">
               {{ t('serviceDetail.details.title') }}
             </h2>
-            <div 
+            <div
               class="prose prose-lg max-w-none text-gray-700"
               :class="{ 'prose-rtl': isRTL }"
               v-html="service.body_rich"
@@ -156,13 +156,13 @@
             {{ t('serviceDetail.cta.subtitle') }}
           </p>
           <div class="flex flex-wrap justify-center gap-4">
-            <Button 
+            <Button
               :text="t('serviceDetail.cta.contactUs')"
               @click="$router.push({ name: isRTL ? 'fa-contact' : 'en-contact' })"
               variant="secondary"
               size="lg"
             />
-          <Button 
+          <Button
             :text="t('serviceDetail.cta.requestQuote')"
             @click="$router.push({ name: isRTL ? 'fa-contact' : 'en-contact' })"
             variant="outline"
@@ -248,7 +248,7 @@ const loadService = async () => {
   try {
     loading.value = true
     error.value = null
-    
+
     const slug = route.params.slug as string
     if (!slug) {
       throw new Error('Invalid service slug')
