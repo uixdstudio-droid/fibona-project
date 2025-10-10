@@ -296,14 +296,14 @@ Pages with per-route SEO (all update on locale change):
 
 ## Future Enhancements
 
-1. **Complete Per-Route SEO**: Add setSeo() to remaining pages
-2. **Blog Feature**: Create blog routes and CMS integration
-3. **Comment System**: Implement comments with enable_comments toggle
-4. **Audit Logging**: Track who changed what settings
-5. **Environment Overrides**: Different settings per environment
-6. **Bulk Import/Export**: Settings backup and restore
-7. **Real-time Updates**: WebSocket updates for live changes
-8. **Advanced Caching**: Redis-based caching for high traffic
+1. **Blog Feature**: Create blog routes, pages, and CMS integration to activate `enable_blog` toggle
+2. **Comment System**: Implement comment infrastructure to activate `enable_comments` toggle
+3. **Audit Logging**: Track who changed what settings (admin activity log)
+4. **Environment Overrides**: Different settings per environment (staging vs production)
+5. **Bulk Import/Export**: Settings backup and restore functionality
+6. **Real-time Updates**: WebSocket updates for live setting changes
+7. **Advanced Caching**: Redis-based caching for high traffic scenarios
+8. **Image Optimization**: Dynamic CDN integration for asset delivery
 9. **Settings Templates**: Pre-configured setting sets
 10. **A/B Testing**: Feature flag integration
 11. **Analytics Integration**: Track settings usage

@@ -432,13 +432,16 @@ const {
   immediate: true
 })
 
-// Feature toggles
+// Feature toggles (functional)
 const showNewsletterCTA = computed(() => settingsStore.settings.show_newsletter_cta)
 const showClientLogos = computed(() => settingsStore.settings.show_client_logos)
 const showTestimonials = computed(() => settingsStore.settings.show_testimonials)
-// Note: enable_blog and enable_comments are defined in settings but not yet implemented
-// enable_blog: Requires blog routes and blog page to be created
-// enable_comments: Requires comment system implementation (future feature)
+
+// NON-FUNCTIONAL TOGGLES - These exist in admin but have NO runtime effect:
+// - enable_blog: Setting exists but has no effect. Blog nav is commented out in Header.vue.
+//   To activate: Create blog routes, blog page components, and uncomment Header.vue:184
+// - enable_comments: Setting exists but has no effect. No comment system implemented.
+//   To activate: Build comment infrastructure (backend API, UI components, moderation)
 
 // Update SEO helper
 const updateSeo = () => {

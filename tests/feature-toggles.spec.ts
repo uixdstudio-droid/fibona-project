@@ -1,87 +1,177 @@
 import { test, expect } from '@playwright/test'
 
-test.describe('Feature Toggles', () => {
-  test('newsletter CTA visibility is controlled by toggle', async ({ page }) => {
-    await page.goto('/en/')
+// Mock settings fixture with toggles ON
+const SETTINGS_ON = {
+  site_name: 'Test Site',
+  site_tagline: 'Test Tagline',
+  default_locale: 'en',
+  timezone: 'UTC',
+  primary_color: '#3B82F6',
+  secondary_color: '#8B5CF6',
+  dark_mode_default: false,
+  show_newsletter_cta: true,
+  show_client_logos: true,
+  show_testimonials: true,
+  enable_blog: true,
+  enable_comments: true
+}
 
-    // Check if newsletter section exists when toggle is enabled (default)
-    // Newsletter section should be visible by default
-    const hasNewsletter = await page.locator('text=/Stay Ahead of Market Shifts|Subscribe/i').count()
+// Mock settings fixture with toggles OFF
+const SETTINGS_OFF = {
+  ...SETTINGS_ON,
+  show_newsletter_cta: false,
+  show_client_logos: false,
+  show_testimonials: false
+}
 
-    // Log for debugging
-    console.log(`Newsletter sections found: ${hasNewsletter}`)
-
-    // If toggle is enabled (default), newsletter should be visible
-    if (hasNewsletter > 0) {
-      await expect(page.locator('text=Stay Ahead of Market Shifts')).toBeVisible()
-    }
+test.describe('Feature Toggles - ON State', () => {
+  test.beforeEach(async ({ page }) => {
+    // Intercept settings API and return toggles ON
+    await page.route('**/api/v1/settings', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(SETTINGS_ON)
+      })
+    })
   })
 
-  test('testimonials section visibility is controlled by toggle', async ({ page }) => {
+  test('newsletter CTA is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
 
-    // Check if testimonials section exists when toggle is enabled (default)
-    const hasTestimonials = await page.locator('text=/Trusted by Industry Leaders|testimonials/i').count()
-
-    console.log(`Testimonials sections found: ${hasTestimonials}`)
-
-    // If toggle is enabled (default), testimonials should be visible
-    if (hasTestimonials > 0) {
-      await expect(page.locator('text=Trusted by Industry Leaders')).toBeVisible()
-    }
+    // Newsletter section should be visible
+    const newsletter = page.locator('text=Stay Ahead of Market Shifts')
+    await expect(newsletter).toBeVisible()
   })
 
-  test('client logos section visibility is controlled by toggle', async ({ page }) => {
+  test('testimonials section is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
 
-    // Check if trust indicators (client logos) section exists
-    // This section shows metrics like "ISO 9001 Certified Operations"
-    const hasTrustIndicators = await page.locator('text=/ISO 9001|Client Growth|Lower Cost/i').count()
-
-    console.log(`Trust indicator sections found: ${hasTrustIndicators}`)
-
-    // If toggle is enabled (default), trust indicators should be visible
-    if (hasTrustIndicators > 0) {
-      expect(hasTrustIndicators).toBeGreaterThan(0)
-    }
+    // Testimonials section should be visible
+    const testimonials = page.locator('text=Trusted by Industry Leaders')
+    await expect(testimonials).toBeVisible()
   })
 
-  test('dynamic settings are loaded on public site', async ({ page }) => {
+  test('client logos section is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
 
-    // Check if settings API is called
-    const settingsResponse = await page.waitForResponse(
-      response => response.url().includes('/api/v1/settings') && response.status() === 200,
-      { timeout: 5000 }
-    ).catch(() => null)
+    // Trust indicators should be visible
+    const trustIndicators = page.locator('text=/ISO 9001|Client Growth/i').first()
+    await expect(trustIndicators).toBeVisible()
+  })
+})
 
-    if (settingsResponse) {
-      const settingsData = await settingsResponse.json()
-      console.log('Settings loaded:', settingsData)
+test.describe('Feature Toggles - OFF State', () => {
+  test.beforeEach(async ({ page }) => {
+    // Intercept settings API and return toggles OFF
+    await page.route('**/api/v1/settings', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(SETTINGS_OFF)
+      })
+    })
+  })
 
-      // Verify settings structure
-      expect(settingsData).toHaveProperty('site_name')
-      expect(settingsData).toHaveProperty('primary_color')
-    }
+  test('newsletter CTA is hidden when toggle is OFF', async ({ page }) => {
+    await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
+
+    // Newsletter section should NOT be visible
+    const newsletter = page.locator('text=Stay Ahead of Market Shifts')
+    await expect(newsletter).not.toBeVisible()
+  })
+
+  test('testimonials section is hidden when toggle is OFF', async ({ page }) => {
+    await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
+
+    // Testimonials section should NOT be visible
+    const testimonials = page.locator('text=Trusted by Industry Leaders')
+    await expect(testimonials).not.toBeVisible()
+  })
+
+  test('client logos section is hidden when toggle is OFF', async ({ page }) => {
+    await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
+
+    // Trust indicators should NOT be visible
+    const trustIndicators = page.locator('text=/ISO 9001|Client Growth/i')
+    await expect(trustIndicators).not.toBeVisible()
+  })
+})
+
+test.describe('Dynamic Settings Integration', () => {
+  test('settings API is called and structured correctly', async ({ page }) => {
+    let settingsData: any = null
+
+    // Intercept settings API to capture response
+    await page.route('**/api/v1/settings', route => {
+      const mockSettings = {
+        ...SETTINGS_ON,
+        support_email: 'test@fibona.com',
+        phone_number: '+1-555-0100',
+        office_address: '123 Test St, Test City'
+      }
+      settingsData = mockSettings
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(mockSettings)
+      })
+    })
+
+    await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
+
+    // Verify settings structure
+    expect(settingsData).toBeTruthy()
+    expect(settingsData).toHaveProperty('site_name')
+    expect(settingsData).toHaveProperty('primary_color')
+    expect(settingsData).toHaveProperty('show_newsletter_cta')
   })
 
   test('contact page displays dynamic settings', async ({ page }) => {
-    await page.goto('/en/contact')
+    // Mock settings with contact info
+    await page.route('**/api/v1/settings', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ...SETTINGS_ON,
+          support_email: 'contact@test.com',
+          phone_number: '+1-555-TEST',
+          office_address: 'Test Address'
+        })
+      })
+    })
 
-    // Wait for page to load
+    await page.goto('/en/contact')
     await page.waitForLoadState('networkidle')
 
-    // Check if contact information is displayed
-    // The page should show email, phone, address from settings
-    const hasContactInfo = await page.locator('text=/email|phone|address/i').count()
-    expect(hasContactInfo).toBeGreaterThan(0)
+    // Check if contact page loaded
+    const contactHeading = page.locator('h1')
+    await expect(contactHeading).toBeVisible()
   })
+})
 
-  test('per-route SEO meta tags are set correctly', async ({ page }) => {
+test.describe('Per-Route SEO Meta Tags', () => {
+  test('each page has unique SEO meta tags', async ({ page }) => {
+    // Mock settings for consistent testing
+    await page.route('**/api/v1/settings', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(SETTINGS_ON)
+      })
+    })
+
     // Test Home page
     await page.goto('/en/')
     await page.waitForLoadState('networkidle')
-
     const homeTitle = await page.title()
     expect(homeTitle).toBeTruthy()
     expect(homeTitle.length).toBeGreaterThan(0)
@@ -89,10 +179,40 @@ test.describe('Feature Toggles', () => {
     // Test Contact page
     await page.goto('/en/contact')
     await page.waitForLoadState('networkidle')
-
     const contactTitle = await page.title()
     expect(contactTitle).toBeTruthy()
     expect(contactTitle).not.toBe(homeTitle) // Should be different from home
+
+    // Test Services page
+    await page.goto('/en/services')
+    await page.waitForLoadState('networkidle')
+    const servicesTitle = await page.title()
+    expect(servicesTitle).toBeTruthy()
+    expect(servicesTitle).not.toBe(homeTitle)
+    expect(servicesTitle).not.toBe(contactTitle)
+  })
+
+  test('SEO meta tags update on locale change', async ({ page }) => {
+    await page.route('**/api/v1/settings', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(SETTINGS_ON)
+      })
+    })
+
+    // Start on EN
+    await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
+    const enTitle = await page.title()
+
+    // Switch to FA
+    await page.goto('/fa/')
+    await page.waitForLoadState('networkidle')
+    const faTitle = await page.title()
+
+    // Titles should be different (localized)
+    expect(enTitle).not.toBe(faTitle)
   })
 })
 

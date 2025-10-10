@@ -98,3 +98,8 @@ docs/PORT-CONFIGURATION.md
 GITHUB-ACTIONS-DIAGNOSIS.md
 SYSTEMATIC-DEPLOYMENT-PLAN.md
 logs/*.log
+
+# Temporary/WIP files (do not commit)
+backend/start_backend.sh
+src/components/AssetEditDialog.vue
+src/components/AssetUploadDialog.vue
