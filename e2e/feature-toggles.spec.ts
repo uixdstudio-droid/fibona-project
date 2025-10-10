@@ -36,6 +36,11 @@ test.describe('Feature Toggles - ON State', () => {
     })
   })
 
+  test.afterEach(async ({ page }) => {
+    // Clean up route handler to prevent leaking into other test suites
+    await page.unroute('**/api/v1/settings')
+  })
+
   test('newsletter CTA is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
     await page.waitForLoadState('networkidle')
@@ -76,6 +81,11 @@ test.describe('Feature Toggles - OFF State', () => {
     })
   })
 
+  test.afterEach(async ({ page }) => {
+    // Clean up route handler to prevent leaking into other test suites
+    await page.unroute('**/api/v1/settings')
+  })
+
   test('newsletter CTA is hidden when toggle is OFF', async ({ page }) => {
     await page.goto('/en/')
     await page.waitForLoadState('networkidle')
@@ -105,6 +115,11 @@ test.describe('Feature Toggles - OFF State', () => {
 })
 
 test.describe('Dynamic Settings Integration', () => {
+  test.afterEach(async ({ page }) => {
+    // Clean up route handlers after each test
+    await page.unroute('**/api/v1/settings')
+  })
+
   test('settings API is called and structured correctly', async ({ page }) => {
     let settingsData: any = null
 
@@ -135,16 +150,20 @@ test.describe('Dynamic Settings Integration', () => {
   })
 
   test('contact page displays dynamic settings', async ({ page }) => {
-    // Mock settings with contact info
+    // Mock settings with specific contact info
+    const MOCK_EMAIL = 'dynamic-test@fibona.com'
+    const MOCK_PHONE = '+98-21-TEST-1234'
+    const MOCK_ADDRESS = 'Dynamic Test Address, Tehran, Iran'
+
     await page.route('**/api/v1/settings', route => {
       route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
           ...SETTINGS_ON,
-          support_email: 'contact@test.com',
-          phone_number: '+1-555-TEST',
-          office_address: 'Test Address'
+          support_email: MOCK_EMAIL,
+          phone_number: MOCK_PHONE,
+          office_address: MOCK_ADDRESS
         })
       })
     })
@@ -152,13 +171,19 @@ test.describe('Dynamic Settings Integration', () => {
     await page.goto('/en/contact')
     await page.waitForLoadState('networkidle')
 
-    // Check if contact page loaded
-    const contactHeading = page.locator('h1')
-    await expect(contactHeading).toBeVisible()
+    // Assert that MOCKED values actually render (not just i18n fallbacks)
+    await expect(page.locator(`text=${MOCK_EMAIL}`)).toBeVisible()
+    await expect(page.locator(`text=${MOCK_PHONE}`)).toBeVisible()
+    await expect(page.locator(`text=${MOCK_ADDRESS}`)).toBeVisible()
   })
 })
 
 test.describe('Per-Route SEO Meta Tags', () => {
+  test.afterEach(async ({ page }) => {
+    // Clean up route handlers after each test
+    await page.unroute('**/api/v1/settings')
+  })
+
   test('each page has unique SEO meta tags', async ({ page }) => {
     // Mock settings for consistent testing
     await page.route('**/api/v1/settings', route => {
