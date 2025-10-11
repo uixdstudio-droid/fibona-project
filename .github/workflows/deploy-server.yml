@@ -58,11 +58,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-        working-directory: ./Fibona-website
 
       - name: Build frontend
         run: pnpm build
-        working-directory: ./Fibona-website
         env:
           NODE_ENV: production
 
@@ -70,7 +68,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frontend-dist
-          path: ./Fibona-website/dist/
+          path: ./dist/
           retention-days: 1
 
   build-admin:
@@ -140,21 +138,17 @@ jobs:
           name: admin-dist
           path: ./admin-dist
 
-      - name: Install SSH tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y sshpass rsync
-
-      - name: Add server to known hosts
+      - name: Setup SSH
         run: |
           mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
 
       - name: Deploy Frontend to Server
         run: |
           echo "🚀 Deploying frontend to ${{ secrets.SERVER_HOST }}..."
-          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-            rsync -avz --delete \
+          rsync -avz --delete \
             -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
             ./frontend-dist/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.FRONTEND_DEPLOY_PATH }}
@@ -163,8 +157,7 @@ jobs:
       - name: Deploy Admin to Server
         run: |
           echo "🚀 Deploying admin panel to ${{ secrets.SERVER_HOST }}..."
-          sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-            rsync -avz --delete \
+          rsync -avz --delete \
             -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
             ./admin-dist/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.ADMIN_DEPLOY_PATH }}
@@ -176,15 +169,14 @@ jobs:
             echo "🚀 Deploying backend code to server..."
             
             # Sync backend code from current checkout
-            sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-              rsync -avz --delete \
+            rsync -avz --delete \
               -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no" \
               --exclude 'venv' \
               --exclude '__pycache__' \
               --exclude '*.pyc' \
               --exclude '.pytest_cache' \
               --exclude 'fibona_cms.db' \
-              ./Fibona-website/backend/ \
+              ./backend/ \
               ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.BACKEND_DEPLOY_PATH }}
             
             echo "✅ Backend code deployed"
@@ -196,8 +188,7 @@ jobs:
         run: |
           if [ -n "${{ secrets.POST_DEPLOY_COMMANDS }}" ]; then
             echo "🔧 Running post-deployment commands..."
-            sshpass -p "${{ secrets.SERVER_PASSWORD }}" \
-              ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no \
+            ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=no \
               ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
               "${{ secrets.POST_DEPLOY_COMMANDS }}"
             echo "✅ Post-deploy commands completed"
