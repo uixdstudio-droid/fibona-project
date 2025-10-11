@@ -23,15 +23,28 @@ export interface SEOData {
 export interface Asset {
   id: number
   filename: string
+  original_filename: string
+  file_size: number
   mime_type: string
-  size: number
+  asset_type: string
   width?: number
   height?: number
+  alt_text?: string
+  description?: string
+  tags: string[]
   variants: AssetVariants
   checksum: string
   cdn_url: string
   blur_data_url?: string
   created_at: string
+  updated_at: string
+}
+
+// Asset Update Schema
+export interface AssetUpdate {
+  alt_text?: string
+  description?: string
+  tags?: string[]
 }
 
 export interface AssetVariant {
