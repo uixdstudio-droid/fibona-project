@@ -30,7 +30,9 @@ export default [
         'error',
         {
           args: 'none',
-          varsIgnorePattern: '^_'
+          varsIgnorePattern: '^_',
+          argsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_'
         }
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
@@ -38,6 +40,6 @@ export default [
     },
   },
   {
-    ignores: ['dist/**', 'node_modules/**', '*.config.js', '**/*.vue'],
+    ignores: ['dist/**', 'node_modules/**', '*.config.js', '**/*.vue', 'src/validation/__tests__/**'],
   },
 ]

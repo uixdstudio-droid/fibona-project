@@ -157,19 +157,20 @@
 
                 <div class="d-flex flex-wrap gap-2">
                   <!-- Loading skeleton for gallery assets -->
-                  <v-card
-                    v-if="loadingGalleryAssets"
-                    v-for="n in 3"
-                    :key="`loading-${n}`"
+                  <template v-if="loadingGalleryAssets">
+                    <v-card
+                      v-for="n in 3"
+                      :key="`loading-${n}`"
                     variant="outlined"
                     class="pa-2"
                     style="width: 120px"
                   >
-                    <div class="d-flex flex-column align-center">
-                      <v-skeleton-loader type="image" width="80" height="80" />
-                      <v-skeleton-loader type="text" width="100" class="mt-1" />
-                    </div>
-                  </v-card>
+                      <div class="d-flex flex-column align-center">
+                        <v-skeleton-loader type="image" width="80" height="80" />
+                        <v-skeleton-loader type="text" width="100" class="mt-1" />
+                      </div>
+                    </v-card>
+                  </template>
 
                   <!-- Actual gallery assets -->
                   <v-card

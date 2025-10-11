@@ -43,7 +43,7 @@ test.describe('Feature Toggles - ON State', () => {
 
   test('newsletter CTA is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Newsletter section should be visible
     const newsletter = page.locator('text=Stay Ahead of Market Shifts')
@@ -52,7 +52,7 @@ test.describe('Feature Toggles - ON State', () => {
 
   test('testimonials section is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Testimonials section should be visible
     const testimonials = page.locator('text=Trusted by Industry Leaders')
@@ -61,7 +61,7 @@ test.describe('Feature Toggles - ON State', () => {
 
   test('client logos section is visible when toggle is ON', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Trust indicators should be visible
     const trustIndicators = page.locator('text=/ISO 9001|Client Growth/i').first()
@@ -88,29 +88,29 @@ test.describe('Feature Toggles - OFF State', () => {
 
   test('newsletter CTA is hidden when toggle is OFF', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Newsletter section should NOT be visible
     const newsletter = page.locator('text=Stay Ahead of Market Shifts')
-    await expect(newsletter).not.toBeVisible()
+    await expect(newsletter).toBeHidden()
   })
 
   test('testimonials section is hidden when toggle is OFF', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Testimonials section should NOT be visible
     const testimonials = page.locator('text=Trusted by Industry Leaders')
-    await expect(testimonials).not.toBeVisible()
+    await expect(testimonials).toBeHidden()
   })
 
   test('client logos section is hidden when toggle is OFF', async ({ page }) => {
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Trust indicators should NOT be visible
     const trustIndicators = page.locator('text=/ISO 9001|Client Growth/i')
-    await expect(trustIndicators).not.toBeVisible()
+    await expect(trustIndicators).toBeHidden()
   })
 })
 
@@ -121,7 +121,7 @@ test.describe('Dynamic Settings Integration', () => {
   })
 
   test('settings API is called and structured correctly', async ({ page }) => {
-    let settingsData: any = null
+    let settingsData: Record<string, unknown> | null = null
 
     // Intercept settings API to capture response
     await page.route('**/api/v1/settings', route => {
@@ -140,7 +140,7 @@ test.describe('Dynamic Settings Integration', () => {
     })
 
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Verify settings structure
     expect(settingsData).toBeTruthy()
@@ -169,7 +169,7 @@ test.describe('Dynamic Settings Integration', () => {
     })
 
     await page.goto('/en/contact')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
 
     // Assert that MOCKED values actually render (not just i18n fallbacks)
     await expect(page.locator(`text=${MOCK_EMAIL}`)).toBeVisible()
@@ -196,21 +196,21 @@ test.describe('Per-Route SEO Meta Tags', () => {
 
     // Test Home page
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
     const homeTitle = await page.title()
     expect(homeTitle).toBeTruthy()
     expect(homeTitle.length).toBeGreaterThan(0)
 
     // Test Contact page
     await page.goto('/en/contact')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
     const contactTitle = await page.title()
     expect(contactTitle).toBeTruthy()
     expect(contactTitle).not.toBe(homeTitle) // Should be different from home
 
     // Test Services page
     await page.goto('/en/services')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
     const servicesTitle = await page.title()
     expect(servicesTitle).toBeTruthy()
     expect(servicesTitle).not.toBe(homeTitle)
@@ -228,12 +228,12 @@ test.describe('Per-Route SEO Meta Tags', () => {
 
     // Start on EN
     await page.goto('/en/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
     const enTitle = await page.title()
 
     // Switch to FA
     await page.goto('/fa/')
-    await page.waitForLoadState('networkidle')
+    await page.waitForLoadState('domcontentloaded')
     const faTitle = await page.title()
 
     // Titles should be different (localized)

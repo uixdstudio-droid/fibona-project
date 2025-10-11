@@ -260,7 +260,7 @@ const assetTypeOptions = [
 
 // Load assets
 const loadAssets = async () => {
-  const params: any = {
+  const params: Record<string, unknown> = {
     page: pagination.page,
     per_page: pagination.per_page,
   }
