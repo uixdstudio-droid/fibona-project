@@ -53,6 +53,7 @@ describe('useSettingsStore', () => {
     localStorage.setItem('fibona_settings', JSON.stringify(cacheData))
 
     const store = useSettingsStore()
+    store.initialize()
 
     expect(store.settings.site_name).toBe('Test Site')
     expect(store.settings.show_newsletter_cta).toBe(false)
