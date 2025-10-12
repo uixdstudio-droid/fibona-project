@@ -1,6 +1,6 @@
 /**
  * CMS API Type Definitions
- * 
+ *
  * These types mirror the backend API schemas to ensure type safety
  * when consuming content from the Fibona CMS.
  */

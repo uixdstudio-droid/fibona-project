@@ -132,7 +132,6 @@ describe('settingsSchema', () => {
 
   describe('Required fields', () => {
     it('should require site_name', async () => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { site_name: _site_name, ...invalidData } = baseFixture
 
       await expect(settingsSchema.validate(invalidData)).rejects.toThrow(/site name is required/i)

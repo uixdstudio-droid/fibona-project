@@ -17,11 +17,12 @@
               <div class="preview-wrapper">
                 <template v-if="asset.asset_type === 'image'">
                   <v-img
-                    :src="asset.cdn_url"
+                    :src="asset.cdn_url || FALLBACK_IMAGE"
                     :alt="asset.alt_text || 'Asset preview'"
                     aspect-ratio="1"
                     cover
                     class="rounded"
+                    @error="handleImageError"
                   >
                     <template #placeholder>
                       <v-row class="fill-height ma-0" align="center" justify="center">
@@ -197,6 +198,7 @@ import { ref, watch } from 'vue'
 import type { Asset, AssetUpdate } from '../types/api'
 import { assetUpdateSchema } from '../validation/schemas'
 import { useToast } from 'vue-toastification'
+import { useImageFallback } from '../utils/imageFallback'
 
 interface Props {
   modelValue: boolean
@@ -213,6 +215,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue', 'save', 'generate-variants'])
 
 const toast = useToast()
+const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
 const formRef = ref<HTMLFormElement | null>(null)
 const validationError = ref<string | null>(null)
 
@@ -344,4 +347,3 @@ watch(() => props.modelValue, (newVal) => {
   background-color: #fafafa;
 }
 </style>
-

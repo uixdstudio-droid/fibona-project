@@ -183,4 +183,22 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* Mobile responsive cards */
+@media (max-width: 600px) {
+  .v-card {
+    padding: 12px !important;
+  }
+
+  .text-h4 {
+    font-size: 1.5rem !important;
+  }
+
+  .v-icon[size="48"] {
+    font-size: 36px !important;
+  }
+
+  .v-icon[size="64"] {
+    font-size: 48px !important;
+  }
+}
 </style>

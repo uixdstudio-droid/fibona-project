@@ -85,7 +85,13 @@
                   <div class="d-flex align-center">
                     <v-avatar size="64" rounded>
                       <v-skeleton-loader v-if="loadingAsset" type="image" />
-                      <v-img v-else-if="selectedHeroAsset?.asset_type === 'image'" :src="selectedHeroAsset.cdn_url" alt="Hero asset preview" cover />
+                      <v-img
+                        v-else-if="selectedHeroAsset?.asset_type === 'image'"
+                        :src="selectedHeroAsset.cdn_url || FALLBACK_IMAGE"
+                        alt="Hero asset preview"
+                        cover
+                        @error="handleImageError"
+                      />
                       <v-icon v-else size="32" color="primary">mdi-file-document</v-icon>
                     </v-avatar>
                     <div class="ml-3 flex-grow-1">
@@ -263,6 +269,7 @@ import { serviceCreateSchema, serviceUpdateSchema } from '../validation/schemas'
 import RichTextEditor from './RichTextEditor.vue'
 import AssetPickerDialog from './AssetPickerDialog.vue'
 import axios from '../lib/axios'
+import { useImageFallback } from '../utils/imageFallback'
 
 const props = defineProps<{
   modelValue: boolean
@@ -276,6 +283,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
+const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
 
 const dialogModel = computed({
   get: () => props.modelValue,
@@ -493,4 +501,3 @@ defineExpose({ resetSubmitting })
   color: rgb(var(--v-theme-error));
 }
 </style>
-

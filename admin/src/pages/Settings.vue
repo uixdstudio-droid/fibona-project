@@ -885,4 +885,34 @@ onBeforeUnmount(() => {
 .v-window {
   min-height: 500px;
 }
+
+/* Mobile responsive tabs and buttons */
+@media (max-width: 960px) {
+  .v-tabs {
+    flex-wrap: wrap;
+  }
+
+  .v-btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .d-flex.justify-end {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .v-window {
+    min-height: 300px;
+  }
+
+  .text-h4 {
+    font-size: 1.5rem !important;
+  }
+
+  .v-tabs {
+    overflow-x: auto;
+  }
+}
 </style>

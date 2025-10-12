@@ -161,6 +161,11 @@
       }
     ]
   },
+  "empty": {
+    "title": "No Services Published Yet",
+    "description": "This section will populate once services are created and published in the admin panel. Check back soon or reach out to our team for a custom plan.",
+    "contact_cta": "Contact Us"
+  },
   "cta": {
     "title": "Ready To Unlock Predictable Growth?",
     "subtitle": "Share your targets and we\u2019ll shape the roadmap, resourcing plan, and first-90-day wins.",

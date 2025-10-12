@@ -47,4 +47,13 @@ html, body {
   margin: 0 !important;
   padding: 0 !important;
 }
+
+/* Toast notifications - bold font */
+.Vue-Toastification__toast {
+  font-weight: 600 !important;
+}
+
+.Vue-Toastification__toast-body {
+  font-weight: 600 !important;
+}
 </style>

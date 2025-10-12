@@ -356,4 +356,30 @@ watch(itemsPerPage, (newVal, oldVal) => {
 </script>
 
 <style scoped>
+/* Mobile responsive styles */
+@media (max-width: 960px) {
+  .d-flex.justify-end {
+    justify-content: flex-start !important;
+    margin-top: 8px;
+  }
+
+  .d-flex.align-end.justify-end {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .v-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-h4 {
+    font-size: 1.5rem !important;
+  }
+
+  .v-dialog {
+    margin: 0 !important;
+  }
+}
 </style>

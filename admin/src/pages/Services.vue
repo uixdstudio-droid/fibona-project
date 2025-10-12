@@ -123,8 +123,8 @@
 
       <!-- Pagination -->
       <v-divider />
-      <v-card-text class="d-flex justify-space-between align-center">
-        <div class="text-caption text-grey">
+      <v-card-text class="pagination-controls">
+        <div class="text-caption text-grey mb-2 mb-md-0">
           Showing {{ (pagination.page - 1) * pagination.per_page + 1 }} to
           {{ Math.min(pagination.page * pagination.per_page, pagination.total) }} of
           {{ pagination.total }} services
@@ -132,8 +132,10 @@
         <v-pagination
           v-model="pagination.page"
           :length="pagination.pages"
-          :total-visible="7"
+          :total-visible="$vuetify.display.mobile ? 3 : 7"
           @update:model-value="loadServices"
+          size="small"
+          class="my-2"
         />
         <v-select
           v-model="pagination.per_page"
@@ -354,9 +356,27 @@ onMounted(() => {
   text-align: right;
 }
 
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 @media (max-width: 960px) {
   .text-md-right {
     text-align: left;
+  }
+
+  .pagination-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls > * {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>

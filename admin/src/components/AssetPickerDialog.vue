@@ -60,7 +60,12 @@
                 class="ma-1"
               >
                 <v-avatar size="24" class="mr-2">
-                  <v-img v-if="asset.asset_type === 'image'" :src="asset.cdn_url" alt="Preview" />
+                  <v-img
+                    v-if="asset.asset_type === 'image'"
+                    :src="asset.cdn_url || FALLBACK_IMAGE"
+                    alt="Preview"
+                    @error="handleImageError"
+                  />
                   <v-icon v-else-if="asset.asset_type === 'video'" size="16">mdi-video</v-icon>
                   <v-icon v-else size="16">mdi-file-document</v-icon>
                 </v-avatar>
@@ -88,7 +93,7 @@
             <div class="d-flex align-center">
               <v-avatar size="56" rounded>
                 <template v-if="item.asset_type === 'image'">
-                  <v-img :src="item.cdn_url" alt="Asset preview" cover />
+                  <v-img :src="item.cdn_url || FALLBACK_IMAGE" alt="Asset preview" cover @error="handleImageError" />
                 </template>
                 <template v-else-if="item.asset_type === 'video'">
                   <v-icon size="32" color="primary">mdi-video</v-icon>
@@ -193,6 +198,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useAssets } from '../composables/useAssets'
 import type { Asset } from '../types/api'
+import { useImageFallback } from '../utils/imageFallback'
 
 interface Props {
   modelValue: boolean
@@ -216,6 +222,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>()
 
 const assetsComposable = useAssets()
+const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
 
 // Local state
 const tableSelection = ref<Asset[]>([])

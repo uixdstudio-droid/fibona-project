@@ -62,11 +62,11 @@
         hide-default-footer
       >
         <!-- Preview -->
-        <template #[`item.preview`]="{ item }">
-          <div class="d-flex align-center">
-            <v-avatar size="56" rounded>
-              <template v-if="item.asset_type === 'image'">
-                <v-img :src="item.cdn_url" alt="Asset preview" cover />
+<template #[`item.preview`]="{ item }">
+  <div class="d-flex align-center">
+    <v-avatar size="56" rounded>
+      <template v-if="item.asset_type === 'image'">
+        <v-img :src="item.cdn_url || FALLBACK_IMAGE" alt="Asset preview" cover @error="handleImageError" />
               </template>
               <template v-else-if="item.asset_type === 'video'">
                 <v-icon size="32" color="primary">mdi-video</v-icon>
@@ -140,8 +140,8 @@
 
       <!-- Pagination -->
       <v-divider />
-      <v-card-text class="d-flex justify-space-between align-center">
-        <div class="text-caption text-grey">
+      <v-card-text class="pagination-controls">
+        <div class="text-caption text-grey mb-2 mb-md-0">
           Showing {{ (pagination.page - 1) * pagination.per_page + 1 }}-
           {{ Math.min(pagination.page * pagination.per_page, pagination.total) }} of
           {{ pagination.total }} assets
@@ -149,8 +149,10 @@
         <v-pagination
           v-model="pagination.page"
           :length="pagination.pages"
-          :total-visible="7"
+          :total-visible="$vuetify.display.mobile ? 3 : 7"
           @update:model-value="loadAssets"
+          size="small"
+          class="my-2"
         />
         <v-select
           v-model="pagination.per_page"
@@ -212,8 +214,10 @@ import { useAssets } from '../composables/useAssets'
 import type { Asset, AssetUpdate } from '../types/api'
 import AssetUploadDialog from '../components/AssetUploadDialog.vue'
 import AssetEditDialog from '../components/AssetEditDialog.vue'
+import { useImageFallback } from '../utils/imageFallback'
 
 const toast = useToast()
+const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
 const assetsComposable = useAssets()
 
 const assets = computed(() => assetsComposable.data.value || [])
@@ -416,5 +420,25 @@ onMounted(() => {
 
 .gap-1 {
   gap: 4px;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .pagination-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls > * {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
