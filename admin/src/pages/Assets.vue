@@ -66,7 +66,7 @@
   <div class="d-flex align-center">
     <v-avatar size="56" rounded>
       <template v-if="item.asset_type === 'image'">
-        <v-img :src="item.cdn_url || FALLBACK_IMAGE" alt="Asset preview" cover @error="handleImageError" />
+        <v-img :src="resolveImageSrc(item.cdn_url)" alt="Asset preview" cover @error="handleImageError" />
               </template>
               <template v-else-if="item.asset_type === 'video'">
                 <v-icon size="32" color="primary">mdi-video</v-icon>
@@ -217,7 +217,7 @@ import AssetEditDialog from '../components/AssetEditDialog.vue'
 import { useImageFallback } from '../utils/imageFallback'
 
 const toast = useToast()
-const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
+const { handleImageError, resolveImageSrc } = useImageFallback()
 const assetsComposable = useAssets()
 
 const assets = computed(() => assetsComposable.data.value || [])

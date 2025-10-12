@@ -72,9 +72,10 @@
           <v-avatar size="56" rounded>
             <v-img
               v-if="item.thumbnail_url"
-              :src="item.thumbnail_url"
+              :src="resolveImageSrc(item.thumbnail_url)"
               alt="Gallery thumbnail"
               cover
+              @error="handleImageError"
             />
             <v-icon v-else color="grey-lighten-1">mdi-image-off</v-icon>
           </v-avatar>
@@ -161,9 +162,11 @@ import type { UseCase, UseCaseCreate, UseCaseUpdate } from '../types/api'
 import { Locale, Status } from '../types/api'
 import UseCaseForm from '../components/UseCaseForm.vue'
 import { useToast } from 'vue-toastification'
+import { useImageFallback } from '../utils/imageFallback'
 
 const useCasesComposable = useUseCases()
 const toast = useToast()
+const { handleImageError, resolveImageSrc } = useImageFallback()
 
 const formDialog = ref(false)
 const deleteDialog = ref(false)

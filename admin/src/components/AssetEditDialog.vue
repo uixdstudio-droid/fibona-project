@@ -17,7 +17,7 @@
               <div class="preview-wrapper">
                 <template v-if="asset.asset_type === 'image'">
                   <v-img
-                    :src="asset.cdn_url || FALLBACK_IMAGE"
+                    :src="resolveImageSrc(asset.cdn_url)"
                     :alt="asset.alt_text || 'Asset preview'"
                     aspect-ratio="1"
                     cover
@@ -215,7 +215,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits(['update:modelValue', 'save', 'generate-variants'])
 
 const toast = useToast()
-const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
+const { handleImageError, resolveImageSrc } = useImageFallback()
 const formRef = ref<HTMLFormElement | null>(null)
 const validationError = ref<string | null>(null)
 

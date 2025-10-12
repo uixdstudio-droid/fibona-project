@@ -1,7 +1,27 @@
 import axios from 'axios'
 
+const resolveBaseURL = () => {
+  const explicit = import.meta.env.VITE_API_BASE_URL
+  if (explicit && explicit.trim().length > 0) {
+    return explicit
+  }
+
+  if (import.meta.env.DEV) {
+    return 'http://localhost:8000/api'
+  }
+
+  if (!import.meta.env.DEV && typeof window !== 'undefined') {
+    const origin = window.location.origin
+    if (/localhost:3001$/.test(origin)) {
+      return 'http://localhost:8000/api'
+    }
+  }
+
+  return '/api'
+}
+
 const axiosInstance = axios.create({
-  baseURL: '/api',
+  baseURL: resolveBaseURL(),
   timeout: 30000, // 30 seconds
   headers: {
     'Content-Type': 'application/json',
@@ -39,4 +59,3 @@ axiosInstance.interceptors.response.use(
 )
 
 export default axiosInstance
-

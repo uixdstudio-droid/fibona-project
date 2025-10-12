@@ -87,7 +87,7 @@
                       <v-skeleton-loader v-if="loadingAsset" type="image" />
                       <v-img
                         v-else-if="selectedHeroAsset?.asset_type === 'image'"
-                        :src="selectedHeroAsset.cdn_url || FALLBACK_IMAGE"
+                        :src="resolveImageSrc(selectedHeroAsset.cdn_url)"
                         alt="Hero asset preview"
                         cover
                         @error="handleImageError"
@@ -283,7 +283,7 @@ const emit = defineEmits<{
 }>()
 
 const toast = useToast()
-const { FALLBACK_IMAGE, handleImageError } = useImageFallback()
+const { handleImageError, resolveImageSrc } = useImageFallback()
 
 const dialogModel = computed({
   get: () => props.modelValue,

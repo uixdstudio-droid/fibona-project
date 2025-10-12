@@ -290,13 +290,6 @@ const getPageTitle = () => {
 
 // Toggle drawer based on device type
 const toggleDrawer = () => {
-  console.log('Toggle drawer clicked:', {
-    isMobile: isMobile.value,
-    isTablet: isTablet.value,
-    isDesktop: isDesktop.value,
-    currentDrawer: drawer.value
-  })
-
   if (isDesktop.value) return
 
   drawer.value = !drawer.value

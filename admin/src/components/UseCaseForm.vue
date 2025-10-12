@@ -183,7 +183,13 @@
                   >
                     <div class="d-flex flex-column align-center">
                       <v-avatar size="80" rounded>
-                        <v-img v-if="asset.asset_type === 'image'" :src="asset.cdn_url" alt="Gallery asset preview" cover />
+                        <v-img
+                          v-if="asset.asset_type === 'image'"
+                          :src="resolveImageSrc(asset.cdn_url)"
+                          alt="Gallery asset preview"
+                          cover
+                          @error="handleImageError"
+                        />
                         <v-icon v-else size="40" color="primary">mdi-file-document</v-icon>
                       </v-avatar>
                       <div class="text-caption text-center mt-1" style="max-width: 100px; overflow: hidden; text-overflow: ellipsis;">
@@ -338,6 +344,7 @@ import RichTextEditor from './RichTextEditor.vue'
 import AssetPickerDialog from './AssetPickerDialog.vue'
 import * as yup from 'yup'
 import axios from '../lib/axios'
+import { useImageFallback } from '../utils/imageFallback'
 
 interface Props {
   useCase: UseCase | null
@@ -351,6 +358,7 @@ const formRef = ref<HTMLFormElement | null>(null)
 const submitting = ref(false)
 const formErrors = reactive<Record<string, string | undefined>>({})
 const galleryItems = ref<{ title: string }[]>([])
+const { handleImageError, resolveImageSrc } = useImageFallback()
 
 // Gallery asset picker state
 const galleryPickerOpen = ref(false)
@@ -595,4 +603,3 @@ watch(() => props.useCase, (newUseCase) => {
   border-radius: 4px;
 }
 </style>
-
