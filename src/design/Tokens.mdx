@@ -1,0 +1,312 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/blocks';
+import { tokens } from './tokens';
+
+<Meta title="Design System/Design Tokens/Overview" />
+
+# Design Tokens
+
+Design tokens are the visual design atoms of the design system. They are named entities that store visual design attributes. We use them in place of hard-coded values to maintain a scalable and consistent visual system.
+
+---
+
+## 🎨 Color Palette
+
+Our color system is built on a systematic scale providing flexibility while maintaining consistency.
+
+### Primary Colors
+
+The primary color represents the brand and is used for primary actions, links, and highlights.
+
+<ColorPalette>
+  <ColorItem
+    title="Primary"
+    subtitle="Brand color"
+    colors={{
+      50: tokens.color.primary[50],
+      100: tokens.color.primary[100],
+      200: tokens.color.primary[200],
+      300: tokens.color.primary[300],
+      400: tokens.color.primary[400],
+      500: tokens.color.primary[500],
+      600: tokens.color.primary[600],
+      700: tokens.color.primary[700],
+      800: tokens.color.primary[800],
+      900: tokens.color.primary[900],
+    }}
+  />
+</ColorPalette>
+
+**Usage Guidelines**:
+- Use `primary-600` for primary buttons and CTAs
+- Use `primary-50` for subtle backgrounds
+- Use `primary-900` for dark themes
+
+### Neutral Colors
+
+Neutral colors are used for text, backgrounds, and borders.
+
+<ColorPalette>
+  <ColorItem
+    title="Neutral"
+    subtitle="Gray scale"
+    colors={{
+      50: tokens.color.neutral[50],
+      100: tokens.color.neutral[100],
+      200: tokens.color.neutral[200],
+      300: tokens.color.neutral[300],
+      400: tokens.color.neutral[400],
+      500: tokens.color.neutral[500],
+      600: tokens.color.neutral[600],
+      700: tokens.color.neutral[700],
+      800: tokens.color.neutral[800],
+      900: tokens.color.neutral[900],
+    }}
+  />
+</ColorPalette>
+
+**Usage Guidelines**:
+- Use `neutral-900` for primary text
+- Use `neutral-600` for secondary text
+- Use `neutral-200` for borders
+- Use `neutral-50` for subtle backgrounds
+
+### Semantic Colors
+
+<ColorPalette>
+  <ColorItem
+    title="Success"
+    subtitle="Positive actions"
+    colors={{ 
+      light: tokens.color.semantic.success.light,
+      DEFAULT: tokens.color.semantic.success.DEFAULT,
+      dark: tokens.color.semantic.success.dark
+    }}
+  />
+  <ColorItem
+    title="Warning"
+    subtitle="Caution states"
+    colors={{ 
+      light: tokens.color.semantic.warning.light,
+      DEFAULT: tokens.color.semantic.warning.DEFAULT,
+      dark: tokens.color.semantic.warning.dark
+    }}
+  />
+  <ColorItem
+    title="Error"
+    subtitle="Error states"
+    colors={{ 
+      light: tokens.color.semantic.error.light,
+      DEFAULT: tokens.color.semantic.error.DEFAULT,
+      dark: tokens.color.semantic.error.dark
+    }}
+  />
+  <ColorItem
+    title="Info"
+    subtitle="Informational"
+    colors={{ 
+      light: tokens.color.semantic.info.light,
+      DEFAULT: tokens.color.semantic.info.DEFAULT,
+      dark: tokens.color.semantic.info.dark
+    }}
+  />
+</ColorPalette>
+
+---
+
+## 📏 Spacing Scale
+
+Consistent spacing creates visual rhythm and hierarchy.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px', marginTop: '24px' }}>
+  {Object.entries(tokens.spacing).map(([key, value]) => (
+    <div key={key} style={{ padding: '16px', background: '#f3f4f6', borderRadius: '8px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+        <div style={{ width: value, height: '24px', background: '#6366f1', borderRadius: '4px' }}></div>
+      </div>
+      <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px' }}>{key}</div>
+      <div style={{ fontSize: '12px', color: '#6b7280' }}>{value}</div>
+    </div>
+  ))}
+</div>
+
+**Usage**:
+- Use for padding, margin, gap
+- Follow the scale for consistency
+- Available in Tailwind as `p-{key}`, `m-{key}`, `gap-{key}`
+
+---
+
+## 🔤 Typography
+
+<Typeset
+  fontFamily={tokens.typography.fontFamily.sans}
+  fontSizes={[
+    `${tokens.typography.fontSize.xs}`,
+    `${tokens.typography.fontSize.sm}`,
+    `${tokens.typography.fontSize.base}`,
+    `${tokens.typography.fontSize.lg}`,
+    `${tokens.typography.fontSize.xl}`,
+    `${tokens.typography.fontSize['2xl']}`,
+    `${tokens.typography.fontSize['3xl']}`,
+    `${tokens.typography.fontSize['4xl']}`,
+  ]}
+  fontWeight={tokens.typography.fontWeight.normal}
+  sampleText="The quick brown fox jumps over the lazy dog"
+/>
+
+### Font Families
+
+- **Sans**: `{tokens.typography.fontFamily.sans}` - Default for UI
+- **Serif**: `{tokens.typography.fontFamily.serif}` - For editorial content
+- **Mono**: `{tokens.typography.fontFamily.mono}` - For code
+
+### Font Weights
+
+<div style={{ display: 'grid', gap: '8px', marginTop: '16px' }}>
+  {Object.entries(tokens.typography.fontWeight).map(([key, value]) => (
+    <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <span style={{ fontWeight: value, fontSize: '24px', width: '200px' }}>
+        {key.charAt(0).toUpperCase() + key.slice(1)}
+      </span>
+      <span style={{ color: '#6b7280', fontSize: '14px' }}>{value}</span>
+    </div>
+  ))}
+</div>
+
+---
+
+## 📐 Border Radius
+
+Consistent corner radius for cards, buttons, and containers.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '16px', marginTop: '24px' }}>
+  {Object.entries(tokens.borderRadius).map(([key, value]) => (
+    <div key={key} style={{ padding: '16px', background: '#f3f4f6', borderRadius: '8px', textAlign: 'center' }}>
+      <div style={{ 
+        width: '80px', 
+        height: '80px', 
+        background: '#6366f1', 
+        borderRadius: value,
+        margin: '0 auto 12px'
+      }}></div>
+      <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px' }}>{key}</div>
+      <div style={{ fontSize: '12px', color: '#6b7280' }}>{value}</div>
+    </div>
+  ))}
+</div>
+
+---
+
+## 🎭 Shadows
+
+Elevation system for creating depth and hierarchy.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '24px', marginTop: '24px' }}>
+  {Object.entries(tokens.boxShadow).map(([key, value]) => (
+    <div key={key} style={{ padding: '16px', background: 'white', borderRadius: '8px', textAlign: 'center' }}>
+      <div style={{ 
+        width: '100%', 
+        height: '80px', 
+        background: 'white', 
+        borderRadius: '8px',
+        boxShadow: value,
+        marginBottom: '12px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: '#6b7280'
+      }}>
+        Preview
+      </div>
+      <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px' }}>{key}</div>
+      <div style={{ fontSize: '11px', color: '#6b7280', wordBreak: 'break-all' }}>{value}</div>
+    </div>
+  ))}
+</div>
+
+---
+
+## 📦 Using Design Tokens
+
+### In Components
+
+```typescript
+import { tokens } from '@/design/tokens'
+
+// Use in JavaScript
+const bgColor = tokens.color.primary[600]
+const spacing = tokens.spacing[4]
+```
+
+### In Tailwind
+
+Design tokens are automatically available in Tailwind via the config:
+
+```vue
+<!-- Use directly in classes -->
+<div class="bg-primary-600 text-white p-4 rounded-lg shadow-md">
+  Content
+</div>
+```
+
+### In CSS Variables
+
+```css
+:root {
+  --color-primary: rgb(99, 102, 241);
+  --spacing-4: 1rem;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+```
+
+---
+
+## 🔄 Token Categories
+
+Our design token system is organized into the following categories:
+
+1. **Color**: Primary, neutral, and semantic colors
+2. **Spacing**: Consistent spacing scale (0-96)
+3. **Typography**: Font families, sizes, weights, line heights
+4. **Border Radius**: Corner radius values
+5. **Box Shadow**: Elevation and depth
+6. **Breakpoints**: Responsive design breakpoints
+
+---
+
+## 📝 Best Practices
+
+### DO ✅
+- Use design tokens instead of hard-coded values
+- Reference tokens from `@/design/tokens`
+- Use Tailwind classes that map to tokens
+- Follow the spacing scale for margins and padding
+- Use semantic color names for meaning
+
+### DON'T ❌
+- Hard-code color values like `#6366f1`
+- Use arbitrary spacing values like `margin: 17px`
+- Create custom shadows outside the system
+- Use inconsistent font weights
+- Mix token systems
+
+---
+
+## 🎯 Accessibility
+
+Our color tokens are designed with accessibility in mind:
+
+- **WCAG AA Compliant**: Primary text colors meet contrast requirements
+- **Semantic Colors**: Use appropriate colors for meaning (success = green, error = red)
+- **Focus States**: All interactive elements have visible focus indicators
+- **Color Blindness**: Don't rely solely on color to convey information
+
+---
+
+## 🔗 Related
+
+- [Button Component](../?path=/docs/design-system-button--docs)
+- [Heading Component](../?path=/docs/design-system-heading--docs)
+- [Color System Documentation](../?path=/docs/design-system-design-tokens-colors--docs)
+- [Typography Documentation](../?path=/docs/design-system-design-tokens-typography--docs)
+

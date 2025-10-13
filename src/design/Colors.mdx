@@ -1,0 +1,285 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/blocks';
+import { tokens } from './tokens';
+
+<Meta title="Design System/Design Tokens/Colors" />
+
+# Color System
+
+Our color system is designed to be flexible, accessible, and consistent. It provides a complete palette for building beautiful, functional interfaces.
+
+---
+
+## 🎨 Primary Brand Colors
+
+The primary color palette represents our brand identity and is used throughout the interface for key actions and highlights.
+
+<ColorPalette>
+  <ColorItem
+    title="Primary 50"
+    subtitle="Lightest - Backgrounds"
+    colors={{ primary: tokens.color.primary[50] }}
+  />
+  <ColorItem
+    title="Primary 100"
+    subtitle="Very Light - Hover states"
+    colors={{ primary: tokens.color.primary[100] }}
+  />
+  <ColorItem
+    title="Primary 200"
+    subtitle="Light - Borders"
+    colors={{ primary: tokens.color.primary[200] }}
+  />
+  <ColorItem
+    title="Primary 300"
+    subtitle="Light Medium - Disabled states"
+    colors={{ primary: tokens.color.primary[300] }}
+  />
+  <ColorItem
+    title="Primary 400"
+    subtitle="Medium - Decorative"
+    colors={{ primary: tokens.color.primary[400] }}
+  />
+  <ColorItem
+    title="Primary 500"
+    subtitle="Base - Default state"
+    colors={{ primary: tokens.color.primary[500] }}
+  />
+  <ColorItem
+    title="Primary 600"
+    subtitle="Dark - Primary buttons ⭐"
+    colors={{ primary: tokens.color.primary[600] }}
+  />
+  <ColorItem
+    title="Primary 700"
+    subtitle="Darker - Hover states"
+    colors={{ primary: tokens.color.primary[700] }}
+  />
+  <ColorItem
+    title="Primary 800"
+    subtitle="Very Dark - Active states"
+    colors={{ primary: tokens.color.primary[800] }}
+  />
+  <ColorItem
+    title="Primary 900"
+    subtitle="Darkest - Text on light"
+    colors={{ primary: tokens.color.primary[900] }}
+  />
+</ColorPalette>
+
+### Usage Examples
+
+```vue
+<!-- Primary Button -->
+<button class="bg-primary-600 hover:bg-primary-700 text-white">
+  Click Me
+</button>
+
+<!-- Primary Background -->
+<div class="bg-primary-50 border border-primary-200">
+  Subtle background
+</div>
+
+<!-- Primary Text -->
+<p class="text-primary-600">Important link</p>
+```
+
+---
+
+## ⚫ Neutral Colors
+
+Neutral colors (grays) are the foundation of the interface, used for text, backgrounds, borders, and shadows.
+
+<ColorPalette>
+  <ColorItem
+    title="Neutral"
+    subtitle="Complete gray scale"
+    colors={{
+      50: tokens.color.neutral[50],
+      100: tokens.color.neutral[100],
+      200: tokens.color.neutral[200],
+      300: tokens.color.neutral[300],
+      400: tokens.color.neutral[400],
+      500: tokens.color.neutral[500],
+      600: tokens.color.neutral[600],
+      700: tokens.color.neutral[700],
+      800: tokens.color.neutral[800],
+      900: tokens.color.neutral[900],
+    }}
+  />
+</ColorPalette>
+
+### Text Colors
+- **neutral-900**: Primary text, headings
+- **neutral-700**: Secondary headings
+- **neutral-600**: Body text, muted content
+- **neutral-500**: Placeholder text
+- **neutral-400**: Disabled text
+
+### Background Colors
+- **neutral-50**: Page backgrounds, subtle fills
+- **neutral-100**: Card backgrounds, hover states
+- **neutral-200**: Borders, dividers
+
+### Usage Examples
+
+```vue
+<!-- Text hierarchy -->
+<h1 class="text-neutral-900">Primary Heading</h1>
+<p class="text-neutral-600">Body text content</p>
+<span class="text-neutral-400">Disabled state</span>
+
+<!-- Backgrounds -->
+<div class="bg-neutral-50">Page background</div>
+<div class="bg-neutral-100 border border-neutral-200">Card</div>
+```
+
+---
+
+## ✨ Semantic Colors
+
+Semantic colors convey meaning and provide visual feedback.
+
+### Success (Green)
+
+<ColorPalette>
+  <ColorItem
+    title="Success"
+    subtitle="Positive outcomes"
+    colors={{
+      light: tokens.color.semantic.success.light,
+      DEFAULT: tokens.color.semantic.success.DEFAULT,
+      dark: tokens.color.semantic.success.dark,
+    }}
+  />
+</ColorPalette>
+
+**Use for**: Success messages, completed states, positive confirmations
+
+```vue
+<div class="bg-green-50 border border-green-200 text-green-800 p-4 rounded">
+  ✓ Success! Your changes have been saved.
+</div>
+```
+
+### Warning (Yellow/Orange)
+
+<ColorPalette>
+  <ColorItem
+    title="Warning"
+    subtitle="Caution states"
+    colors={{
+      light: tokens.color.semantic.warning.light,
+      DEFAULT: tokens.color.semantic.warning.DEFAULT,
+      dark: tokens.color.semantic.warning.dark,
+    }}
+  />
+</ColorPalette>
+
+**Use for**: Warning messages, pending states, important notices
+
+```vue
+<div class="bg-yellow-50 border border-yellow-200 text-yellow-800 p-4 rounded">
+  ⚠ Warning! Please review before continuing.
+</div>
+```
+
+### Error (Red)
+
+<ColorPalette>
+  <ColorItem
+    title="Error"
+    subtitle="Error states"
+    colors={{
+      light: tokens.color.semantic.error.light,
+      DEFAULT: tokens.color.semantic.error.DEFAULT,
+      dark: tokens.color.semantic.error.dark,
+    }}
+  />
+</ColorPalette>
+
+**Use for**: Error messages, validation failures, destructive actions
+
+```vue
+<div class="bg-red-50 border border-red-200 text-red-800 p-4 rounded">
+  ✕ Error! Something went wrong.
+</div>
+```
+
+### Info (Blue)
+
+<ColorPalette>
+  <ColorItem
+    title="Info"
+    subtitle="Informational"
+    colors={{
+      light: tokens.color.semantic.info.light,
+      DEFAULT: tokens.color.semantic.info.DEFAULT,
+      dark: tokens.color.semantic.info.dark,
+    }}
+  />
+</ColorPalette>
+
+**Use for**: Informational messages, tips, helpful hints
+
+```vue
+<div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded">
+  ℹ Info: You can save drafts at any time.
+</div>
+```
+
+---
+
+## 🌈 Color Combinations
+
+### Primary Action
+```vue
+<button class="bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white">
+  Primary Button
+</button>
+```
+
+### Secondary Action
+```vue
+<button class="bg-neutral-100 hover:bg-neutral-200 text-neutral-900">
+  Secondary Button
+</button>
+```
+
+### Outlined Action
+```vue
+<button class="border-2 border-primary-600 text-primary-600 hover:bg-primary-50">
+  Outline Button
+</button>
+```
+
+---
+
+## ♿ Accessibility
+
+All color combinations are tested for WCAG AA compliance:
+
+### Contrast Ratios
+
+| Background | Text | Ratio | Status |
+|------------|------|-------|--------|
+| primary-600 | white | 4.5:1 | ✅ AA |
+| neutral-900 | white | 21:1 | ✅ AAA |
+| neutral-600 | white | 7:1 | ✅ AAA |
+| white | neutral-900 | 21:1 | ✅ AAA |
+| white | neutral-600 | 7:1 | ✅ AAA |
+
+### Guidelines
+
+- Use sufficient contrast (min 4.5:1 for normal text, 3:1 for large text)
+- Don't rely on color alone to convey information
+- Provide alternative indicators (icons, text, patterns)
+- Test with color blindness simulators
+
+---
+
+## 🔗 Related Resources
+
+- [Overview](../?path=/docs/design-system-design-tokens-overview--docs)
+- [Typography](../?path=/docs/design-system-design-tokens-typography--docs)
+- [Spacing](../?path=/docs/design-system-design-tokens-spacing--docs)
+

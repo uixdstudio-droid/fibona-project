@@ -1,0 +1,485 @@
+import { Meta, Typeset } from '@storybook/blocks';
+import { tokens } from './tokens';
+
+<Meta title="Design System/Design Tokens/Typography" />
+
+# Typography System
+
+Our typography system ensures consistent, accessible, and beautiful text across all interfaces.
+
+---
+
+## 🔤 Font Families
+
+### Sans Serif (Default)
+
+The primary typeface for all UI elements, body text, and headings.
+
+**Font Stack**: `{tokens.typography.fontFamily.sans}`
+
+<Typeset
+  fontFamily={tokens.typography.fontFamily.sans}
+  fontSizes={[
+    '12px',
+    '14px',
+    '16px',
+    '20px',
+    '24px',
+    '32px',
+    '48px',
+  ]}
+  fontWeight={400}
+  sampleText="The quick brown fox jumps over the lazy dog"
+/>
+
+**Usage**:
+- UI components (buttons, forms, cards)
+- Body text and paragraphs
+- Headings and titles
+- Navigation and menus
+
+```css
+font-family: ${tokens.typography.fontFamily.sans};
+```
+
+### Serif
+
+Reserved for editorial content and special typography treatments.
+
+**Font Stack**: `{tokens.typography.fontFamily.serif}`
+
+<Typeset
+  fontFamily={tokens.typography.fontFamily.serif}
+  fontSizes={[
+    '16px',
+    '20px',
+    '24px',
+    '32px',
+    '40px',
+  ]}
+  fontWeight={400}
+  sampleText="The quick brown fox jumps over the lazy dog"
+/>
+
+**Usage**:
+- Long-form articles
+- Blog posts
+- Editorial content
+- Quotes and testimonials
+
+```css
+font-family: ${tokens.typography.fontFamily.serif};
+```
+
+### Monospace
+
+For code snippets, technical data, and tabular information.
+
+**Font Stack**: `{tokens.typography.fontFamily.mono}`
+
+<Typeset
+  fontFamily={tokens.typography.fontFamily.mono}
+  fontSizes={[
+    '12px',
+    '14px',
+    '16px',
+  ]}
+  fontWeight={400}
+  sampleText="const hello = 'world'; // Code example"
+/>
+
+**Usage**:
+- Code blocks
+- Terminal output
+- Technical specifications
+- Tabular data
+
+```css
+font-family: ${tokens.typography.fontFamily.mono};
+```
+
+---
+
+## 📏 Font Sizes
+
+Our type scale provides a harmonious progression of sizes.
+
+<div style={{ marginTop: '32px' }}>
+  {Object.entries(tokens.typography.fontSize).map(([key, value]) => (
+    <div key={key} style={{ 
+      marginBottom: '24px', 
+      paddingBottom: '24px', 
+      borderBottom: '1px solid #e5e7eb' 
+    }}>
+      <div style={{ 
+        fontSize: value, 
+        fontWeight: 600, 
+        marginBottom: '8px',
+        lineHeight: 1.2
+      }}>
+        The quick brown fox jumps over the lazy dog
+      </div>
+      <div style={{ 
+        fontSize: '14px', 
+        color: '#6b7280',
+        fontFamily: 'monospace'
+      }}>
+        {key}: {value}
+      </div>
+    </div>
+  ))}
+</div>
+
+### Usage in Tailwind
+
+```vue
+<p class="text-xs">Extra small text</p>
+<p class="text-sm">Small text</p>
+<p class="text-base">Base text (default)</p>
+<p class="text-lg">Large text</p>
+<p class="text-xl">Extra large text</p>
+<p class="text-2xl">2XL text</p>
+<p class="text-3xl">3XL text</p>
+<p class="text-4xl">4XL text</p>
+```
+
+---
+
+## ⚖️ Font Weights
+
+Different weights create visual hierarchy and emphasis.
+
+<div style={{ marginTop: '32px', display: 'grid', gap: '16px' }}>
+  {Object.entries(tokens.typography.fontWeight).map(([key, value]) => (
+    <div key={key} style={{ 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'space-between',
+      padding: '16px',
+      background: '#f9fafb',
+      borderRadius: '8px'
+    }}>
+      <span style={{ 
+        fontWeight: value, 
+        fontSize: '24px',
+        width: '60%'
+      }}>
+        {key.charAt(0).toUpperCase() + key.slice(1)} Weight Text Sample
+      </span>
+      <div style={{ 
+        fontSize: '14px', 
+        color: '#6b7280',
+        fontFamily: 'monospace',
+        textAlign: 'right'
+      }}>
+        <div>font-{key}</div>
+        <div>{value}</div>
+      </div>
+    </div>
+  ))}
+</div>
+
+### Usage Guidelines
+
+- **Normal (400)**: Body text, paragraphs
+- **Medium (500)**: Slightly emphasized text
+- **Semibold (600)**: Subheadings, labels
+- **Bold (700)**: Headings, important text
+- **Extrabold (800)**: Hero headings, display text
+
+```vue
+<p class="font-normal">Normal weight text</p>
+<p class="font-medium">Medium weight text</p>
+<p class="font-semibold">Semibold weight text</p>
+<p class="font-bold">Bold weight text</p>
+<p class="font-extrabold">Extrabold weight text</p>
+```
+
+---
+
+## 📐 Line Heights
+
+Line height affects readability and vertical rhythm.
+
+<div style={{ marginTop: '32px', display: 'grid', gap: '24px' }}>
+  {Object.entries(tokens.typography.lineHeight).map(([key, value]) => (
+    <div key={key} style={{ 
+      padding: '16px',
+      background: '#f9fafb',
+      borderRadius: '8px'
+    }}>
+      <div style={{ 
+        marginBottom: '12px',
+        fontSize: '14px',
+        fontWeight: 600,
+        color: '#374151'
+      }}>
+        {key} ({value})
+      </div>
+      <div style={{ 
+        lineHeight: value,
+        fontSize: '16px',
+        background: 'white',
+        padding: '12px',
+        borderRadius: '4px',
+        border: '1px solid #e5e7eb'
+      }}>
+        The quick brown fox jumps over the lazy dog. This line demonstrates the {key} line height setting with value {value}. Notice how the spacing between lines affects readability.
+      </div>
+    </div>
+  ))}
+</div>
+
+### Usage Guidelines
+
+- **tight (1.25)**: Large headings, display text
+- **snug (1.375)**: Headings
+- **normal (1.5)**: Default text
+- **relaxed (1.625)**: Body text, paragraphs
+- **loose (2)**: Spacious layouts
+
+```vue
+<h1 class="leading-tight">Tight line height</h1>
+<h2 class="leading-snug">Snug line height</h2>
+<p class="leading-normal">Normal line height</p>
+<p class="leading-relaxed">Relaxed line height (recommended for body)</p>
+<p class="leading-loose">Loose line height</p>
+```
+
+---
+
+## 📝 Typography Scale Examples
+
+### Headings
+
+<div style={{ marginTop: '24px', display: 'grid', gap: '16px' }}>
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize['4xl'], fontWeight: tokens.typography.fontWeight.extrabold, lineHeight: tokens.typography.lineHeight.tight }}>
+      Display 1 (text-4xl font-extrabold)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Hero sections, landing pages
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize['3xl'], fontWeight: tokens.typography.fontWeight.bold, lineHeight: tokens.typography.lineHeight.tight }}>
+      Heading 1 (text-3xl font-bold)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Page titles, main headings
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize['2xl'], fontWeight: tokens.typography.fontWeight.bold, lineHeight: tokens.typography.lineHeight.snug }}>
+      Heading 2 (text-2xl font-bold)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Section headings
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize.xl, fontWeight: tokens.typography.fontWeight.semibold, lineHeight: tokens.typography.lineHeight.snug }}>
+      Heading 3 (text-xl font-semibold)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Subsection headings
+    </div>
+  </div>
+</div>
+
+### Body Text
+
+<div style={{ marginTop: '24px', display: 'grid', gap: '16px' }}>
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize.lg, lineHeight: tokens.typography.lineHeight.relaxed }}>
+      Lead paragraph (text-lg leading-relaxed)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Introductory text, summaries
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize.base, lineHeight: tokens.typography.lineHeight.relaxed }}>
+      Body text (text-base leading-relaxed)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Standard paragraph text
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize.sm, lineHeight: tokens.typography.lineHeight.normal }}>
+      Small text (text-sm leading-normal)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Captions, helper text
+    </div>
+  </div>
+  
+  <div>
+    <div style={{ fontSize: tokens.typography.fontSize.xs, lineHeight: tokens.typography.lineHeight.normal, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+      Overline text (text-xs uppercase tracking-wide)
+    </div>
+    <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '4px' }}>
+      Labels, metadata
+    </div>
+  </div>
+</div>
+
+---
+
+## 🎨 Complete Type Specimen
+
+<div style={{ marginTop: '32px', padding: '32px', background: 'white', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
+  <h1 style={{ 
+    fontSize: tokens.typography.fontSize['4xl'], 
+    fontWeight: tokens.typography.fontWeight.extrabold,
+    lineHeight: tokens.typography.lineHeight.tight,
+    marginBottom: '16px'
+  }}>
+    Typography in Action
+  </h1>
+  
+  <p style={{ 
+    fontSize: tokens.typography.fontSize.lg,
+    lineHeight: tokens.typography.lineHeight.relaxed,
+    color: tokens.color.neutral[600],
+    marginBottom: '24px'
+  }}>
+    This is a lead paragraph that introduces the content. It's slightly larger than body text to draw attention and provide context.
+  </p>
+  
+  <h2 style={{ 
+    fontSize: tokens.typography.fontSize['2xl'],
+    fontWeight: tokens.typography.fontWeight.bold,
+    lineHeight: tokens.typography.lineHeight.snug,
+    marginBottom: '12px',
+    marginTop: '24px'
+  }}>
+    Section Heading
+  </h2>
+  
+  <p style={{ 
+    fontSize: tokens.typography.fontSize.base,
+    lineHeight: tokens.typography.lineHeight.relaxed,
+    color: tokens.color.neutral[700],
+    marginBottom: '16px'
+  }}>
+    Standard body text with comfortable line height. This is the default size for most content. The relaxed line height (1.625) ensures excellent readability for longer passages of text.
+  </p>
+  
+  <p style={{ 
+    fontSize: tokens.typography.fontSize.base,
+    lineHeight: tokens.typography.lineHeight.relaxed,
+    color: tokens.color.neutral[700],
+    marginBottom: '16px'
+  }}>
+    Multiple paragraphs maintain consistent spacing and rhythm. This creates a pleasant reading experience and helps guide the reader through the content naturally.
+  </p>
+  
+  <p style={{ 
+    fontSize: tokens.typography.fontSize.sm,
+    lineHeight: tokens.typography.lineHeight.normal,
+    color: tokens.color.neutral[500],
+    marginTop: '24px'
+  }}>
+    Caption or helper text provides additional context without overwhelming the main content.
+  </p>
+</div>
+
+---
+
+## 📱 Responsive Typography
+
+### Mobile First Approach
+
+Start with mobile sizes and scale up for larger screens:
+
+```vue
+<!-- Responsive heading -->
+<h1 class="text-2xl md:text-3xl lg:text-4xl font-bold">
+  Responsive Heading
+</h1>
+
+<!-- Responsive body text -->
+<p class="text-sm md:text-base lg:text-lg">
+  Responsive paragraph text
+</p>
+```
+
+### Common Patterns
+
+**Hero Heading**:
+```vue
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+  Transform Your Business
+</h1>
+```
+
+**Section Heading**:
+```vue
+<h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-snug">
+  Our Services
+</h2>
+```
+
+**Lead Paragraph**:
+```vue
+<p class="text-lg md:text-xl leading-relaxed text-gray-600">
+  Introductory text that sets the stage for the content below.
+</p>
+```
+
+---
+
+## 🎯 Best Practices
+
+### DO ✅
+
+- Use the type scale consistently
+- Maintain visual hierarchy
+- Use appropriate line heights for text size
+- Test readability at all breakpoints
+- Use semantic HTML tags (h1, h2, p)
+
+### DON'T ❌
+
+- Create arbitrary font sizes (stick to the scale)
+- Use too many font weights in one design
+- Set line height too tight for body text
+- Use small text for critical information
+- Ignore responsive sizing
+
+---
+
+## ♿ Accessibility
+
+### Font Size Guidelines
+
+- **Minimum**: Never use text smaller than 12px
+- **Body text**: 16px (1rem) minimum for comfortable reading
+- **Touch targets**: Labels should be at least 14px
+- **Contrast**: Ensure sufficient contrast with background
+
+### Line Length
+
+Optimal line length for readability:
+- **Body text**: 50-75 characters per line
+- **Narrow layouts**: 45-65 characters
+- **Wide layouts**: Maximum 90 characters
+
+Use our `maxWidth` prop on Text components to enforce optimal line length.
+
+---
+
+## 🔗 Related Components
+
+- [Heading Component](../?path=/docs/design-system-heading--docs)
+- [Text Component](../?path=/docs/design-system-text--docs)
+- [Design Tokens Overview](../?path=/docs/design-system-design-tokens-overview--docs)
+- [Colors](../?path=/docs/design-system-design-tokens-colors--docs)
+

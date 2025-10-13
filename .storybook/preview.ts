@@ -1,10 +1,37 @@
 import type { Preview } from '@storybook/vue3-vite'
+import { setup } from '@storybook/vue3'
+import { createPinia } from 'pinia'
+import { createI18n } from 'vue-i18n'
 
 // Import global styles
 import '../src/assets/main.css'
 
 // Import design tokens
 import { tokens } from '../src/design/tokens'
+
+// Import locale messages
+import enMessages from '../src/locales/en/index'
+import faMessages from '../src/locales/fa/index'
+
+// Setup Pinia store
+const pinia = createPinia()
+
+// Setup i18n with full translations
+const i18n = createI18n({
+  legacy: false,
+  locale: 'en',
+  fallbackLocale: 'en',
+  messages: {
+    en: enMessages,
+    fa: faMessages
+  }
+})
+
+// Apply to all stories
+setup((app) => {
+  app.use(pinia)
+  app.use(i18n)
+})
 
 const preview: Preview = {
   parameters: {
@@ -50,6 +77,18 @@ const preview: Preview = {
     },
     // Actions configuration
     actions: { argTypesRegex: '^on[A-Z].*' },
+    // A11y configuration
+    a11y: {
+      config: {
+        rules: [
+          {
+            // Allow color contrast to be flexible for design tokens
+            id: 'color-contrast',
+            enabled: true,
+          },
+        ],
+      },
+    },
   },
   globalTypes: {
     // Add locale switcher toolbar
@@ -81,6 +120,27 @@ const preview: Preview = {
       },
     },
   },
+  // Add decorator to sync locale/direction changes
+  decorators: [
+    (story, context) => {
+      const locale = context.globals.locale || 'en'
+      const direction = context.globals.direction || 'ltr'
+      
+      // Update i18n locale
+      i18n.global.locale.value = locale
+      
+      // Update HTML attributes
+      if (typeof document !== 'undefined') {
+        document.documentElement.setAttribute('lang', locale)
+        document.documentElement.setAttribute('dir', direction)
+      }
+      
+      return {
+        components: { story },
+        template: '<story />',
+      }
+    },
+  ],
 };
 
 export default preview;
