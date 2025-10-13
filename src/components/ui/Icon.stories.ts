@@ -42,6 +42,7 @@ Use Tailwind classes to customize size, color, and spacing:
 }
 
 export default meta
+
 type Story = StoryObj<typeof meta>
 
 // Basic examples

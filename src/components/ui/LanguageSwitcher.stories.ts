@@ -37,6 +37,7 @@ Typically placed in the header or navigation area. Automatically handles:
 }
 
 export default meta
+
 type Story = StoryObj<typeof meta>
 
 // Default state
