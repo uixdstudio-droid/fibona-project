@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const meta: Meta<typeof LanguageSwitcher> = {
@@ -168,12 +168,18 @@ export const InFooter: Story = {
       </footer>
     `
   }),
+
   parameters: {
-    backgrounds: { default: 'Dark' },
     docs: {
       description: {
         story: 'Language switcher in a footer layout.'
       }
+    }
+  },
+
+  globals: {
+    backgrounds: {
+      value: "dark"
     }
   }
 }

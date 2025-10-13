@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3'
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import Button from './Button.vue'
 
 const meta: Meta<typeof Button> = {
@@ -102,8 +102,10 @@ export const Dark: Story = {
     variant: 'dark',
     size: 'md',
   },
-  parameters: {
-    backgrounds: { default: 'light' },
+  globals: {
+    backgrounds: {
+      value: "light"
+    }
   },
 }
 

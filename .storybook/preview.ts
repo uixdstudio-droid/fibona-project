@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/vue3-vite'
-import { setup } from '@storybook/vue3'
 import { createPinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
+import type { App } from 'vue'
 
 // Import global styles
 import '../src/assets/main.css'
@@ -13,10 +13,10 @@ import { tokens } from '../src/design/tokens'
 import enMessages from '../src/locales/en/index'
 import faMessages from '../src/locales/fa/index'
 
-// Setup Pinia store
+// Create Pinia store instance
 const pinia = createPinia()
 
-// Setup i18n with full translations
+// Create i18n instance with full translations
 const i18n = createI18n({
   legacy: false,
   locale: 'en',
@@ -27,28 +27,21 @@ const i18n = createI18n({
   }
 })
 
-// Apply to all stories
-setup((app) => {
-  app.use(pinia)
-  app.use(i18n)
-})
-
 const preview: Preview = {
   parameters: {
     // Background colors from design tokens
     backgrounds: {
-      default: 'light',
-      values: [
-        { name: 'Light', value: '#ffffff' },
-        { name: 'Neutral 50', value: tokens.color.neutral[50] },
-        { name: 'Neutral 100', value: tokens.color.neutral[100] },
-        { name: 'Primary 50', value: tokens.color.primary[50] },
-        { name: 'Dark', value: tokens.color.neutral[900] },
-      ],
+      options: {
+        light: { name: 'Light', value: '#ffffff' },
+        neutral_50: { name: 'Neutral 50', value: tokens.color.neutral[50] },
+        neutral_100: { name: 'Neutral 100', value: tokens.color.neutral[100] },
+        primary_50: { name: 'Primary 50', value: tokens.color.primary[50] },
+        dark: { name: 'Dark', value: tokens.color.neutral[900] }
+      }
     },
     // Viewport presets
     viewport: {
-      viewports: {
+      options: {
         mobile: {
           name: 'Mobile',
           styles: { width: '375px', height: '667px' },
@@ -90,6 +83,7 @@ const preview: Preview = {
       },
     },
   },
+
   globalTypes: {
     // Add locale switcher toolbar
     locale: {
@@ -120,7 +114,8 @@ const preview: Preview = {
       },
     },
   },
-  // Add decorator to sync locale/direction changes
+
+  // Add decorator to install plugins and sync locale/direction changes
   decorators: [
     (story, context) => {
       const locale = context.globals.locale || 'en'
@@ -137,10 +132,30 @@ const preview: Preview = {
 
       return {
         components: { story },
-        template: '<story />',
+        setup() {
+          // Plugins are available via app context
+          return {}
+        },
+        template: '<div :dir="direction"><story /></div>',
+        beforeCreate() {
+          // Install Pinia and i18n on the Vue app instance
+          const app = this.$.appContext.app as App
+          if (!app.config.globalProperties.$pinia) {
+            app.use(pinia)
+          }
+          if (!app.config.globalProperties.$i18n) {
+            app.use(i18n)
+          }
+        },
       }
     },
   ],
+
+  initialGlobals: {
+    backgrounds: {
+      value: 'light'
+    }
+  }
 };
 
 export default preview;
