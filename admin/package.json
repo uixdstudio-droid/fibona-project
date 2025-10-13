@@ -32,7 +32,7 @@
     "@tiptap/extension-strike": "^2.26.2",
     "@tiptap/extension-text": "^2.26.2",
     "@tiptap/extension-text-align": "^2.26.2",
-    "@tiptap/extension-text-style": "^2.26.2",
+    "@tiptap/extension-text-style": "^2.26.3",
     "@tiptap/extension-underline": "^2.26.2",
     "@tiptap/pm": "^2.26.2",
     "@tiptap/starter-kit": "^2.26.1",
