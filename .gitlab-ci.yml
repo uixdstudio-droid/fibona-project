@@ -10,7 +10,7 @@ stages:
 
 variables:
   PNPM_CACHE_FOLDER: .pnpm-store
-  NODE_VERSION: "20"
+  NODE_VERSION: "20.19"
   PYTHON_VERSION: "3.11"
 
 # Cache dependencies to speed up builds
@@ -170,6 +170,7 @@ test:frontend:e2e:
     - npm install -g pnpm
     - pnpm exec playwright install
   script:
+    - pnpm build-only
     - pnpm test:e2e
   artifacts:
     when: always

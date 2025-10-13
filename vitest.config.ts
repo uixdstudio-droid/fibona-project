@@ -18,5 +18,20 @@ export default defineConfig({
     environment: 'jsdom',
     exclude: [...configDefaults.exclude, 'e2e/**', 'tests/**', '**/e2e/**', '**/tests/**'],
     root: fileURLToPath(new URL('./', import.meta.url)),
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html', 'cobertura'],
+      reportsDirectory: './coverage',
+      exclude: [
+        'node_modules/',
+        'dist/',
+        'e2e/',
+        'tests/',
+        '**/*.d.ts',
+        '**/*.config.*',
+        '**/stories/**',
+        '**/__tests__/**'
+      ]
+    }
   },
 })
