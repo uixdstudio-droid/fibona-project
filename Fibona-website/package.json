@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "0.15.1",
-    "@playwright/test": "^1.54.1",
+    "@playwright/test": "^1.56.0",
     "@storybook/addon-docs": "^9.1.10",
     "@storybook/addon-onboarding": "^9.1.10",
     "@storybook/vue3-vite": "^9.1.10",
