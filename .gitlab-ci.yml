@@ -208,6 +208,22 @@ test:backend:
     - develop
     - merge_requests
 
+test:visual-regression:
+  stage: test
+  image: node:$NODE_VERSION
+  dependencies:
+    - install:frontend
+  before_script:
+    - npm install -g pnpm
+  script:
+    - pnpm chromatic --project-token=$CHROMATIC_PROJECT_TOKEN --exit-zero-on-changes
+  allow_failure: true  # Don't block pipeline on visual changes
+  only:
+    - main
+    - develop
+    - merge_requests
+  when: manual  # Run manually until project token is configured
+
 # ============================================================================
 # STAGE 4: BUILD
 # ============================================================================

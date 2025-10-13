@@ -125,16 +125,16 @@ const preview: Preview = {
     (story, context) => {
       const locale = context.globals.locale || 'en'
       const direction = context.globals.direction || 'ltr'
-      
+
       // Update i18n locale
       i18n.global.locale.value = locale
-      
+
       // Update HTML attributes
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('lang', locale)
         document.documentElement.setAttribute('dir', direction)
       }
-      
+
       return {
         components: { story },
         template: '<story />',
