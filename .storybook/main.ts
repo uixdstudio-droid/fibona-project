@@ -1,17 +1,23 @@
 import type { StorybookConfig } from '@storybook/vue3-vite';
 
 const config: StorybookConfig = {
-  "stories": [
+  stories: [
     "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../src/components/ui/**/*.stories.@(ts|tsx)",
   ],
-  "addons": [
-    "@storybook/addon-docs",
-    "@storybook/addon-onboarding"
+  addons: [
+    "@storybook/addon-essentials",
+    "@storybook/addon-a11y",
+    "@storybook/addon-interactions",
   ],
-  "framework": {
-    "name": "@storybook/vue3-vite",
-    "options": {}
+  framework: {
+    name: "@storybook/vue3-vite",
+    options: {}
+  },
+  docs: {
+    autodocs: 'tag',
   }
 };
+
 export default config;
