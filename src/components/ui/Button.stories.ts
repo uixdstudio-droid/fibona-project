@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import Button from './Button.vue'
+import { useI18n } from 'vue-i18n'
+import { useCounterStore } from '../../stores/counter'
 
 const meta: Meta<typeof Button> = {
   title: 'Design System/Button',
@@ -205,6 +207,41 @@ export const CTAStack: Story = {
     docs: {
       description: {
         story: 'Common CTA pattern: primary action + secondary action'
+      }
+    }
+  }
+}
+
+// Test story to verify Pinia/i18n integration
+export const TestPiniaI18n: Story = {
+  render: () => ({
+    setup() {
+      // Test i18n
+      const { t } = useI18n()
+      
+      // Test Pinia (using the counter store from the app)
+      const counter = useCounterStore()
+      
+      return { t, counter }
+    },
+    template: `
+      <div class="p-4 space-y-4">
+        <Button @click="counter.increment" variant="primary">
+          {{ t('counter.count') }}: {{ counter.count }}
+        </Button>
+        <Button @click="counter.decrement" variant="outline">
+          Decrement
+        </Button>
+        <p class="text-sm text-gray-600">
+          If you see the counter and translations, Pinia/i18n are working!
+        </p>
+      </div>
+    `
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Test story to verify Pinia store access and i18n translations work in Storybook'
       }
     }
   }

@@ -133,8 +133,8 @@ const preview: Preview = {
       return {
         components: { story },
         setup() {
-          // Plugins are available via app context
-          return {}
+          // Return direction so template can access it
+          return { direction }
         },
         template: '<div :dir="direction"><story /></div>',
         beforeCreate() {

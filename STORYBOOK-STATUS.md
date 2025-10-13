@@ -100,22 +100,31 @@ Static build will be output to `storybook-static/`
 
 ### ✅ Fully Implemented
 - **Design Token Integration**: Complete token system with 4 MDX documentation pages
-- **Responsive Viewports**: Mobile (375px), Tablet (768px), Desktop (1280px), Wide (1920px)
 - **Global Styles**: Main CSS imported and applied to all stories
-- **Controls**: Expanded controls for all component props
-- **Actions**: Automatic action logging for events
-- **Autodocs**: Automatic documentation generation for all components
-- **Pinia Integration**: State management available in all stories
-- **i18n Integration**: Full EN/FA translations with live switching
+- **Autodocs**: Automatic documentation generation for all components (via @storybook/addon-docs)
+- **Pinia Integration**: State management configured in all stories (via decorator)
+- **i18n Integration**: Full EN/FA translations with live switching (configured via decorator)
 - **Locale Toolbar**: Functional language switcher (changes i18n locale)
 - **Direction Toolbar**: Functional LTR/RTL toggle (updates HTML dir attribute)
 - **Accessibility Testing**: a11y addon active on all 125 stories
 - **Visual Regression**: Chromatic configured (awaiting project token)
 
+### ❌ Not Currently Installed
+- **Controls Panel**: Interactive prop controls (requires @storybook/addon-essentials)
+- **Actions Panel**: Event logging and interaction tracking (requires @storybook/addon-essentials)
+- **Backgrounds Toolbar**: Background color switcher (requires @storybook/addon-essentials)
+- **Viewport Toolbar**: Responsive viewport testing (requires @storybook/addon-essentials)
+
 ### ⏳ Optional Enhancements
+- **Add Individual Addons**: Install specific addons (controls, actions, backgrounds, viewport) when needed
 - **Theme Switcher**: Light/Dark mode toggle (future)
 - **Interaction Testing**: Play functions for user flows (future)
 - **Chromatic Deployment**: Requires project token configuration
+
+### ❌ Decision: Essentials Not Added
+- **Reason**: Version conflicts between Essentials 8.6.14 and Storybook 9.1.10
+- **Alternative**: Install individual addons when specific features are needed
+- **Current State**: Documentation + A11y + Locale/RTL toolbars (sufficient for core use)
 
 ---
 
@@ -138,15 +147,15 @@ src/components/ui/
 ├── Card.vue             # Component
 ├── Card.stories.ts      # ✅ Stories
 ├── Text.vue             # Component
-├── Text.stories.ts      # ⏳ Pending
+├── Text.stories.ts      # ✅ Stories
 ├── Grid.vue             # Component
-├── Grid.stories.ts      # ⏳ Pending
+├── Grid.stories.ts      # ✅ Stories
 ├── Badge.vue            # Component
-├── Badge.stories.ts     # ⏳ Pending
+├── Badge.stories.ts     # ✅ Stories
 ├── Icon.vue             # Component
-├── Icon.stories.ts      # ⏳ Pending
+├── Icon.stories.ts      # ✅ Stories
 ├── LanguageSwitcher.vue # Component
-└── LanguageSwitcher.stories.ts # ⏳ Pending
+└── LanguageSwitcher.stories.ts # ✅ Stories
 ```
 
 ---

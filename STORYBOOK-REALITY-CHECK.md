@@ -205,11 +205,14 @@ addons: [
 ### Addons Installed & Configured
 ```typescript
 addons: [
-  "@storybook/addon-essentials",   // Controls, docs, actions, etc.
   "@storybook/addon-a11y",         // Accessibility testing
-  "@storybook/addon-interactions", // Interaction testing (not used yet)
+  "@storybook/addon-docs",         // Documentation generation
 ]
 ```
+
+### Addons NOT Installed (Removed by Automigrations)
+- `@storybook/addon-essentials` - Controls, actions, backgrounds, viewport toolbars
+- `@storybook/addon-interactions` - Interaction testing
 
 ### Preview Configuration
 - Global CSS imported ✅

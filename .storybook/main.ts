@@ -6,7 +6,10 @@ const config: StorybookConfig = {
     "../src/design/**/*.mdx",
   ],
 
-  addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
+  addons: [
+    "@storybook/addon-a11y",
+    "@storybook/addon-docs"
+  ],
 
   framework: {
     name: "@storybook/vue3-vite",
