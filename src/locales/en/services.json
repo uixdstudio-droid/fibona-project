@@ -191,5 +191,10 @@
     "related": {
       "title": "Related Services"
     }
+  },
+  "empty": {
+    "title": "No Services Found",
+    "description": "There are currently no services available. Please check back later.",
+    "contact_cta": "Contact Us"
   }
 }

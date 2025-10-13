@@ -100,8 +100,22 @@
   },
   "contact": {
     "title": "Ready To Build Sustainable Growth?",
-    "subtitle": "Let’s align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
+    "subtitle": "Let's align on your revenue goals and uncover the quick wins that can start compounding this quarter.",
     "primary_cta": "Book A Strategy Call",
     "secondary_cta": "Download Capability Deck"
+  },
+  "awards": {
+    "iranRetail2024": {
+      "year": "2024",
+      "category": "Best Digital Solution",
+      "status": "Winner",
+      "persianText": "Iran Retail Award"
+    },
+    "iranRetail2025": {
+      "year": "2025",
+      "category": "E-Commerce Innovation",
+      "status": "Nominee",
+      "persianText": "Iran Retail Award"
+    }
   }
 }

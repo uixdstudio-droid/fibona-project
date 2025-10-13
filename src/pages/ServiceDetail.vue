@@ -22,13 +22,13 @@
         <div class="bg-red-50 border border-red-200 rounded-lg p-8">
           <div class="text-red-600 text-6xl mb-4">⚠️</div>
           <h1 class="text-2xl font-bold text-red-800 mb-2">
-            {{ t('serviceDetail.error.title') }}
+            {{ t('services.serviceDetail.error.title') }}
           </h1>
           <p class="text-red-600 mb-6">
             {{ error }}
           </p>
           <Button 
-            :text="t('serviceDetail.error.backToServices')"
+            :text="t('services.serviceDetail.error.backToServices')"
             @click="$router.push({ name: isRTL ? 'fa-services' : 'en-services' })"
             variant="primary"
           />
@@ -42,13 +42,13 @@
         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-8">
           <div class="text-yellow-600 text-6xl mb-4">🔍</div>
           <h1 class="text-2xl font-bold text-yellow-800 mb-2">
-            {{ t('serviceDetail.notFound.title') }}
+            {{ t('services.serviceDetail.notFound.title') }}
           </h1>
           <p class="text-yellow-600 mb-6">
-            {{ t('serviceDetail.notFound.message') }}
+            {{ t('services.serviceDetail.notFound.message') }}
           </p>
           <Button 
-            :text="t('serviceDetail.notFound.backToServices')"
+            :text="t('services.serviceDetail.notFound.backToServices')"
             @click="$router.push({ name: isRTL ? 'fa-services' : 'en-services' })"
             variant="primary"
           />
@@ -67,7 +67,7 @@
                 :to="{ name: isRTL ? 'fa-home' : 'en-home' }"
                 class="hover:text-primary-600 transition-colors"
               >
-                {{ t('common.home') }}
+                {{ t('common.nav.home') }}
               </router-link>
             </li>
             <li class="text-gray-400" :class="{ 'rotate-180': isRTL }">/</li>
@@ -76,7 +76,7 @@
                 :to="{ name: isRTL ? 'fa-services' : 'en-services' }"
                 class="hover:text-primary-600 transition-colors"
               >
-                {{ t('services.title') }}
+                {{ t('common.nav.services') }}
               </router-link>
             </li>
             <li class="text-gray-400" :class="{ 'rotate-180': isRTL }">/</li>
@@ -97,13 +97,13 @@
               </p>
               <div class="flex flex-wrap gap-4">
                 <Button 
-                  :text="t('serviceDetail.cta.contact')"
+                  :text="t('services.serviceDetail.cta.contact')"
                   @click="scrollToContact"
                   variant="primary"
                   size="lg"
                 />
                 <Button 
-                  :text="t('serviceDetail.cta.learnMore')"
+                  :text="t('services.serviceDetail.cta.learnMore')"
                   @click="scrollToDetails"
                   variant="outline"
                   size="lg"
@@ -137,7 +137,7 @@
         <div id="service-details" class="mb-16">
           <div class="bg-white rounded-lg shadow-sm border p-8">
             <h2 class="text-3xl font-bold text-gray-900 mb-6">
-              {{ t('serviceDetail.details.title') }}
+              {{ t('services.serviceDetail.details.title') }}
             </h2>
             <div 
               class="prose prose-lg max-w-none text-gray-700"
@@ -150,20 +150,20 @@
         <!-- Call to Action -->
         <div id="contact" class="bg-primary-600 rounded-lg p-8 text-center text-white">
           <h2 class="text-3xl font-bold mb-4">
-            {{ t('serviceDetail.cta.title') }}
+            {{ t('services.serviceDetail.cta.title') }}
           </h2>
           <p class="text-xl mb-8 opacity-90">
-            {{ t('serviceDetail.cta.subtitle') }}
+            {{ t('services.serviceDetail.cta.subtitle') }}
           </p>
           <div class="flex flex-wrap justify-center gap-4">
             <Button 
-              :text="t('serviceDetail.cta.contactUs')"
+              :text="t('services.serviceDetail.cta.contactUs')"
               @click="$router.push({ name: isRTL ? 'fa-contact' : 'en-contact' })"
               variant="secondary"
               size="lg"
             />
           <Button 
-            :text="t('serviceDetail.cta.requestQuote')"
+            :text="t('services.serviceDetail.cta.requestQuote')"
             @click="$router.push({ name: isRTL ? 'fa-contact' : 'en-contact' })"
             variant="outline"
             size="lg"
@@ -175,7 +175,7 @@
         <!-- Related Services -->
         <div v-if="relatedServices.length > 0" class="mt-16">
           <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">
-            {{ t('serviceDetail.related.title') }}
+            {{ t('services.serviceDetail.related.title') }}
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card

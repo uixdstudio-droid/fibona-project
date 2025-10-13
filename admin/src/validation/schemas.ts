@@ -9,7 +9,7 @@ export const serviceCreateSchema = yup.object().shape({
   slug: yup
     .string()
     .required('Slug is required')
-    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase, alphanumeric, and hyphenated'),
+    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must contain only lowercase letters, numbers, and hyphens. Examples: "my-service", "project-2024", "web-development"'),
   locale: yup
     .mixed<Locale>()
     .oneOf(Object.values(Locale), 'Invalid locale')
@@ -35,7 +35,7 @@ export const serviceCreateSchema = yup.object().shape({
 export const serviceUpdateSchema = yup.object().shape({
   slug: yup
     .string()
-    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase, alphanumeric, and hyphenated'),
+    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must contain only lowercase letters, numbers, and hyphens. Examples: "my-service", "project-2024", "web-development"'),
   locale: yup.mixed<Locale>().oneOf(Object.values(Locale), 'Invalid locale'),
   title: yup.string().min(3, 'Title must be at least 3 characters'),
   summary: yup
@@ -66,7 +66,7 @@ export const useCaseCreateSchema = yup.object().shape({
   slug: yup
     .string()
     .required('Slug is required')
-    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase, alphanumeric, and hyphenated'),
+    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must contain only lowercase letters, numbers, and hyphens. Examples: "my-service", "project-2024", "web-development"'),
   locale: yup
     .mixed<Locale>()
     .oneOf(Object.values(Locale), 'Invalid locale')
@@ -96,7 +96,7 @@ export const useCaseUpdateSchema = yup.object().shape({
   event: yup.string(),
   slug: yup
     .string()
-    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase, alphanumeric, and hyphenated'),
+    .matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must contain only lowercase letters, numbers, and hyphens. Examples: "my-service", "project-2024", "web-development"'),
   locale: yup.mixed<Locale>().oneOf(Object.values(Locale), 'Invalid locale'),
   title: yup.string().min(3, 'Title must be at least 3 characters'),
   summary: yup

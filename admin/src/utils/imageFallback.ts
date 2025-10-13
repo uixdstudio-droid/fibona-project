@@ -13,7 +13,13 @@ export const useImageFallback = () => {
     return shouldBypassRemoteAsset(url) ? FALLBACK_IMAGE : url
   }
 
-  const handleImageError = (event: Event | { target?: unknown }) => {
+  const handleImageError = (event?: Event | string | { target?: unknown }) => {
+    // Handle Vuetify's v-img @error event (string or undefined)
+    if (!event || typeof event === 'string') {
+      return
+    }
+
+    // Handle native Event object
     const target = (event as Event).target as HTMLImageElement | undefined
     if (!target) {
       const maybeTarget = (event as { target?: unknown }).target as { src?: string } | undefined

@@ -1,0 +1,452 @@
+# Fibona GitLab CI/CD Pipeline
+# Optimized for Vue 3 + FastAPI deployment
+
+stages:
+  - install
+  - lint
+  - test
+  - build
+  - deploy
+
+variables:
+  PNPM_CACHE_FOLDER: .pnpm-store
+  NODE_VERSION: "20"
+  PYTHON_VERSION: "3.11"
+
+# Cache dependencies to speed up builds
+cache:
+  key:
+    files:
+      - pnpm-lock.yaml
+      - backend/requirements.txt
+  paths:
+    - .pnpm-store
+    - node_modules/
+    - admin/node_modules/
+    - backend/venv/
+
+# ============================================================================
+# STAGE 1: INSTALL DEPENDENCIES
+# ============================================================================
+
+install:frontend:
+  stage: install
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm install -g pnpm
+    - pnpm config set store-dir $PNPM_CACHE_FOLDER
+  script:
+    - pnpm install --frozen-lockfile
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+install:admin:
+  stage: install
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm install -g pnpm
+    - pnpm config set store-dir $PNPM_CACHE_FOLDER
+  script:
+    - cd admin
+    - pnpm install --frozen-lockfile
+  artifacts:
+    paths:
+      - admin/node_modules/
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+install:backend:
+  stage: install
+  image: python:${PYTHON_VERSION}
+  script:
+    - cd backend
+    - python -m venv venv
+    - source venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  artifacts:
+    paths:
+      - backend/venv/
+    expire_in: 1 hour
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# ============================================================================
+# STAGE 2: LINTING & CODE QUALITY
+# ============================================================================
+
+lint:frontend:
+  stage: lint
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install:frontend
+  before_script:
+    - npm install -g pnpm
+  script:
+    - pnpm lint
+  allow_failure: false
+  only:
+    - main
+    - develop
+    - merge_requests
+
+lint:admin:
+  stage: lint
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install:admin
+  before_script:
+    - npm install -g pnpm
+  script:
+    - cd admin
+    - pnpm lint
+  allow_failure: false
+  only:
+    - main
+    - develop
+    - merge_requests
+
+lint:backend:
+  stage: lint
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - install:backend
+  script:
+    - cd backend
+    - source venv/bin/activate
+    - pip install flake8 black
+    - flake8 app/ --max-line-length=120 --exclude=venv,__pycache__ || true
+    - black --check app/ || true
+  allow_failure: true
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# ============================================================================
+# STAGE 3: TESTING
+# ============================================================================
+
+test:frontend:unit:
+  stage: test
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install:frontend
+  before_script:
+    - npm install -g pnpm
+  script:
+    - pnpm test:unit
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+  allow_failure: false
+  only:
+    - main
+    - develop
+    - merge_requests
+
+test:frontend:e2e:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.40.0-jammy
+  dependencies:
+    - install:frontend
+    - install:admin
+    - install:backend
+  before_script:
+    - npm install -g pnpm
+    - pnpm exec playwright install
+  script:
+    - pnpm test:e2e
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+      - test-results/
+    expire_in: 7 days
+  allow_failure: true
+  only:
+    - main
+    - develop
+    - merge_requests
+
+test:backend:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - install:backend
+  script:
+    - cd backend
+    - source venv/bin/activate
+    - pip install pytest pytest-cov
+    - pytest tests/ --cov=app --cov-report=xml --cov-report=html
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+    paths:
+      - backend/htmlcov/
+  allow_failure: true
+  only:
+    - main
+    - develop
+    - merge_requests
+
+# ============================================================================
+# STAGE 4: BUILD
+# ============================================================================
+
+build:frontend:
+  stage: build
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install:frontend
+  before_script:
+    - npm install -g pnpm
+  script:
+    - pnpm build
+    - echo "Frontend build size:" && du -sh dist/
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+build:admin:
+  stage: build
+  image: node:${NODE_VERSION}
+  dependencies:
+    - install:admin
+  before_script:
+    - npm install -g pnpm
+  script:
+    - cd admin
+    - pnpm build
+    - echo "Admin build size:" && du -sh dist/
+  artifacts:
+    paths:
+      - admin/dist/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+# ============================================================================
+# STAGE 5: DEPLOYMENT
+# ============================================================================
+
+deploy:staging:
+  stage: deploy
+  image: alpine:latest
+  dependencies:
+    - build:frontend
+    - build:admin
+  before_script:
+    - apk add --no-cache openssh-client rsync sshpass tar
+  script:
+    - echo "📦 Creating deployment package..."
+    - tar -czf fibona-deployment-$(date +%Y%m%d-%H%M%S).tar.gz
+        --exclude='node_modules'
+        --exclude='venv'
+        --exclude='__pycache__'
+        --exclude='*.pyc'
+        --exclude='.git'
+        --exclude='*.log'
+        --exclude='test-results'
+        --exclude='playwright-report'
+        dist/
+        admin/dist/
+        backend/
+    
+    - echo "📤 Uploading to staging server..."
+    - export DEPLOYMENT_PACKAGE=$(ls fibona-deployment-*.tar.gz)
+    - sshpass -p "$STAGING_SERVER_PASSWORD" scp -o StrictHostKeyChecking=no
+        $DEPLOYMENT_PACKAGE
+        $STAGING_SERVER_USER@$STAGING_SERVER_HOST:/tmp/
+    
+    - echo "🚀 Deploying to staging..."
+    - sshpass -p "$STAGING_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
+        $STAGING_SERVER_USER@$STAGING_SERVER_HOST << 'ENDSSH'
+        set -e
+        cd /tmp
+        PACKAGE=$(ls fibona-deployment-*.tar.gz | head -1)
+        tar -xzf $PACKAGE
+        
+        echo "Deploying frontend..."
+        rm -rf /var/www/html/fibona-staging/*
+        cp -r dist/* /var/www/html/fibona-staging/
+        chown -R www-data:www-data /var/www/html/fibona-staging
+        chmod -R 755 /var/www/html/fibona-staging
+        
+        echo "Deploying admin panel..."
+        rm -rf /var/www/html/fibona-admin-staging/*
+        cp -r admin/dist/* /var/www/html/fibona-admin-staging/
+        chown -R www-data:www-data /var/www/html/fibona-admin-staging
+        chmod -R 755 /var/www/html/fibona-admin-staging
+        
+        echo "Syncing backend..."
+        rsync -avz --delete backend/ /var/www/fibona-backend-staging/
+        
+        echo "Restarting services..."
+        systemctl restart fibona-backend-staging
+        nginx -t && systemctl reload nginx
+        
+        echo "Cleaning up..."
+        rm -rf $PACKAGE dist/ admin/ backend/
+        
+        echo "✅ Staging deployment complete!"
+    ENDSSH
+    
+    - echo "🎉 Deployment to staging successful!"
+  environment:
+    name: staging
+    url: http://$STAGING_SERVER_HOST
+  only:
+    - develop
+  when: manual
+
+deploy:production:
+  stage: deploy
+  image: alpine:latest
+  dependencies:
+    - build:frontend
+    - build:admin
+  before_script:
+    - apk add --no-cache openssh-client rsync sshpass tar
+  script:
+    - echo "📦 Creating production deployment package..."
+    - tar -czf fibona-production-$(date +%Y%m%d-%H%M%S).tar.gz
+        --exclude='node_modules'
+        --exclude='venv'
+        --exclude='__pycache__'
+        --exclude='*.pyc'
+        --exclude='.git'
+        --exclude='*.log'
+        --exclude='test-results'
+        --exclude='playwright-report'
+        dist/
+        admin/dist/
+        backend/
+    
+    - echo "📤 Uploading to production server..."
+    - export DEPLOYMENT_PACKAGE=$(ls fibona-production-*.tar.gz)
+    - sshpass -p "$PRODUCTION_SERVER_PASSWORD" scp -o StrictHostKeyChecking=no
+        $DEPLOYMENT_PACKAGE
+        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST:/tmp/
+    
+    - echo "🚀 Deploying to production..."
+    - sshpass -p "$PRODUCTION_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
+        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST << 'ENDSSH'
+        set -e
+        cd /tmp
+        PACKAGE=$(ls fibona-production-*.tar.gz | head -1)
+        tar -xzf $PACKAGE
+        
+        echo "Backing up current deployment..."
+        BACKUP_DIR="/var/backups/fibona/$(date +%Y%m%d-%H%M%S)"
+        mkdir -p $BACKUP_DIR
+        cp -r /var/www/html/fibona $BACKUP_DIR/ || true
+        cp -r /var/www/html/fibona-admin $BACKUP_DIR/ || true
+        
+        echo "Deploying frontend..."
+        rm -rf /var/www/html/fibona/*
+        cp -r dist/* /var/www/html/fibona/
+        chown -R www-data:www-data /var/www/html/fibona
+        chmod -R 755 /var/www/html/fibona
+        
+        echo "Deploying admin panel..."
+        rm -rf /var/www/html/fibona-admin/*
+        cp -r admin/dist/* /var/www/html/fibona-admin/
+        chown -R www-data:www-data /var/www/html/fibona-admin
+        chmod -R 755 /var/www/html/fibona-admin
+        
+        echo "Setting up assets..."
+        mkdir -p /var/www/html/fibona/assets
+        cp -r dist/assets/* /var/www/html/fibona/assets/ 2>/dev/null || true
+        chown -R www-data:www-data /var/www/html/fibona/assets
+        chmod -R 755 /var/www/html/fibona/assets
+        
+        echo "Syncing backend..."
+        rsync -avz --delete backend/ /var/www/fibona-backend/
+        
+        echo "Restarting backend service..."
+        systemctl restart fibona-backend
+        
+        echo "Reloading Nginx..."
+        nginx -t && systemctl reload nginx
+        
+        echo "Cleaning up..."
+        rm -rf $PACKAGE dist/ admin/ backend/
+        
+        echo "Verifying deployment..."
+        sleep 3
+        curl -f http://localhost/ > /dev/null && echo "✅ Frontend OK" || echo "❌ Frontend FAILED"
+        curl -f http://localhost/panel/ > /dev/null && echo "✅ Admin OK" || echo "❌ Admin FAILED"
+        curl -f http://localhost/health > /dev/null && echo "✅ Backend OK" || echo "❌ Backend FAILED"
+        
+        echo "✅ Production deployment complete!"
+    ENDSSH
+    
+    - echo "🎉 Production deployment successful!"
+  environment:
+    name: production
+    url: http://$PRODUCTION_SERVER_HOST
+  only:
+    - main
+  when: manual
+
+# ============================================================================
+# ROLLBACK JOB (Manual trigger)
+# ============================================================================
+
+rollback:production:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client sshpass
+  script:
+    - echo "🔄 Rolling back production deployment..."
+    - sshpass -p "$PRODUCTION_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
+        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST << 'ENDSSH'
+        set -e
+        LATEST_BACKUP=$(ls -td /var/backups/fibona/*/ | head -1)
+        
+        if [ -z "$LATEST_BACKUP" ]; then
+          echo "❌ No backup found!"
+          exit 1
+        fi
+        
+        echo "Rolling back to: $LATEST_BACKUP"
+        
+        cp -r $LATEST_BACKUP/fibona/* /var/www/html/fibona/
+        cp -r $LATEST_BACKUP/fibona-admin/* /var/www/html/fibona-admin/
+        
+        systemctl restart fibona-backend
+        nginx -t && systemctl reload nginx
+        
+        echo "✅ Rollback complete!"
+    ENDSSH
+  environment:
+    name: production
+    action: rollback
+  only:
+    - main
+  when: manual
+

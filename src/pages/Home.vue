@@ -375,17 +375,17 @@ const trustHighlights = computed(() =>
 
 // Award data
 const award2024 = computed(() => ({
-  year: t('awards.iranRetail2024.year'),
-  category: t('awards.iranRetail2024.category'),
-  status: t('awards.iranRetail2024.status'),
-  persianText: t('awards.iranRetail2024.persianText')
+  year: t('home.awards.iranRetail2024.year'),
+  category: t('home.awards.iranRetail2024.category'),
+  status: t('home.awards.iranRetail2024.status'),
+  persianText: t('home.awards.iranRetail2024.persianText')
 }))
 
 const award2025 = computed(() => ({
-  year: t('awards.iranRetail2025.year'),
-  category: t('awards.iranRetail2025.category'),
-  status: t('awards.iranRetail2025.status'),
-  persianText: t('awards.iranRetail2025.persianText')
+  year: t('home.awards.iranRetail2025.year'),
+  category: t('home.awards.iranRetail2025.category'),
+  status: t('home.awards.iranRetail2025.status'),
+  persianText: t('home.awards.iranRetail2025.persianText')
 }))
 
 // Award learn more handler

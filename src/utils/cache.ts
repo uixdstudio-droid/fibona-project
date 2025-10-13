@@ -1,6 +1,6 @@
 /**
  * In-Memory Cache with TTL Support
- * 
+ *
  * Simple cache implementation for API responses with time-to-live (TTL).
  * Also supports localStorage fallback for offline support.
  */
@@ -115,6 +115,35 @@ class CacheManager {
   }
 
   /**
+   * Clear cache entries matching a pattern
+   */
+  clearPattern(pattern: string): void {
+    const regex = new RegExp(pattern)
+
+    // Clear from memory cache
+    Array.from(this.memoryCache.keys()).forEach(key => {
+      if (regex.test(key)) {
+        this.memoryCache.delete(key)
+        if (apiConfig.debug) {
+          console.log(`[Cache REMOVE Pattern] ${key}`)
+        }
+      }
+    })
+
+    // Clear from localStorage
+    try {
+      const keys = Object.keys(localStorage)
+      keys.forEach(key => {
+        if (key.startsWith(this.prefix) && regex.test(key.slice(this.prefix.length))) {
+          localStorage.removeItem(key)
+        }
+      })
+    } catch (error) {
+      console.error('[Cache] Error clearing pattern from localStorage:', error)
+    }
+  }
+
+  /**
    * Check if cache entry is still valid
    */
   private isValid<T>(entry: CacheEntry<T>): boolean {
@@ -150,4 +179,15 @@ export const cache = new CacheManager()
 
 // Export class for testing
 export { CacheManager }
+
+// Global cache control for debugging (accessible in browser console)
+if (typeof window !== 'undefined' && apiConfig.debug) {
+  (window as any).FibonaCache = {
+    clear: () => cache.clear(),
+    clearServices: () => cache.clearPattern('/services'),
+    clearUseCases: () => cache.clearPattern('/use-cases'),
+    stats: () => cache.getStats(),
+  }
+  console.log('🔧 [Debug] FibonaCache available in console. Try: FibonaCache.clear()')
+}
 

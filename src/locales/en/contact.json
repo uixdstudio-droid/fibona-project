@@ -15,7 +15,7 @@
     },
     "email": {
       "title": "Email",
-      "value": "info@fibona.com"
+      "value": "info{'@'}fibona.com"
     },
     "hours": {
       "title": "Business Hours",

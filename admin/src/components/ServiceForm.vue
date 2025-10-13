@@ -15,10 +15,15 @@
                 label="Slug *"
                 placeholder="my-service-slug"
                 :error-messages="errors.slug"
+                :rules="[createSlugValidationRule('service')]"
                 variant="outlined"
                 density="comfortable"
-                hint="Lowercase, alphanumeric, hyphenated"
-                persistent-hint
+              />
+              <SlugHelper
+                context="service"
+                :title="form.title"
+                @use-example="form.slug = $event"
+                @generate-slug="form.slug = $event"
               />
             </v-col>
 
@@ -270,6 +275,8 @@ import RichTextEditor from './RichTextEditor.vue'
 import AssetPickerDialog from './AssetPickerDialog.vue'
 import axios from '../lib/axios'
 import { useImageFallback } from '../utils/imageFallback'
+import { createSlugValidationRule } from '../utils/slugValidation'
+import SlugHelper from './SlugHelper.vue'
 
 const props = defineProps<{
   modelValue: boolean
@@ -407,15 +414,24 @@ const handleSubmit = async () => {
 
     submitting.value = true
 
+    const sanitizeSeo = (seo: FormData['seo']) => {
+      const entries = Object.entries(seo || {}).filter(([, value]) => {
+        if (value === undefined || value === null) return false
+        if (typeof value === 'string' && value.trim() === '') return false
+        return true
+      })
+      return Object.fromEntries(entries)
+    }
+
     // Prepare payload
     const payload: ServiceCreate | ServiceUpdate = {
-      slug: form.value.slug,
+      slug: form.value.slug.trim(),
       locale: form.value.locale,
-      title: form.value.title,
-      summary: form.value.summary,
+      title: form.value.title.trim(),
+      summary: form.value.summary.trim(),
       body_rich: form.value.body_rich,
       hero_asset_id: form.value.hero_asset_id ?? undefined,
-      seo: form.value.seo,
+      seo: sanitizeSeo(form.value.seo),
     }
 
     // Add edit-only fields

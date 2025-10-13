@@ -45,11 +45,20 @@
           <v-col cols="12" md="6">
             <v-text-field
               v-model="form.slug"
-              label="Slug"
-              :rules="[v => !!v || 'Slug is required', v => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) || 'Invalid slug format']"
+              label="Slug *"
+              placeholder="my-use-case-slug"
+              :rules="[
+                createSlugValidationRule('usecase')
+              ]"
               required
               variant="outlined"
               density="comfortable"
+            />
+            <SlugHelper
+              context="usecase"
+              :title="form.title"
+              @use-example="form.slug = $event"
+              @generate-slug="form.slug = $event"
             />
           </v-col>
 
@@ -345,6 +354,8 @@ import AssetPickerDialog from './AssetPickerDialog.vue'
 import * as yup from 'yup'
 import axios from '../lib/axios'
 import { useImageFallback } from '../utils/imageFallback'
+import { createSlugValidationRule } from '../utils/slugValidation'
+import SlugHelper from './SlugHelper.vue'
 
 interface Props {
   useCase: UseCase | null
