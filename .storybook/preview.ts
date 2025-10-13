@@ -1,32 +1,10 @@
 import type { Preview } from '@storybook/vue3-vite'
-import { setup } from '@storybook/vue3'
-import { createPinia } from 'pinia'
-import { createI18n } from 'vue-i18n'
 
 // Import global styles
 import '../src/assets/main.css'
 
 // Import design tokens
 import { tokens } from '../src/design/tokens'
-
-// Setup Pinia
-const pinia = createPinia()
-
-// Setup i18n
-const i18n = createI18n({
-  legacy: false,
-  locale: 'en',
-  fallbackLocale: 'en',
-  messages: {
-    en: {},
-    fa: {}
-  }
-})
-
-setup((app) => {
-  app.use(pinia)
-  app.use(i18n)
-})
 
 const preview: Preview = {
   parameters: {

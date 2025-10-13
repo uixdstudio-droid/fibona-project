@@ -249,6 +249,25 @@ build:admin:
     - main
     - develop
 
+build:storybook:
+  stage: build
+  image: node:$NODE_VERSION
+  dependencies:
+    - install:frontend
+  before_script:
+    - npm install -g pnpm
+  script:
+    - pnpm build-storybook
+    - echo "Storybook build size" && du -sh storybook-static/
+  artifacts:
+    paths:
+      - storybook-static/
+    expire_in: 1 week
+  allow_failure: true  # Non-blocking - don't fail pipeline if Storybook build fails
+  only:
+    - main
+    - develop
+
 # ============================================================================
 # STAGE 5: DEPLOYMENT
 # ============================================================================
