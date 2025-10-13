@@ -12,7 +12,7 @@ httpx==0.25.2  # Already in requirements.txt but needed for testing
 ruff==0.1.8  # Fast Python linter
 black==23.12.1  # Code formatter
 isort==5.13.2  # Import sorter
-mypy==1.7.1  # Type checker
+mypy==1.18.2  # Type checker
 
 # Type stubs
 types-passlib==1.7.7.13
