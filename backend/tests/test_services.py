@@ -1,23 +1,7 @@
 import pytest
-from fastapi.testclient import TestClient
-from sqlmodel import Session, select
-from app.main import app
-from app.database import get_db
+from sqlmodel import Session
 from app.models import User, UserRole, Service, Locale, Status
 from app.auth import get_password_hash
-
-client = TestClient(app)
-
-
-@pytest.fixture
-def test_db():
-    """Create test database session"""
-    from app.database import SessionLocal
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @pytest.fixture
@@ -35,7 +19,7 @@ def test_user(test_db):
 
 
 @pytest.fixture
-def auth_headers(test_user):
+def auth_headers(test_user, client):
     """Get authentication headers"""
     response = client.post("/api/v1/auth/login", json={
         "email": "test@example.com",
@@ -45,7 +29,7 @@ def auth_headers(test_user):
     return {"Authorization": f"Bearer {token}"}
 
 
-def test_create_service(test_db, auth_headers):
+def test_create_service(test_db, auth_headers, client):
     """Test creating a service"""
     service_data = {
         "slug": "test-service",
@@ -69,7 +53,7 @@ def test_create_service(test_db, auth_headers):
     assert data["status"] == "draft"
 
 
-def test_get_services_public(test_db):
+def test_get_services_public(test_db, client):
     """Test getting services via public endpoint"""
     # Create a published service
     service = Service(
@@ -91,7 +75,7 @@ def test_get_services_public(test_db):
     assert data[0]["slug"] == "public-service"
 
 
-def test_get_service_by_slug(test_db):
+def test_get_service_by_slug(test_db, client):
     """Test getting service by slug"""
     # Create a published service
     service = Service(
@@ -113,7 +97,7 @@ def test_get_service_by_slug(test_db):
     assert data["title"] == "Test Service"
 
 
-def test_update_service(test_db, auth_headers):
+def test_update_service(test_db, auth_headers, client):
     """Test updating a service"""
     # Create a service first
     service = Service(
@@ -146,7 +130,7 @@ def test_update_service(test_db, auth_headers):
     assert data["summary"] == "Updated summary"
 
 
-def test_delete_service(test_db, auth_headers):
+def test_delete_service(test_db, auth_headers, client):
     """Test deleting a service"""
     # Create a service first
     service = Service(
