@@ -283,36 +283,34 @@ deploy:staging:
     
     - echo "🚀 Deploying to staging..."
     - sshpass -p "$STAGING_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
-        $STAGING_SERVER_USER@$STAGING_SERVER_HOST << 'ENDSSH'
-        set -e
-        cd /tmp
-        PACKAGE=$(ls fibona-deployment-*.tar.gz | head -1)
-        tar -xzf $PACKAGE
+        $STAGING_SERVER_USER@$STAGING_SERVER_HOST 'set -e;
+        cd /tmp;
+        PACKAGE=$(ls fibona-deployment-*.tar.gz | head -1);
+        tar -xzf $PACKAGE;
         
-        echo "Deploying frontend..."
-        rm -rf /var/www/html/fibona-staging/*
-        cp -r dist/* /var/www/html/fibona-staging/
-        chown -R www-data:www-data /var/www/html/fibona-staging
-        chmod -R 755 /var/www/html/fibona-staging
+        echo "Deploying frontend...";
+        rm -rf /var/www/html/fibona-staging/*;
+        cp -r dist/* /var/www/html/fibona-staging/;
+        chown -R www-data:www-data /var/www/html/fibona-staging;
+        chmod -R 755 /var/www/html/fibona-staging;
         
-        echo "Deploying admin panel..."
-        rm -rf /var/www/html/fibona-admin-staging/*
-        cp -r admin/dist/* /var/www/html/fibona-admin-staging/
-        chown -R www-data:www-data /var/www/html/fibona-admin-staging
-        chmod -R 755 /var/www/html/fibona-admin-staging
+        echo "Deploying admin panel...";
+        rm -rf /var/www/html/fibona-admin-staging/*;
+        cp -r admin/dist/* /var/www/html/fibona-admin-staging/;
+        chown -R www-data:www-data /var/www/html/fibona-admin-staging;
+        chmod -R 755 /var/www/html/fibona-admin-staging;
         
-        echo "Syncing backend..."
-        rsync -avz --delete backend/ /var/www/fibona-backend-staging/
+        echo "Syncing backend...";
+        rsync -avz --delete backend/ /var/www/fibona-backend-staging/;
         
-        echo "Restarting services..."
-        systemctl restart fibona-backend-staging
-        nginx -t && systemctl reload nginx
+        echo "Restarting services...";
+        systemctl restart fibona-backend-staging;
+        nginx -t && systemctl reload nginx;
         
-        echo "Cleaning up..."
-        rm -rf $PACKAGE dist/ admin/ backend/
+        echo "Cleaning up...";
+        rm -rf $PACKAGE dist/ admin/ backend/;
         
-        echo "✅ Staging deployment complete!"
-    ENDSSH
+        echo "✅ Staging deployment complete!"'
     
     - echo "🎉 Deployment to staging successful!"
   environment:
@@ -353,56 +351,54 @@ deploy:production:
     
     - echo "🚀 Deploying to production..."
     - sshpass -p "$PRODUCTION_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
-        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST << 'ENDSSH'
-        set -e
-        cd /tmp
-        PACKAGE=$(ls fibona-production-*.tar.gz | head -1)
-        tar -xzf $PACKAGE
+        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST 'set -e;
+        cd /tmp;
+        PACKAGE=$(ls fibona-production-*.tar.gz | head -1);
+        tar -xzf $PACKAGE;
         
-        echo "Backing up current deployment..."
-        BACKUP_DIR="/var/backups/fibona/$(date +%Y%m%d-%H%M%S)"
-        mkdir -p $BACKUP_DIR
-        cp -r /var/www/html/fibona $BACKUP_DIR/ || true
-        cp -r /var/www/html/fibona-admin $BACKUP_DIR/ || true
+        echo "Backing up current deployment...";
+        BACKUP_DIR="/var/backups/fibona/$(date +%Y%m%d-%H%M%S)";
+        mkdir -p $BACKUP_DIR;
+        cp -r /var/www/html/fibona $BACKUP_DIR/ || true;
+        cp -r /var/www/html/fibona-admin $BACKUP_DIR/ || true;
         
-        echo "Deploying frontend..."
-        rm -rf /var/www/html/fibona/*
-        cp -r dist/* /var/www/html/fibona/
-        chown -R www-data:www-data /var/www/html/fibona
-        chmod -R 755 /var/www/html/fibona
+        echo "Deploying frontend...";
+        rm -rf /var/www/html/fibona/*;
+        cp -r dist/* /var/www/html/fibona/;
+        chown -R www-data:www-data /var/www/html/fibona;
+        chmod -R 755 /var/www/html/fibona;
         
-        echo "Deploying admin panel..."
-        rm -rf /var/www/html/fibona-admin/*
-        cp -r admin/dist/* /var/www/html/fibona-admin/
-        chown -R www-data:www-data /var/www/html/fibona-admin
-        chmod -R 755 /var/www/html/fibona-admin
+        echo "Deploying admin panel...";
+        rm -rf /var/www/html/fibona-admin/*;
+        cp -r admin/dist/* /var/www/html/fibona-admin/;
+        chown -R www-data:www-data /var/www/html/fibona-admin;
+        chmod -R 755 /var/www/html/fibona-admin;
         
-        echo "Setting up assets..."
-        mkdir -p /var/www/html/fibona/assets
-        cp -r dist/assets/* /var/www/html/fibona/assets/ 2>/dev/null || true
-        chown -R www-data:www-data /var/www/html/fibona/assets
-        chmod -R 755 /var/www/html/fibona/assets
+        echo "Setting up assets...";
+        mkdir -p /var/www/html/fibona/assets;
+        cp -r dist/assets/* /var/www/html/fibona/assets/ 2>/dev/null || true;
+        chown -R www-data:www-data /var/www/html/fibona/assets;
+        chmod -R 755 /var/www/html/fibona/assets;
         
-        echo "Syncing backend..."
-        rsync -avz --delete backend/ /var/www/fibona-backend/
+        echo "Syncing backend...";
+        rsync -avz --delete backend/ /var/www/fibona-backend/;
         
-        echo "Restarting backend service..."
-        systemctl restart fibona-backend
+        echo "Restarting backend service...";
+        systemctl restart fibona-backend;
         
-        echo "Reloading Nginx..."
-        nginx -t && systemctl reload nginx
+        echo "Reloading Nginx...";
+        nginx -t && systemctl reload nginx;
         
-        echo "Cleaning up..."
-        rm -rf $PACKAGE dist/ admin/ backend/
+        echo "Cleaning up...";
+        rm -rf $PACKAGE dist/ admin/ backend/;
         
-        echo "Verifying deployment..."
-        sleep 3
-        curl -f http://localhost/ > /dev/null && echo "✅ Frontend OK" || echo "❌ Frontend FAILED"
-        curl -f http://localhost/panel/ > /dev/null && echo "✅ Admin OK" || echo "❌ Admin FAILED"
-        curl -f http://localhost/health > /dev/null && echo "✅ Backend OK" || echo "❌ Backend FAILED"
+        echo "Verifying deployment...";
+        sleep 3;
+        curl -f http://localhost/ > /dev/null && echo "✅ Frontend OK" || echo "❌ Frontend FAILED";
+        curl -f http://localhost/panel/ > /dev/null && echo "✅ Admin OK" || echo "❌ Admin FAILED";
+        curl -f http://localhost/health > /dev/null && echo "✅ Backend OK" || echo "❌ Backend FAILED";
         
-        echo "✅ Production deployment complete!"
-    ENDSSH
+        echo "✅ Production deployment complete!"'
     
     - echo "🎉 Production deployment successful!"
   environment:
@@ -424,25 +420,23 @@ rollback:production:
   script:
     - echo "🔄 Rolling back production deployment..."
     - sshpass -p "$PRODUCTION_SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no
-        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST << 'ENDSSH'
-        set -e
-        LATEST_BACKUP=$(ls -td /var/backups/fibona/*/ | head -1)
+        $PRODUCTION_SERVER_USER@$PRODUCTION_SERVER_HOST 'set -e;
+        LATEST_BACKUP=$(ls -td /var/backups/fibona/*/ | head -1);
         
         if [ -z "$LATEST_BACKUP" ]; then
-          echo "❌ No backup found!"
-          exit 1
-        fi
+          echo "❌ No backup found!";
+          exit 1;
+        fi;
         
-        echo "Rolling back to: $LATEST_BACKUP"
+        echo "Rolling back to: $LATEST_BACKUP";
         
-        cp -r $LATEST_BACKUP/fibona/* /var/www/html/fibona/
-        cp -r $LATEST_BACKUP/fibona-admin/* /var/www/html/fibona-admin/
+        cp -r $LATEST_BACKUP/fibona/* /var/www/html/fibona/;
+        cp -r $LATEST_BACKUP/fibona-admin/* /var/www/html/fibona-admin/;
         
-        systemctl restart fibona-backend
-        nginx -t && systemctl reload nginx
+        systemctl restart fibona-backend;
+        nginx -t && systemctl reload nginx;
         
-        echo "✅ Rollback complete!"
-    ENDSSH
+        echo "✅ Rollback complete!"'
   environment:
     name: production
     action: rollback
