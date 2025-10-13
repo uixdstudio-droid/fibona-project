@@ -9,7 +9,7 @@ def test_user(test_db):
     """Create test user"""
     user = User(
         email="test@example.com",
-        role=UserRole.EDITOR,
+        role=UserRole.ADMIN,  # Changed to ADMIN for delete service permissions
         password_hash=get_password_hash("test123")
     )
     test_db.add(user)
