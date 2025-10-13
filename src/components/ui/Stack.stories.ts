@@ -55,9 +55,6 @@ Stack component for consistent spacing and layout of child elements.
 export default meta
 type Story = StoryObj<typeof meta>
 
-// Helper component for demo boxes
-const DemoBox = `<div class="bg-primary-200 p-4 rounded border-2 border-primary-400 text-center font-semibold">Item</div>`
-
 // Direction variants
 export const Vertical: Story = {
   args: {
