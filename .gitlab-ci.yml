@@ -439,7 +439,6 @@ rollback:production:
         echo "✅ Rollback complete!"'
   environment:
     name: production
-    action: rollback
   only:
     - main
   when: manual
