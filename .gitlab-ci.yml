@@ -220,7 +220,7 @@ build:frontend:
     - npm install -g pnpm
   script:
     - pnpm build
-    - echo "Frontend build size:" && du -sh dist/
+    - echo "Frontend build size" && du -sh dist/
   artifacts:
     paths:
       - dist/
@@ -239,7 +239,7 @@ build:admin:
   script:
     - cd admin
     - pnpm build
-    - echo "Admin build size:" && du -sh dist/
+    - echo "Admin build size" && du -sh dist/
   artifacts:
     paths:
       - admin/dist/
@@ -428,7 +428,7 @@ rollback:production:
           exit 1;
         fi;
         
-        echo "Rolling back to: $LATEST_BACKUP";
+        echo "Rolling back to $LATEST_BACKUP";
         
         cp -r $LATEST_BACKUP/fibona/* /var/www/html/fibona/;
         cp -r $LATEST_BACKUP/fibona-admin/* /var/www/html/fibona-admin/;
