@@ -1,4 +1,4 @@
-export const FALLBACK_IMAGE = new URL('../assets/image-placeholder.svg', import.meta.url).href
+export const FALLBACK_IMAGE = new globalThis.URL('../assets/image-placeholder.svg', import.meta.url).href
 
 const shouldBypassRemoteAsset = (url?: string) => {
   if (!url) return true
@@ -13,14 +13,14 @@ export const useImageFallback = () => {
     return shouldBypassRemoteAsset(url) ? FALLBACK_IMAGE : url
   }
 
-  const handleImageError = (event?: Event | string | { target?: unknown }) => {
+  const handleImageError = (event?: globalThis.Event | string | { target?: unknown }) => {
     // Handle Vuetify's v-img @error event (string or undefined)
     if (!event || typeof event === 'string') {
       return
     }
 
     // Handle native Event object
-    const target = (event as Event).target as HTMLImageElement | undefined
+    const target = (event as globalThis.Event).target as globalThis.HTMLImageElement | undefined
     if (!target) {
       const maybeTarget = (event as { target?: unknown }).target as { src?: string } | undefined
       if (maybeTarget && maybeTarget.src !== FALLBACK_IMAGE) {

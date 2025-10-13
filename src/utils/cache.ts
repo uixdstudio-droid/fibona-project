@@ -182,7 +182,7 @@ export { CacheManager }
 
 // Global cache control for debugging (accessible in browser console)
 if (typeof window !== 'undefined' && apiConfig.debug) {
-  (window as any).FibonaCache = {
+  (window as unknown as Record<string, unknown>).FibonaCache = {
     clear: () => cache.clear(),
     clearServices: () => cache.clearPattern('/services'),
     clearUseCases: () => cache.clearPattern('/use-cases'),
