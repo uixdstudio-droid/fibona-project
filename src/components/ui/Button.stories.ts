@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
 import Button from './Button.vue'
-import { fn } from '@storybook/test'
 
 const meta: Meta<typeof Button> = {
   title: 'Design System/Button',
@@ -38,9 +37,6 @@ const meta: Meta<typeof Button> = {
       control: 'boolean',
       description: 'Loading state',
     },
-  },
-  args: {
-    onClick: fn(),
   },
   parameters: {
     docs: {

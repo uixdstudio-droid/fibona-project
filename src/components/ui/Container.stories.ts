@@ -171,21 +171,21 @@ export const AllSizes: Story = {
             <p class="text-sm text-gray-600">Narrow content container</p>
           </div>
         </Container>
-        
+
         <Container size="md">
           <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <h4 class="font-semibold mb-2">Medium (max-w-4xl)</h4>
             <p class="text-sm text-gray-600">Standard content container</p>
           </div>
         </Container>
-        
+
         <Container size="lg">
           <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <h4 class="font-semibold mb-2">Large (max-w-6xl)</h4>
             <p class="text-sm text-gray-600">Wide content container</p>
           </div>
         </Container>
-        
+
         <Container size="xl">
           <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <h4 class="font-semibold mb-2">Extra Large (max-w-7xl)</h4>
@@ -223,7 +223,7 @@ export const TypicalPage: Story = {
             </button>
           </Container>
         </div>
-        
+
         <!-- Content Section -->
         <div class="py-16 bg-white">
           <Container size="md">
@@ -236,7 +236,7 @@ export const TypicalPage: Story = {
             </p>
           </Container>
         </div>
-        
+
         <!-- Features Grid -->
         <div class="py-16 bg-gray-50">
           <Container size="xl">

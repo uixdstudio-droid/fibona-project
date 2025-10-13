@@ -300,7 +300,7 @@ export const AllSpacings: Story = {
             <div class="bg-primary-100 p-3">Item</div>
           </Stack>
         </div>
-        
+
         <div>
           <h4 class="font-semibold mb-4 text-gray-700">XS (gap-2 / 0.5rem)</h4>
           <Stack spacing="xs" direction="vertical">
@@ -308,7 +308,7 @@ export const AllSpacings: Story = {
             <div class="bg-primary-200 p-3 rounded">Item</div>
           </Stack>
         </div>
-        
+
         <div>
           <h4 class="font-semibold mb-4 text-gray-700">SM (gap-3 / 0.75rem)</h4>
           <Stack spacing="sm" direction="vertical">
@@ -316,7 +316,7 @@ export const AllSpacings: Story = {
             <div class="bg-primary-200 p-3 rounded">Item</div>
           </Stack>
         </div>
-        
+
         <div>
           <h4 class="font-semibold mb-4 text-gray-700">MD (gap-4 / 1rem) - Default</h4>
           <Stack spacing="md" direction="vertical">
@@ -324,7 +324,7 @@ export const AllSpacings: Story = {
             <div class="bg-primary-200 p-3 rounded">Item</div>
           </Stack>
         </div>
-        
+
         <div>
           <h4 class="font-semibold mb-4 text-gray-700">LG (gap-6 / 1.5rem)</h4>
           <Stack spacing="lg" direction="vertical">
@@ -332,7 +332,7 @@ export const AllSpacings: Story = {
             <div class="bg-primary-200 p-3 rounded">Item</div>
           </Stack>
         </div>
-        
+
         <div>
           <h4 class="font-semibold mb-4 text-gray-700">XL (gap-8 / 2rem)</h4>
           <Stack spacing="xl" direction="vertical">
@@ -362,17 +362,17 @@ export const FormLayout: Story = {
             <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
             <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Enter your name" />
           </div>
-          
+
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Enter your email" />
           </div>
-          
+
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
             <textarea class="w-full px-3 py-2 border border-gray-300 rounded-md" rows="4" placeholder="Your message"></textarea>
           </div>
-          
+
           <Stack spacing="md" direction="horizontal" justify="end">
             <button class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">Cancel</button>
             <button class="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700">Submit</button>

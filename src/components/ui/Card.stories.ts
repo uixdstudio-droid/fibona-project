@@ -214,12 +214,12 @@ export const AllVariants: Story = {
           <h4 class="font-bold mb-2">Elevated</h4>
           <p class="text-sm text-gray-600">Shadow elevation</p>
         </Card>
-        
+
         <Card variant="outlined" padding="md">
           <h4 class="font-bold mb-2">Outlined</h4>
           <p class="text-sm text-gray-600">Border style</p>
         </Card>
-        
+
         <Card variant="ghost" padding="md">
           <h4 class="font-bold mb-2">Ghost</h4>
           <p class="text-sm text-gray-600">Minimal style</p>
@@ -322,7 +322,7 @@ export const FeatureCard: Story = {
             Lightning-fast load times and smooth interactions for the best user experience.
           </p>
         </Card>
-        
+
         <Card variant="outlined" padding="lg" class="text-center">
           <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span class="text-3xl">🔒</span>
@@ -332,7 +332,7 @@ export const FeatureCard: Story = {
             Enterprise-grade security to protect your data and privacy at all times.
           </p>
         </Card>
-        
+
         <Card variant="outlined" padding="lg" class="text-center">
           <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span class="text-3xl">💡</span>
@@ -364,19 +364,19 @@ export const StatCard: Story = {
           <div class="text-3xl font-bold text-gray-900">12,543</div>
           <div class="text-sm text-green-600 font-medium mt-2">↑ 12% from last month</div>
         </Card>
-        
+
         <Card variant="elevated" padding="md">
           <div class="text-sm font-medium text-gray-500 mb-1">Revenue</div>
           <div class="text-3xl font-bold text-gray-900">$45.2K</div>
           <div class="text-sm text-green-600 font-medium mt-2">↑ 8% from last month</div>
         </Card>
-        
+
         <Card variant="elevated" padding="md">
           <div class="text-sm font-medium text-gray-500 mb-1">Active Projects</div>
           <div class="text-3xl font-bold text-gray-900">89</div>
           <div class="text-sm text-red-600 font-medium mt-2">↓ 3% from last month</div>
         </Card>
-        
+
         <Card variant="elevated" padding="md">
           <div class="text-sm font-medium text-gray-500 mb-1">Satisfaction</div>
           <div class="text-3xl font-bold text-gray-900">98%</div>
