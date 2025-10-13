@@ -51,11 +51,12 @@ stories: [
   "../src/design/**/*.mdx",                       // Design token docs
 ],
 addons: [
-  "@storybook/addon-essentials",      // v8.6.14
   "@storybook/addon-a11y",            // v9.1.10
-  "@storybook/addon-interactions",    // v8.6.14 (not used yet)
+  "@storybook/addon-docs",            // v9.1.10
 ]
 ```
+
+**Note**: `@storybook/addon-essentials` and `@storybook/addon-interactions` were removed due to version conflicts with Storybook 9.1.10. Individual addons can be installed as needed.
 
 **File**: `.storybook/preview.ts`
 - Imports Pinia and vue-i18n
@@ -78,13 +79,14 @@ addons: [
 ## ⚠️ **Known Limitations & Reality**
 
 ### Dependency Versions
-**Fact**: Mixed versions are expected
+**Fact**: Aligned on 9.1.x where possible
 - Storybook core: `9.1.10`
 - Vue3 addon: `9.1.10`
-- Essentials: `8.6.14` (latest available)
-- Interactions: `8.6.14` (latest available)
+- a11y addon: `9.1.10`
+- docs addon: `9.1.10`
+- blocks: `8.6.14` (required for MDX support)
 
-**Impact**: Peer dependency warnings are non-critical. These addons work fine with Storybook 9.x.
+**Impact**: Essentials and Interactions were removed due to version conflicts. Individual addons can be installed as needed.
 
 ---
 
@@ -166,19 +168,21 @@ addons: [
 ### What You Can Do Right Now
 1. ✅ **Run Storybook**: `pnpm storybook` → http://localhost:6006
 2. ✅ **Browse Components**: See all 125 stories
-3. ✅ **Interactive Controls**: Modify props in real-time
-4. ✅ **Viewport Testing**: Switch between mobile/tablet/desktop
-5. ✅ **Background Testing**: Test on different backgrounds
-6. ✅ **Check A11y**: View accessibility violations
-7. ✅ **Switch Locale**: Toolbar changes i18n locale
-8. ✅ **Toggle RTL**: Toolbar changes text direction
-9. ✅ **Build Static**: `pnpm build-storybook` → storybook-static/
-10. ✅ **View Token Docs**: Browse design token MDX pages
+3. ✅ **Check A11y**: View accessibility violations (addon installed)
+4. ✅ **Switch Locale**: Toolbar changes i18n locale (EN/FA)
+5. ✅ **Toggle RTL**: Toolbar changes text direction (LTR/RTL)
+6. ✅ **Build Static**: `pnpm build-storybook` → storybook-static/
+7. ✅ **View Token Docs**: Browse design token MDX pages
+8. ✅ **Auto Docs**: Generated documentation for all components
 
 ### What Requires Additional Setup
+- ❌ **Interactive Controls**: Requires `@storybook/addon-essentials` (not installed)
+- ❌ **Viewport Testing**: Requires `@storybook/addon-essentials` (not installed)
+- ❌ **Background Testing**: Requires `@storybook/addon-essentials` (not installed)
+- ❌ **Actions Panel**: Requires `@storybook/addon-essentials` (not installed)
 - ⏳ **Visual Regression**: Needs Chromatic token
 - ⏳ **Public Deployment**: Needs hosting configuration
-- ⏳ **Interaction Tests**: Needs play functions added to stories
+- ⏳ **Interaction Tests**: Needs `@storybook/addon-interactions` and play functions
 
 ---
 
@@ -300,19 +304,19 @@ To verify Pinia/i18n actually work, we should:
 ```json
 {
   "devDependencies": {
-    "@storybook/addon-a11y": "^9.1.10",          // ✅ Latest
-    "@storybook/addon-essentials": "8.6.14",    // ✅ Latest available
-    "@storybook/addon-interactions": "8.6.14",  // ✅ Latest available (not used)
-    "@storybook/addon-onboarding": "^9.1.8",    // ✅ Close to latest
-    "@storybook/vue3": "^9.1.10",               // ✅ Latest
-    "@storybook/vue3-vite": "^9.1.8",           // ✅ Close to latest
-    "storybook": "^9.1.10",                     // ✅ Latest
-    "chromatic": "^13.3.0"                      // ✅ Latest
+    "@storybook/addon-a11y": "^9.1.10",          // ✅ Active
+    "@storybook/addon-docs": "^9.1.10",          // ✅ Active
+    "@storybook/addon-blocks": "8.6.14",         // ✅ Required for MDX docs
+    "@storybook/addon-onboarding": "^9.1.8",     // ✅ Installed but not used
+    "@storybook/vue3": "^9.1.10",                // ✅ Latest
+    "@storybook/vue3-vite": "^9.1.8",            // ✅ Latest
+    "storybook": "^9.1.10",                      // ✅ Latest
+    "chromatic": "^13.3.0"                       // ✅ Latest
   }
 }
 ```
 
-**Assessment**: Dependencies are correct. The 8.6.14 addons are the latest available and work fine with Storybook 9.x.
+**Assessment**: Only `@storybook/addon-a11y` and `@storybook/addon-docs` are registered in `.storybook/main.ts`. Essentials and Interactions were removed due to version conflicts.
 
 ---
 

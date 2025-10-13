@@ -218,10 +218,10 @@ export const TestPiniaI18n: Story = {
     setup() {
       // Test i18n
       const { t } = useI18n()
-      
+
       // Test Pinia (using the counter store from the app)
       const counter = useCounterStore()
-      
+
       return { t, counter }
     },
     template: `
