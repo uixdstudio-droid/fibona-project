@@ -9,7 +9,7 @@ pytest-mock==3.12.0
 httpx==0.25.2  # Already in requirements.txt but needed for testing
 
 # Code Quality
-ruff==0.1.8  # Fast Python linter
+ruff==0.14.2  # Fast Python linter
 black==23.12.1  # Code formatter
 isort==5.13.2  # Import sorter
 mypy==1.7.1  # Type checker
