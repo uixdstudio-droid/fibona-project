@@ -26,6 +26,6 @@ safety==2.3.5  # Dependency security checker
 alembic==1.13.1  # Already in requirements.txt but needed for migration testing
 
 # Development tools
-ipython==8.18.1  # Better Python shell
+ipython==9.6.0  # Better Python shell
 ipdb==0.13.13  # Debugger
 watchdog==3.0.0  # File system monitoring
